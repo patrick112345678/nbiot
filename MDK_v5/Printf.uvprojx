@@ -71,7 +71,7 @@
           <BeforeMake>
             <RunUserProg1>1</RunUserProg1>
             <RunUserProg2>0</RunUserProg2>
-            <UserProg1Name>python ..\..\..\update_versionLM.py</UserProg1Name>
+            <UserProg1Name>python ..\..\..\update_versionLMNBIOT.py</UserProg1Name>
             <UserProg2Name></UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -81,7 +81,7 @@
           <AfterMake>
             <RunUserProg1>0</RunUserProg1>
             <RunUserProg2>1</RunUserProg2>
-            <UserProg1Name></UserProg1Name>
+            <UserProg1Name>python "C:\Users\testo\Desktop\403a 電表\AT32F4xx_StdPeriph_Lib_V1.3.0\Libraries\AT32F4xx_StdPeriph_Driver\src\versionLM_final.py"</UserProg1Name>
             <UserProg2Name>fromelf --bin --output=./Objects/Template.bin ./Objects/Template.axf</UserProg2Name>
             <UserProg1Dos16Mode>0</UserProg1Dos16Mode>
             <UserProg2Dos16Mode>0</UserProg2Dos16Mode>
@@ -394,11 +394,6 @@
               <FilePath>..\OTA.c</FilePath>
             </File>
             <File>
-              <FileName>APP_Cavli.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\APP_Cavli.c</FilePath>
-            </File>
-            <File>
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\main.c</FilePath>
@@ -437,6 +432,16 @@
               <FileName>Delay.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Delay.c</FilePath>
+            </File>
+            <File>
+              <FileName>APP_NBIOT.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\APP_NBIOT.c</FilePath>
+            </File>
+            <File>
+              <FileName>APP_NBIOT.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>..\APP_NBIOT.h</FilePath>
             </File>
           </Files>
         </Group>

@@ -106,7 +106,7 @@
 .\objects\main.o: ..\eeprom.h
 .\objects\main.o: ..\uart.h
 .\objects\main.o: ..\event.h
-.\objects\main.o: ..\APP_Cavli.h
-.\objects\main.o: ..\../AT32F403_Cavli_RT581_Rafael_Micro_LM/versionLM.h
+.\objects\main.o: ..\APP_NBIOT.h
+.\objects\main.o: ..\../AT32F403_NBIOT_RT581_LM/versionLMNB.h
 .\objects\main.o: ..\Delay.h
 .\objects\main.o: ..\function.h

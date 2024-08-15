@@ -1,6 +1,5 @@
 --cpu=Cortex-M4.fp.sp
 ".\objects\ota.o"
-".\objects\app_cavli.o"
 ".\objects\main.o"
 ".\objects\at32f4xx_it.o"
 ".\objects\uart.o"
@@ -9,6 +8,7 @@
 ".\objects\rtc.o"
 ".\objects\function.o"
 ".\objects\delay.o"
+".\objects\app_nbiot.o"
 ".\objects\system_at32f4xx.o"
 ".\objects\startup_at32f403acgt7.o"
 ".\objects\at32f4xx_gpio.o"

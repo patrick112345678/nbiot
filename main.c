@@ -39,8 +39,8 @@
 #include "at32f4xx_flash.h"
 #include "at32f4xx_iwdg.h"
 #include "OTA.h"
-#include "APP_Cavli.h"
-#include "../AT32F403_Cavli_RT581_Rafael_Micro_LM/versionLM.h"
+#include "APP_NBIOT.h"
+#include "../AT32F403_NBIOT_RT581_LM/versionLMNB.h"
 
 
 
@@ -118,7 +118,6 @@ uint16_t SETdata_index = 0,SETdata_RECEIVE_Tatol_LEN = 0;
 
 void Set_Command_Select(uint8_t type_Cx,char* command_pk);//bob//0614
 void Set_TOU_C2(u8 start);//bob//0614
-void SetOKDerBooFan(uint8_t RuOK, uint8_t recPK,uint8_t AckType);
 void SQBspecial(void);
 void SetTouQuanBu(void);
 void SQBrespone(uint8_t type,unsigned char *auto_data);
@@ -178,6 +177,7 @@ void udf_Action_Transmit(unsigned char obisTXT[],unsigned char plainTXT[], uint1
 u8 ACTION_CHANGE_KEY = 0;
 uint8_t Get_Init_METER_ID(void);
 uint16_t Resume_index = 1,RFCOUNT = 0,WaitBlockCount = 0,Refuse_Command = 0;
+uint64_t MAAFlagNot3,Rafael_time,NBIOT_Abnormal_State_Starttime;
 uint16_t ic_count=0,continueFlag=0;
 uint8_t continueNum = 1;
 uint64_t RTC_CNT = 0;
@@ -218,7 +218,7 @@ void Firewall_Set_Check(void);
 void Ping_FAN(void);
 void SET_FAN_TIME(void);
 void Ping_Meter(void);
-void Reset_FAN(void);
+
 unsigned char VersionNumber[3]={0x13,0x0B,0x01},FirewallSetData[2] = {0}, FlowSetData[2]={0};//版本號 Firewall設定值 流量設定值
 u8 CheckFirewall = 1 , FLAG_PING_METER = 0, PingCheckMeter = 1;//firewall 設定 0:成功 1:失敗  ping meter PingCheckMeter 0:成功 1:失敗
 u32 PingMeterSec = 0;
@@ -227,9 +227,9 @@ u8 On_Demand_Retry = 0;//on demand 重傳
 u8 DISC_FLAG = 0;
 unsigned char Not_Completely_Power_On_Buff[75],Event_Power_On_Buff[74],Power_Off_buff[1500],auto_read_loadprofile_data[779],auto_read_Midnight_data[779],auto_read_ALT_data[779],event_notification_data[80],event_notification_data1[60];
 int Power_Off_length = 18;
-void auto_send_type_buff(uint8_t type,unsigned char *auto_data);//打包格式
-void On_Demand_type_buff(uint8_t type,unsigned char *auto_data);//AC打包格式
-void On_Demand_Task_Group(uint8_t type);//A3打包格式
+
+
+
 void on_Demand_Task_Assembly(unsigned char *auto_data,uint16_t ct_len,unsigned char *pt_confirm);
 void Notification_Buff(unsigned char *auto_data);
 void udf_Get_Midnight(void);
@@ -445,7 +445,7 @@ u8 ELS61_reset=0;
 
 
 int sec_old=0; // frank,201810
-int printf_off = PRINTFOPEN;
+int printf_off = OPEN;
 int hes_conn=0, cavli_idle2=0;
 int ondemand_idle=0;
 int ping_wait=0, ping_fail=0, test_en=0;
@@ -521,8 +521,9 @@ int denominator = 0;
 void evaluate_commandAM2(unsigned char  *recvbuf);
 //flag-based time counting //////////
 void flag_based_time_counting_funtion(void);
-uint64_t receivebusyflagstart , sendrfbusyflagstart,sendels61busyflagstart,continuebusyflagstart,sendindextimestart,ondemandreadingstart,ObtainIPv6StartTime,UART7InitializationSTART;
+uint64_t receivebusyflagstart , sendrfbusyflagstart,sendels61busyflagstart,continuebusyflagstart,sendindextimestart,ondemandreadingstart,ObtainIPv6StartTime,UART7InitializationSTART,UART3InitializationSTART;
 u8 UART7Initializationflag = 0;
+u8 UART3Initializationflag = 0;
 char Send_RF_lastcommand[1500];
 char FACTORY_ID[12] ={0x41, 0x43, 0x31, 0x30, 0x38, 0x32, 0x31, 0x30, 0x38, 0x30, 0x32, 0x30};
 char ipv6_output[40],LAST_IPv6[40],Virtual_IPv6[40];
@@ -613,7 +614,7 @@ uint8_t Socket_CONNECT = 0;
 uint64_t Socket_CONNECT_StartTime = 0,CFUN_flag_StartTime;	 
 u8 COMMAND_ERROR_COUNT = 0;
 void Auto_Read_AMobile2(void);
-
+uint8_t NBdebug = CLOSE;
 uint8_t UART7Errordebug = CLOSE;
 void RTC_Configuration(void);
 void NVIC_Configuration(void);
@@ -644,6 +645,7 @@ int isHexDigit(char c);
 void process_uart_data(void);
   
 CircularBuffer uartBuffer;
+CircularBuffer uart3_buffer;
 int is_leap_year(int year);
 int days_in_month(int month, int year);
 uint8_t SrtDst_flag = CLOSE;
@@ -762,21 +764,21 @@ int main(void)
 		{
 		 if (strstr((const char *)uart_read_data2, "debug 1") != NULL)
 			{
-				if (printf_off == PRINTFOPEN)
+				if (printf_off == OPEN)
 				{
-					printf_off= PRINTFOPEN;
+					printf_off= OPEN;
 					printf("DEBUG OPEN!!\n");
 					goto open;
 				}
 			}
 		}
-		if(printf_off == PRINTFCLOSE)
+		if(printf_off == CLOSE)
 			break;
 	}
-	if(printf_off == PRINTFOPEN)
+	if(printf_off == OPEN)
 	{
 		printf("Automatically turn off debug.....\n");
-		printf_off = PRINTFCLOSE;
+		printf_off = CLOSE;
 	}
 	
 	open:	
@@ -896,6 +898,8 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 			if(SETTING_FLAG >= 1 && Basic_setting_ok == 0)	
 				basic_settings();
 			flag_based_time_counting_funtion();//flag解除時間		
+			NBIOT_flag_based_time_counting_funtion();	
+			
 			Rafael_Register();//register to server 	
 			batch_command_processing();//批次命令存進queue動作
 			BroadcastsendFuntion();//廣播delay
@@ -905,7 +909,7 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 			OTA_Action();
 			
 						
-			CavliPeriodicDetection();
+			NBIOTPeriodicDetection();
 			if (ON_DEMAND_AA_FLAG == 1 || AUTO_AA != 0 || AUTO_AA_FLAG != 1 || On_Demand_Reading_Type != 0 ||  SET_BUSY_FLAG != 0)
 			{
 				ondemand_idle++;
@@ -935,7 +939,7 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 			
 			
 			
-			if (led_sst == 0 && MAA_flag == STATUS_REGISTRATION_COMPLETE && CavliReady == STATUS_4G_Ready)
+			if (led_sst == 0 && MAA_flag == STATUS_REGISTRATION_COMPLETE && NBIOTReady == STATUS_4G_Ready)
 				led_sst=1;
 			
 			if (sst_flag == 1)
@@ -973,8 +977,8 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 		//udf_Check_USART3_MAIN(); // frank,systick
 
 		if (uart_done_flag3 == 1 )
-		{		
-			udf_USART3_Process();
+		{
+			process_uart3_data();
 			reset_buffer();
 		}
 		//		if(uart_done_flag7 == 1)
@@ -1012,7 +1016,7 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 
 //			udf_UART7_Process();
 //		}
-
+		NBQUEUE_function();
 		// LED OFF
 		if (power_flag == 1 && GPIO_ReadInputDataBit(GPIOA, GPIO_Pins_8) == 0)
 		{
@@ -1101,7 +1105,7 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 		if ((test_count %10) == 0) // frank,201810
 		{
 			
-			if(target_pos == 4 && CONTINUE_BUSY == 1 && CAVLI_BUSY == 0 && STEP_CONTINUE_FLAG == 0 && flag_Power_Off == 0 && Cavli_Send == INIT)
+			if(target_pos == 4 && CONTINUE_BUSY == 1 && /*NBIOT_BUSY == 0 &&*/ STEP_CONTINUE_FLAG == 0 && flag_Power_Off == 0 /*&& NBIOT_Send == INIT*/)
 			{
 				udf_Get_continue();
 				STEP_CONTINUE_FLAG = 1;
@@ -1430,80 +1434,6 @@ void udf_Get_ALT()
 	unsigned char obis_data[]={ 0x07, 0x00, 0x00, 0x15, 0x00, 0x08, 0xFF, 0x02,
 															0x02, 0x06, 0x00, 0x00, 0x00, 0x01, 0x06, 0x00, 0x00, 0x00, 0x01};
 	udf_Get_New_Number_of_pens(ic_count,&obis_data[0],0);
-}
-void auto_send_type_buff(uint8_t type,unsigned char *auto_data)
-{
-unsigned char auto_send_data[1000];
-	
-	int i,data_len,check_sum =0;
-
-//#elif AMType == 2
-		auto_send_data[0] = 0x8E;
-		for(i = 0;i <= 3;i++)
-			auto_send_data[i+1] =selfAddress[i];
-		auto_send_data[5] = 0xFF;
-		auto_send_data[6] = 0xFF;
-		auto_send_data[7] = 0xFF;
-		auto_send_data[8] = 0xFF;
-
-		data_len = ((auto_data[1]-0xA0)*256+auto_data[2] + 2)+2;//資料長度
-		auto_send_data[9] = data_len/256;
-		auto_send_data[10] = (data_len%256);// + On_Demand_ID;
-		auto_send_data[11] = type;
-	
-		for(i = 0;i <= data_len; i++)
-			auto_send_data[i+13] = auto_data[i];
-		for(i = 1;i <= data_len+12; i++)
-			check_sum+=auto_send_data[i];
-		auto_send_data[data_len+13] = check_sum;
-		auto_send_data[data_len+14] = 0x8E;
-	/*	
-		//A3任務代碼
-		if(On_Demand_ID == 1)
-			auto_send_data[11+On_Demand_ID] = Tesk_ID;
-		
-		for(i = 0;i <= data_len+On_Demand_ID; i++)
-			auto_send_data[i+12+On_Demand_ID] = auto_data[i];
-		for(i = 1;i <= data_len+11+On_Demand_ID; i++)
-			check_sum+=auto_send_data[i];
-		auto_send_data[data_len+12+On_Demand_ID] = check_sum;
-		auto_send_data[data_len+13+On_Demand_ID] = 0x8E;
-		*/
-		if(flag_Power_Off == 0)	
-		{
-				for(i = 0;i <= data_len+13; i++)
-				{
-					if(type == 3 && auto_read_loadprofile == 1)
-						auto_read_loadprofile_data[i] = auto_send_data[i];
-					if(type == 4 && auto_read_Midnight == 1)
-						auto_read_Midnight_data[i] = auto_send_data[i];
-					if(type == 5 && auto_read_ALT == 1)
-						auto_read_ALT_data[i] = auto_send_data[i];
-
-				}
-				printf("NOT_COMPLETELY_POWER_OFF = %02X  POWERONFLAG = %02X  POWER_ON_NOTIFICATION_FLAG =%02X\n",NOT_COMPLETELY_POWER_OFF,POWERONFLAG,POWER_ON_NOTIFICATION_FLAG);
-				
-				if(CONTINUE_BUSY == 0 && POWERONFLAG == 0)
-				{
-				}
-//					RF_MessageQueue(auto_send_data, data_len+14, 1);
-//				else if((NOT_COMPLETELY_POWER_OFF == 1 && POWERONFLAG == 1) || POWER_ON_NOTIFICATION_FLAG == 1)
-//				{
-//					for(i = 0;i <= data_len+13; i++)
-//					{
-//						Not_Completely_Power_On_Buff[i] = auto_send_data[i];
-//					}
-//					POWERONFLAG = 0;
-//					POWERONDATAREADY =1;
-//					if(POWER_ON_NOTIFICATION_FLAG == 1)
-//					{
-//						POWER_ON_NOTIFICATION_FLAG = 0;
-//						POWERONDATAREADY =1;
-//					}
-//				}
-				else
-					udf_Cavli_Send(auto_send_data);
-		}
 }
 void udf_Meter_Process(uint8_t *meter_data, uint16_t data_len)
 {
@@ -1967,7 +1897,7 @@ void udf_Meter_Process(uint8_t *meter_data, uint16_t data_len)
 							log_info("Send power on eventnotification");
 							Power_On_Event_Log_Return(&pt[0]);//回傳負電資料
 							NOT_COMPLETELY_POWER_OFF = 0;
-							printf_off = PRINTFCLOSE;
+							printf_off = CLOSE;
 							
 						}
 						
@@ -2270,11 +2200,9 @@ void udf_Check_USART3_IT(void)
 void udf_Check_USART3_MAIN(void)
 {
   uart_wait_cnt3++;
-
   if (uart_wait_cnt3 >= WAIT_MAX3)
   {
     uart_wait_cnt3=0;
-
     if (uart_len3 >0)
     {
 			uart_done_flag3 = 1;
@@ -2572,25 +2500,7 @@ void findAndProcessData(const unsigned char* data, size_t dataSize, char *recvbu
         printf("Data starting with 0x8E not found after 0D 0A sequence.\n");
     }
 }
-void preprocessData(const char* data, int length) 
-	{
-    char buffer[1500];
-    int j = 0,i;
 
-    for (i = 0; i < length; i++) 
-		{
-        if (data[i] != '\r' && data[i] != '\n') 
-				{ 
-            buffer[j++] = data[i];
-        }
-    }
-
-    buffer[j] = '\0';
-			
-		findConcatenatedCommands((const unsigned char*)buffer,length);
-		
-
-}
 // Function to convert ASCII hex string to actual hex values
 void convertToHex(const char* asciiStr, unsigned char* hexArray, int* hexLen) {
     int asciiLen;
@@ -2721,7 +2631,6 @@ void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE)
 		decimalValue = combinedHex;
 		// Print the decimal value with leading zeros to make it 10 digits
     snprintf(decimalString, sizeof(decimalString), "%010llu", decimalValue);
-		log_info("|----------------------------------------------------|");
 //    for(i = 0; i <= len; i++) 
 //		{
 //        printf("%02X ", data[i]);
@@ -2740,179 +2649,191 @@ void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE)
 			}
 			if(ipv6check == ipv6_length) 
 			{
-				log_info("| Destination Object : LM Command                    |");	
+				log_info("| Destination Object   : LM Command                    ");	
 				
 			}
 			else
 			{
-				log_info("| Destination Object : RM Command                    |");	
+				log_info("| Destination Object   : RM Command                    ");	
 			}
-				log_info("| Destination Number : AC%s                  |", decimalString);
+			log_info("| Destination Number   : AC%s                  ", decimalString);
 		}
 		else if(Source_TYPE == Source_RT581)
-		{			
-			log_info("| Source Object      : RM Command                    |");	
-			
-			log_info("| Source Number      : AC%s                  |", decimalString);
+		{	
+			for(i = 1; i < 1 + data[0]; i++)
+			{
+					if(data[i] == ipv6_output[i - 1]) 
+					{
+							ipv6check++;
+					}
+			}
+			if(ipv6check == ipv6_length) 
+			{
+				log_info("| Source Object        : LM Command                    ");	
+			}
+			else
+			{
+				log_info("| Source Object        : RM Command                    ");	
+			}
+			log_info("| Source Number        : AC%s                  ", decimalString);
 		}
+		
 }
 
 void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 {
-	if(SrtDst_flag == CLOSE)
-		log_info("|----------------------------------------------------|");
 	if(Source_TYPE == Source_HES)
 	{
 		switch(data[0])
 		{
 			case 0xA1:
 			{
-				 log_info("| HES Command        : Registration Key              |");
+				 log_info("| Receive HES Command  : Registration Key              ");
 			}
 			break;
 			case 0xAF: case 0xAE:
 			{
-				 log_info("| HES Command        : Perform Broadcast Meter Reread|");
+				 log_info("| Receive HES Command  : Perform Broadcast Meter Reread");
 			}
 			break;
 			case 0x03:
 			{
-				 log_info("| HES Command        : Perform Broadcast Meter Reread|");
+				 log_info("| Receive HES Command  : Perform Broadcast Meter Reread");
 			}
 			break;
 			case 0x17:
 			{
-				 log_info("| HES Command        : Signal Strength               |");
+				 log_info("| Receive HES Command  : Signal Strength               ");
 			}
 			break;
 			case 0x27:
 			{
-				 log_info("| HES Command        : Broadcast signal strength     |");
+				 log_info("| Receive HES Command  : Broadcast signal strength     ");
 			}
 			break;
 			case 0xAC:
 			{
-				 log_info("| HES Command        : Perform a meter reread        |");
+				 log_info("| Receive HES Command  : Perform a meter reread        ");
 			}
 			break;
 			case 0xA3:
 			{
-				 log_info("| HES Command        : Real-time meter reading       |");
+				 log_info("| Receive HES Command  : Real-time meter reading       ");
 			}
 			break;
 			case 0xDD:
 			{
-				 log_info("| HES Command        : Get Flash Information         |");
+				 log_info("| Receive HES Command  : Get Flash Information         ");
 			}
 			break;
 			case 0x09:
 			{
-				 log_info("| HES Command        : Demand Reset operation        |");
+				 log_info("| Receive HES Command  : Demand Reset operation        ");
 			}
 			break;
 			case 0x10:
 			{
-				 log_info("| HES Command        : MAA flag value                |");
+				 log_info("| Receive HES Command  : MAA flag value                ");
 			}
 			break;
 			case 0x22:
 			{
-				 log_info("| HES Command        : Broadcast MAA flag value      |");
+				 log_info("| Receive HES Command  : Broadcast MAA flag value      ");
 			}
 			break;
 			case 0xBB:
 			{
-				 log_info("| HES Command        : Version Number                |");
+				 log_info("| Receive HES Command  : Version Number                ");
 			}
 			break;
 			case 0xBC:
 			{
-				 log_info("| HES Command        : Broadcast Version Number      |");
+				 log_info("| Receive HES Command  : Broadcast Version Number      ");
 			}
 			break;
 			case 0xDF:
 			{
-				 log_info("| HES Command        : Reset Moudle                  |");
+				 log_info("| Receive HES Command  : Reset Moudle                  ");
 			}
 			break;
 			case 0x21:
 			{
-				 log_info("| HES Command        : Broadcast Reset Moudle        |");
+				 log_info("| Receive HES Command  : Broadcast Reset Moudle        ");
 			}
 			break;
 			case 0xC0:
 			{
-				 log_info("| HES Command        : Time Setting                  |");
+				 log_info("| Receive HES Command  : Time Setting                  ");
 			}
 			break;
 			case 0x20:
 			{
-				 log_info("| HES Command        : Broadcast Time Setting        |");
+				 log_info("| Receive HES Command  : Broadcast Time Setting        ");
 			}
 			break;
 			case 0xC1:
 			{
-				 log_info("| HES Command        : General Settings              |");
+				 log_info("| Receive HES Command  : General Settings              ");
 			}
 			break;
 			case 0xC2:
 			{
-				 log_info("| HES Command        : Tou Setting                   |");
+				 log_info("| Receive HES Command  : Tou Setting                   ");
 			}
 			break;
 			case 0xC3:
 			{
-				 log_info("| HES Command        : Resume Settings               |");
+				 log_info("| Receive HES Command  : Resume Settings               ");
 			}
 			break;
 			case 0xC4:
 			{
-				 log_info("| HES Command        : Batch Settings                |");
+				 log_info("| Receive HES Command  : Batch Settings                ");
 			}
 			break;
 			case 0xAA:
 			{
-				 log_info("| HES Command        : Change Meter Key              |");
+				 log_info("| Receive HES Command  : Change Meter Key              ");
 			}
 			break;
 			case 0xDC:
 			{
-				 log_info("| HES Command        : Flash Information Setting     |");
+				 log_info("| Receive HES Command  : Flash Information Setting     ");
 			}
 			break;
 			case 0xFF:
 			{
-				 log_info("| HES Command        : OTA Packet Sending            |");
+				 log_info("| Receive HES Command  : OTA Packet Sending            ");
 			}
 			break;
 			case 0xFE:
 			{
-				 log_info("| HES Command        : OTA Alone(LM:AR8 RM:RT581)    |");
+				 log_info("| Receive HES Command  : OTA Alone(LM:AR8 RM:RT581)    ");
 			}
 			break;
 			case 0xEF:
 			{
-				 log_info("| HES Command        : Broadcast OTA RM              |");
+				 log_info("| Receive HES Command  : Broadcast OTA RM              ");
 			}
 			break;
 			case 0xFD:
 			{
-				 log_info("| HES Command        : OTA LM RT581                  |");
+				 log_info("| Receive HES Command  : OTA LM RT581                  ");
 			}
 			break;
 			case 0x30:
 			{
-				 log_info("| HES Command        : OTA Timeout Settings          |");
+				 log_info("| Receive HES Command  : OTA Timeout Settings          ");
 			}
 			break;
 			case 0x31:
 			{
-				 log_info("| HES Command        : Read OTA Timeout Settings     |");
+				 log_info("| Receive HES Command  : Read OTA Timeout Settings     ");
 			}
 			break;
 			default:
 			{
-				 log_info("| HES Command        : No Related Command            |");
+				 log_info("| Receive HES Command  : No Related Command            ");
 			}
 			break;
 			
@@ -2925,160 +2846,160 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 		{
 			case 0x02: case 0x01:
 			{
-				 log_info("| Command            : Registration Key              |");
+				 log_info("| Send to HES Command  : Registration Key              ");
 			}
 			break;
 			case 0xBF:
 			{
-				 log_info("| Command            : Child / Router Ping Leader    |");
+				 log_info("| Send to HES Command  : Child / Router Ping Leader    ");
 				 
 			}
 			break;
 			case 0x13:
 			{
-				 log_info("| Command            : Action Command Response       |");
+				 log_info("| Send to HES Command  : Action Command Response       ");
 				 
 			}
 			break;
 			case 0x11:
 			{
-				 log_info("| Command            : Registration Status           |");
+				 log_info("| Send to HES Command  : Registration Status           ");
 			}
 			break;
 			case 0x03:
 			{
-				 log_info("| Command            : Loadprofile Data              |");
+				 log_info("| Send to HES Command  : Loadprofile Data              ");
 			}
 			break;
 			case 0x04:
 			{
-				 log_info("| Command            : Midnight Data                 |");
+				 log_info("| Send to HES Command  : Midnight Data                 ");
 			}
 			break;
 			case 0x05:
 			{
-				 log_info("| Command            : ALT Data                      |");
+				 log_info("| Send to HES Command  : ALT Data                      ");
 			}
 			break;
 			case 0x06:
 			{
-				 log_info("| Command            : Event Data                    |");
+				 log_info("| Send to HES Command  : Event Data                    ");
 			}
 			break;
 			case 0x07:
 			{
-				 log_info("| Command            : Real-time Reading             |");
+				 log_info("| Send to HES Command  : Real-time Reading             ");
 			}
 			break;
 			case 0x08:
 			{
-				 log_info("| Command            : Event Notification            |");
+				 log_info("| Send to HES Command  : Event Notification            ");
 			}
 			break;
 			case 0x0A:
 			{
-				 log_info("| Command            : Demand Reset Data             |");
+				 log_info("| Send to HES Command  : Demand Reset Data             ");
 			}
 			break;
 			case 0x0B:
 			{
-				 log_info("| Command            : Special Day Data              |");
+				 log_info("| Send to HES Command  : Special Day Data              ");
 			}
 			break;
 			case 0x0C:
 			{
-				 log_info("| Command            : Activity calendar for you Data|");
+				 log_info("| Send to HES Command  : Activity calendar for you Data");
 			}
 			break;
 			case 0xDD:
 			{
-				 log_info("| Command            : Get Flash                     |");
+				 log_info("| Send to HES Command  : Get Flash                     ");
 			}
 			break;
 			case 0xDC:
 			{
-				 log_info("| Command            : Set Flash                     |");
+				 log_info("| Send to HES Command  : Set Flash                     ");
 			}
 			break;
 			case 0xF2:
 			{
-				 log_info("| Command            : Ack Reset                     |");
+				 log_info("| Send to HES Command  : Ack Reset                     ");
 			}
 			break;
 			case 0x10:
 			{
-				 log_info("| Command            : MAA flag Information          |");
+				 log_info("| Send to HES Command  : MAA flag Information          ");
 			}
 			break;
 			case 0xBB:
 			{
-				 log_info("| Command            : Response Version              |");
+				 log_info("| Send to HES Command  : Response Version              ");
 			}
 			break;
 			case 0xB0:
 			{
-				 log_info("| Command            : Response Time Setting         |");
+				 log_info("| Send to HES Command  : Response Time Setting         ");
 			}
 			break;
 			case 0xB1:
 			{
-				 log_info("| Command            : Response General Settings     |");
+				 log_info("| Send to HES Command  : Response General Settings     ");
 			}
 			break;
 			case 0xB2:
 			{
-				 log_info("| Command            : Response Tou Setting          |");
+				 log_info("| Send to HES Command  : Response Tou Setting          ");
 			}
 			break;
 			case 0xB3:
 			{
-				 log_info("| Command            : Response Resume Settings      |");
+				 log_info("| Send to HES Command  : Response Resume Settings      ");
 			}
 			break;
 			case 0xB4:
 			{
-				 log_info("| Command            : Response Batch Settings       |");
+				 log_info("| Send to HES Command  : Response Batch Settings       ");
 			}
 			break;
 			case 0x1A:
 			{
-				 log_info("| Command            : Response Change Key           |");
+				 log_info("| Send to HES Command  : Response Change Key           ");
 			}
 			break;
 			case 0xFC:
 			{
-				 log_info("| Command            : OTA and HES packet request    |");
+				 log_info("| Send to HES Command  : OTA and HES packet request    ");
 			}
 			break;
 			case 0xFB:
 			{
-				 log_info("| Command            : OTA Packet Accuracy           |");
+				 log_info("| Send to HES Command  : OTA Packet Accuracy           ");
 			}
 			break;
 			case 0xFA:
 			{
-				 log_info("| Command            : OTA Start                     |");
+				 log_info("| Send to HES Command  : OTA Start                     ");
 			}
 			break;
 			case 0xEE:
 			{
-				 log_info("| Command            : OTA Send Fail to RT581        |");
+				 log_info("| Send to HES Command  : OTA Send Fail to RT581        ");
 			}
 			break;
 			case 0x31:
 			{
-				 log_info("| Command            : Response OTA Timeout Settings |");
+				 log_info("| Send to HES Command  : Response OTA Timeout Settings ");
 			}
 			break;
 			case 0x1C:
 			{
-				 log_info("| Command            : Last Gasp                     |");
+				 log_info("| Send to HES Command  : Last Gasp                     ");
 				 
 			}
 			break;
 			default:
 			{
-				 log_info("| Command            : Error Command                 |");
+				 log_info("| Send to HES Command  : Error Command                 ");
 			}
 			break;
 			
@@ -3086,276 +3007,7 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 		
 	
 	}
-	log_info("|----------------------------------------------------|");
 }
-void udf_USART3_Process(void)
-{
-	int i=0;
-	char recv_c;
-	//char temp_buf[1500];
-	unsigned char recvbuf[1500];
-	int cavli_commandLength=0;
-	int id;
-	uint8_t ipv6_len = 0;
-	uint8_t ipv6check=0;
-	char OTAbuffer[2]={0}; 
-	unsigned char timeobis[9] ={8,0,0,1,0,0,255,2,0};
-	printf("===4G_RECV===\n");
-	for (i=0; i<uart_len3; i++)
-	{
-		recv_c=uart_read_data3[i];
-		
-		if (printf_off == PRINTFOPEN)
-		{
-			if (((u8)recv_c > 0x1F && (u8)recv_c < 0x80) || recv_c == '\r' || recv_c == '\n') // frank,201810
-			{ 
-				USART_SendData(USART2, recv_c);
-				while(!(USART2->STS & USART_FLAG_TXE));
-			}
-		}
-	}
-	printf("\n===4GComEnd===\n");
-
-		///////////// cavli /////////////////////////
-	if (strstr((const char *)uart_read_data3, "+CIPRECEIVE:") != NULL)
-	{
-			CFUN_flag_StartTime = (uint64_t)now_time + RTC_CNT;
-			if(Cavli_Send != INIT)
-				preprocessData((const char *)uart_read_data3,uart_len3);
-			if (parseLength((const char *)uart_read_data3, &id, &cavli_commandLength)) 
-			{
-				printf( "ID: %d, Length: %d\n", id, cavli_commandLength);
-        
-				Socket_CONNECT = 1;
-				Socket_CONNECT_StartTime = (uint64_t)now_time + RTC_CNT;
-				findAndProcessData((const unsigned char *)uart_read_data3, cavli_commandLength,(char *)recvbuf);
-				busy_idle = 0;
-				COMMAND_ERROR_COUNT = 0;
-				printf("cavli_commandLength=%d\n\r",cavli_commandLength);
-				
-				CAVLI_RX_DATA = CAVLI_RX_DATA + cavli_commandLength;
-			
-				log_info("===================================== HES Command =====================================");
-				for(i=0; i<cavli_commandLength; i++)
-				{
-					printf("%02X ",recvbuf[i]);
-					
-				}
-				printf("\n");
-				log_info("=======================================================================================");
-				
-				if(recvbuf[(recvbuf[1]*256 + recvbuf[2] + 2 )] == calculate_checksum((char *)&recvbuf[1],(recvbuf[1]*256 + recvbuf[2] + 1)))//checksum
-				{
-					if(SrtDst_flag == OPEN && printf_off == OPEN)
-					{
-						SourceDestinationCheck((unsigned char *)&recvbuf[11],Source_HES);						
-					}
-					CommandCheck((unsigned char *)&recvbuf[recvbuf[11]+ 12],Source_HES);
-					if(target_pos == 4)
-					{
-						ipv6_len = recvbuf[11];//0617
-						if((recvbuf[ipv6_len + 12]  == 0xC0 || recvbuf[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
-						{
-							
-							for(i = 12; i < 12 + recvbuf[11]; i++)
-							{
-								if(recvbuf[i] == ipv6_output[i-12])
-								{
-									ipv6check++;
-								}
-							}
-							if(ipv6check == ipv6_length && EVK_READ_FLAG != EVK_READ_START)//判斷ipv6是否正確
-							{
-								if(recvbuf[ipv6_len + 12]  == 0x20)
-								{
-									Set_IP(&Broadcast_ip[0],7);
-									udf_Broadcast_Rafael_data(TASK_ID, 0xC0,(char *)&recvbuf[ipv6_len + 15],3,(recvbuf[8]*256+recvbuf[9] - 2 - ipv6_len - 1 ) );									
-								}
-								if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-									TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-								
-								begin.tm_year = (recvbuf[ipv6_len+16] * 256 + recvbuf[ipv6_len+17] - 1900); 
-								begin.tm_mon  = recvbuf[ipv6_len+18] - 1;
-								begin.tm_mday = recvbuf[ipv6_len+19];
-								begin.tm_hour = recvbuf[ipv6_len+21];
-								begin.tm_min  = recvbuf[ipv6_len+22];
-								begin.tm_sec  = recvbuf[ipv6_len+23];//bob//0614
-								RTC_CNT =0;
-								now_time = mktime64(&begin);//19 
-								//修改時間 + 時間差  = 現在時間
-								SET_TIME_C0_INDEX = 1;//0714
-								udf_Set_Transmit(timeobis,&recvbuf[ipv6_len+15],13,0,0);		//0617	
-							}
-							
-							else if(ipv6check != ipv6_length)
-							{
-//							ELS61_Message_Queue(recvbuf,cavli_commandLength+13, 1);
-								Set_IP((char *)&recvbuf[12],recvbuf[11]);
-								
-								//recvbuf[recvbuf[8]*256 + recvbuf[9] + 9] = calculate_checksum((char *)&recvbuf[7],(recvbuf[8]*256 + recvbuf[9] + 2));
-		//						printf("\n\rchecksum = %02X \n\r", strbuf);
-								printf("=========== Send Am1 Buff ============\n\r");
-								for(i = 7;i<= (recvbuf[8]*256 + recvbuf[9] + 9);i++)
-								{
-									printf("%02X ",recvbuf[i]);
-									
-									
-								}
-								printf("\n\r=========================================\n\r");
-								for(i = 7;i<= (recvbuf[8]*256 + recvbuf[9] + 9);i++)
-								{
-									recv_c=recvbuf[i];
-									USART_SendData(UART7, recv_c);
-									while(!(UART7->STS & USART_FLAG_TXE));
-								}
-								memset(recvbuf,0x00,1500);
-							}
-							else
-							{
-								if( EVK_READ_FLAG == EVK_READ_START && ipv6check == ipv6_length)
-								{
-									log_info("EVK MODE");
-								}
-							}
-						
-						
-						}
-						else if(recvbuf[ipv6_len + 12]  == 0xFF || recvbuf[ipv6_len + 12]  == 0xFE || recvbuf[ipv6_len + 12]  == 0xEF || recvbuf[ipv6_len + 12]  == 0xFD)
-						{						
-							if(recvbuf[ipv6_len + 12]  == 0xEF)//RM Broadcast
-							{
-									log_info("RM OTA Broadcast.");
-									OTA_Role = OTA_Broadcast_RM;
-							}
-							else if(recvbuf[ipv6_len + 12]  == 0xFE)//OTA Alone
-							{
-								for(i = 12; i < 12 + recvbuf[11]; i++)
-								{
-									if(recvbuf[i] == ipv6_output[i-12])
-									{
-										ipv6check++;
-									}
-								}
-								if(ipv6check == ipv6_length)
-								{
-									log_info("LM OTA");
-									OTA_Role = OTA_LM;
-								}
-								else
-								{
-									memset(OTA_IPv6,0,sizeof(OTA_IPv6));
-									OTA_Role = OTA_Alone_RM;
-									OTA_IPv6_len = ipv6_len;
-									log_info("OTA IPv6 len : %d",OTA_IPv6_len);
-									memcpy(OTA_IPv6,&recvbuf[12],OTA_IPv6_len);
-									log_info("OTA Alone RM ipv6 : %s",OTA_IPv6);
-								}
-							}														
-							else if(recvbuf[ipv6_len + 12]  == 0xFD)//OTA LM RT581
-							{
-								OTA_Role = OTA_RT581_LM;
-								log_info("LM RT581 OTA Broadcast.");
-							}
-							OTA_SaveFlash(&recvbuf[0]);												
-						}	
-						else if(recvbuf[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
-						{
-							OTA_RetrySec = recvbuf[ipv6_len + 15];
-							OTATIMEOUT = recvbuf[ipv6_len + 16];
-							log_info("Set OTA timeout : ");
-							log_info("OTA_RetrySec : %d",OTA_RetrySec);
-							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-							OTAbuffer[0] = OTA_RetrySec;
-							OTAbuffer[1] = OTATIMEOUT;
-							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
-						}
-						else if(recvbuf[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
-						{
-							log_info("Read OTA timeout : ");
-							log_info("OTA_RetrySec : %d",OTA_RetrySec);
-							log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-							if(recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14] < 65535)
-								TASK_ID = recvbuf[ipv6_len + 13]*256 + recvbuf[ipv6_len + 14];
-							OTAbuffer[0] = OTA_RetrySec;
-							OTAbuffer[1] = OTATIMEOUT;
-							udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
-						}
-						else 
-						{
-							if(OTASTART == OTA_NOT_STARTED)
-								evaluate_commandAM2(&recvbuf[0]);
-							else
-								log_info("OTA in progress....");
-						}
-					}
-				
-
-				
-				
-				}
-				
-				else
-				{
-					log_info("Command CRC ERROR");
-				}
-			}
-			else 
-			{
-				COMMAND_ERROR_COUNT++;				
-				printf("Failed to parse the length.\n");
-			}
-				
-			
-//			parseLengthAndData((const unsigned char *)uart_read_data3, sizeof(uart_read_data3));
-			printf("\n\r");
-
-			if (CavliSend_Respond == _INIT && _CavliSendStatus != _IDLE)
-			{
-				_CavliSendStatus = _IDLE;
-				CavliSendStatusCount = 0;
-			}
-			switch(CavliSend_Respond)
-			{
-				case _INIT:
-				break;
-				case _SUCCESS:
-				break;
-				case _FAIL:
-				break;
-				default:
-				break;
-			}
-			
-		
-	}
-	
-	
-	else
-	{		
-		udf_Cavli_Command((char *)&uart_read_data3[0]);
-	}
-
-	if (strstr((const char *)uart_read_data3, "^SHUTDOWN") != NULL) // 4G OFF
-	{
-		if (GPIO_ReadInputDataBit(GPIOA, GPIO_Pins_8) == 0)
-		{
-			printf("NVIC_SystemReset:6\n\r");
-			NVIC_SystemReset();
-		}
-	}
-
-	
-	_CavliSendStatus = _IDLE;
-	CavliSendStatusCount = 0;
-	uart_len3=0;
-  uart_wait_cnt3=0;
-	uart_done_flag3=0; // continue other action
-}
-
-
-
 void udf_Check_UART7_IT(void)
 {
 	uint16_t chg;
@@ -3551,7 +3203,7 @@ void udf_UART7_Process(void)
 			}
 		}
 
-		if(printf_off == PRINTFOPEN)
+		if(printf_off == OPEN)
 		{
 			if(Ackcheck == 2)
 				log_info("==== Send to RM ack check =====");
@@ -3777,7 +3429,7 @@ void udf_UART7_Process(void)
 				}
 				else if(uart_read_data7[2]== 0x04 && uart_read_data7[4]== 0x01 && uart_read_data7[6]== 0x98)
 				{
-					if (printf_off == PRINTFCLOSE)
+					if (printf_off == CLOSE)
 					{
 						printf("ip set ok!\n\r");
 					}
@@ -3821,7 +3473,7 @@ void udf_UART7_Process(void)
 	//					printf("sendrfbusyflag = %d",sendrfbusyflag);
 	//					
 	//					memset(Send_RF_lastcommand, 0, sizeof(Send_RF_lastcommand));
-	//					if (printf_off == PRINTFCLOSE)
+	//					if (printf_off == CLOSE)
 	//					{
 	//						printf("send udp hex data ok!\n\r");
 	//					}
@@ -3831,7 +3483,7 @@ void udf_UART7_Process(void)
 			//		RF_command_current_flag = 1;
 					sendrfbusyflag = 0;
 					sendrfbusyflagstart = 0;
-					if (printf_off == PRINTFCLOSE)
+					if (printf_off == CLOSE)
 					{
 						printf("command ok \n\r");
 					}
@@ -3957,7 +3609,7 @@ void udf_UART7_Process(void)
 						}
 						else if(uart_read_data7[2]== 0x04 && uart_read_data7[4]== 0x01 && uart_read_data7[6]== 0x98)
 						{
-							if (printf_off == PRINTFCLOSE)
+							if (printf_off == CLOSE)
 							{
 								printf("ip set ok!\n\r");
 							}
@@ -3979,7 +3631,7 @@ void udf_UART7_Process(void)
 							printf("sendrfbusyflag = %d",sendrfbusyflag);
 							
 							memset(Send_RF_lastcommand, 0, sizeof(Send_RF_lastcommand));
-							if (printf_off == PRINTFCLOSE)
+							if (printf_off == CLOSE)
 							{
 								printf("send udp hex data ok!\n\r");
 							}
@@ -3989,7 +3641,7 @@ void udf_UART7_Process(void)
 					//		RF_command_current_flag = 1;
 							sendrfbusyflag = 0;
 							sendrfbusyflagstart = 0;
-							if (printf_off == PRINTFCLOSE)
+							if (printf_off == CLOSE)
 							{
 								printf("command ok \n\r");
 							}
@@ -4044,24 +3696,22 @@ void udf_USART2_Process(void)
 	CustomTm p = {0};
 	const char *keyword = "OTARMSTART ";
 	char *start_ptr;
-	char console_str[50];
 	char output[50];
 	int str_length,num=0;
 	unsigned char write_buf[82]={0};
 	char csq_command[1]={0};
 	char obis_data[20]={ 0x07, 0x01, 0x00, 0x63, 0x01, 0x00, 0xFF, 0x02,
-															0x02, 0x06, 0x00, 0x00, 0x00, 0x01, 0x06, 0x00, 0x00, 0x00, 0x04};
-	char ACtest[81] = {0x8E, 0x00, 0x4D, 0xAC, 0x0F, 0xB0, 0x44, 0x93, 0x00, 0x45, 0x03, 0x1A, 0x66, 0x64, 0x30, 0x30, 0x3A, 0x64, 0x62, 0x38, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x34, 0x32, 0x63, 0x33, 0x3A, 0x36, 0x30, 0x34, 0x32, 0xAC, 0x00, 0x00, 0x35, 0xFF, 0xA8, 0xD4, 0xD4, 0xA8, 0x1C, 0xEE, 0xBE, 0x5E, 0x7C, 0x3B, 0x0D, 0xB5, 0x76, 0xB3, 0x2D, 0xED, 0xFB, 0x96, 0xAF, 0x6C, 
-	0xEF, 0x8C, 0x36, 0xAA, 0x03, 0x6B, 0xA8, 0xFB, 0x5D, 0x7F, 0x1C, 0x30, 0x03, 0x74, 0xC0, 0x6C, 0xD4, 0x8E};
+											 0x02, 0x06, 0x00, 0x00, 0x00, 0x01, 0x06, 0x00, 0x00, 0x00, 0x04
+										 };
+	uint8_t register_buffer[]={0x93, 0x00, 0x96, 0x30, 0x15, 0x66, 0x64, 0x30, 0x30, 0x3A, 0x64, 0x62, 0x38, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x36, 0x34, 0x02, 0x00, 0x01, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x37, 0x30, 0x30, 0x30, 0x30, 0x39, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x39, 0x30, 0x30, 0x30, 0x44, 0x31, 0x41, 0x43, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x30, 0x31, 0x30, 0x30, 0x38, 0x54, 0x68, 0x72, 0x65, 0x61, 0x64, 0x5F, 0x53, 0x75, 0x62, 0x47, 0x5F, 0x44, 0x41, 0x53, 0x2F, 0x32, 0x30, 0x32, 0x34, 0x30, 0x36, 0x32, 0x35, 0x5F, 0x76, 0x31, 0x3B, 0x20, 0x52, 0x54, 0x35, 0x38, 0x31, 0x3B, 0x20, 0x4A, 0x75, 0x6E, 0x20, 0x32, 0x35, 0x20, 0x32, 0x30, 0x32, 0x34, 0x20, 0x31, 0x36, 0x3A, 0x30, 0x33, 0x3A, 0x34, 0x32, 0x1B, 0x4C, 0x4D, 0x20, 0x32, 0x30, 0x32, 0x34, 0x2F, 0x38, 0x2F, 0x31, 0x33, 0x20, 0x31, 0x34, 0x3A, 0x31, 0x34, 0x3A, 0x30, 0x35, 0x20, 0x4E, 0x42, 0x49, 0x4F, 0x54, 0xAC};
+
 	char flash_YOKE[4]={0x59,0x4f,0x4b,0x45};
 	char responeflashset[150];
 //	char ota_test[4] = {0x07, 0xD0, 0x00, 0xff};
 	unsigned char ota_test1[1024];
 	char check_ota[1]={0};
-	char version_buffer[300];
-	char otatest[60]={0x8E, 0x00, 0x38, 0x6F, 0x46, 0x27, 0x6C, 0x93, 0x00, 0x30, 0x03, 0x1A, 0x66, 0x64, 0x30, 0x30, 0x3A, 0x64, 0x62, 0x38, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x30, 0x3A, 0x31, 0x3A, 0x38, 0x64, 0x35, 0x64, 0x3A, 0x34, 0x32, 0x61, 0x61, 0xFE, 0x80, 0xE4, 0x06, 0xF6, 0x80, 0x2C, 0xAB, 0x37, 0x4E, 0xE6, 0x55, 0xFF, 0xA4, 0x08, 0xBA, 0xFC, 0x9F, 0x7C, 0xAD, 0xDA, 0x8E};
-	
-	if(GPIO_30 == 1)
+  char tes[38]={0xAA, 0xAB, 0xD1, 0x03, 0x14, 0x00, 0xAC, 0x0F, 0x6A, 0x49, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46, 0xAB, 0xAA, 0xAA, 0xAB, 0xE1, 0x83, 0x00, 0x00, 0x62, 0xAB, 0xAA};
+		if(GPIO_30 == 1)
 	{
 		for (i = 0; i < uart_len2; i++) 
 		{
@@ -4069,6 +3719,33 @@ void udf_USART2_Process(void)
 			while(!(UART7->STS & USART_FLAG_TXE));
 		}
 	}
+	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
+	{
+		
+		if(NBTESET == 0)
+		{
+			ip_domain = "epc.aimigotek.com";
+			NBTESET = 1;
+		}
+		else
+		{
+			ip_domain = "218.211.170.209";
+			NBTESET = 0;
+		}
+		log_info("NBTESET = %d",NBTESET);
+	}
+	if (strstr((const char *)uart_read_data2, "testtimeout") != NULL)
+	{
+		if(TIMEOUTTEST)
+			TIMEOUTTEST = 0;
+		else
+			TIMEOUTTEST = 1;
+		log_info("TIMEOUTTEST = %d",TIMEOUTTEST);
+	}
+	if (strstr((const char *)uart_read_data2, "NBCommand --help") != NULL)
+  {
+		printAllCommands();
+  }
 	else if(strstr((const char *)uart_read_data2, "help") != NULL)
 	{
 		log_info("\nCommon commands :");
@@ -4080,14 +3757,17 @@ void udf_USART2_Process(void)
 		log_info("version               --> RT581 version");
 		log_info("state                 --> RT581 Role");
 		log_info("SrtDst 1 / 0          --> Enable / Disable source purpose debug information.");
+		log_info("NBCommand             --> NBIOT Command Sending");
+		log_info("NBCommand --help      --> NBIOT Command Help");
 		log_info("otastatus             --> Check OTA status");
 		log_info("OTARMSTART            --> Local OTA RM Start");	
 		log_info("====================================================================================");
 		log_info("\nUncommon commands:");
 		log_info("====================================================================================");
 		log_info("test1                 --> Broadcast loadprofile Command to RM");		
+		log_info("NBIOT pin reset       --> NBIOT pin reset");
 		log_info("RT581 pin reset       --> RT581 pin reset");
-		log_info("RT581 Command reset   --> RT581 command reset");
+		log_info("ResetRF               --> RT581 command reset");
 		log_info("Register test         --> Send register to HES");	
 		log_info("log_level_1           --> disable encryption and decryption, leaving only plaintext");
 		log_info("log_level_2           --> display all encrypted and decrypted content");
@@ -4097,44 +3777,68 @@ void udf_USART2_Process(void)
 		log_info("OTADEBUG 1 / 0        --> Turn on / Turn off on debugging for OTA transmission to RT581.");
 		log_info("ReadFlash 1 / 0       --> Enable / Disable debug output for flash read operations.");
 		log_info("CRCCHECK 1 / 0        --> Enable / Disable verification CRC debug");
+		log_info("NBDEBUG 1 / 0         --> Enable / Disable  debug during NBIOT reception");
+		log_info("NBDEBUG 2             --> Enable more detailed debugging during the NBIOT reception process.");
 		log_info("====================================================================================");
 	}
 
+
+	else if (strstr((const char *)uart_read_data2, "NBCommand") != NULL)
+  {
+		NBIOT_Manual_Command((char *)uart_read_data2);
+  }
+	else if(strstr((const char *)uart_read_data2, "NBIOT pin reset") != NULL)
+	{
+		udf_NBIOT_Bootup();
+	}
+	
+	else if(strstr((const char *)uart_read_data2, "testsent") != NULL)
+	{
+		NBIOTBootSteps = NBIOT_Preliminary_Work_Completed;
+		NBIOTReady = STATUS_4G_Ready;
+		flag_loadprofile_it =1;
+//		memcpy(NBIOT_Queue[0],payload_data,121);
+//		for(i = 0; i < uart_len3; i++)
+//			printf("%02X ",payload_data[i]);
+//		printf("\n");
+//		uart_len3 = 121;
+//		for(i = 0; i < uart_len3; i++)
+//			printf("%02X ",NBIOT_Queue[0][i]);
+//		NBIOT_Queue[0][118] = calculate_checksum(&NBIOT_Queue[0][2],116);
+//		printf("\n");
+//		NBINDEX = 1;
+	}
+	else if(strstr((const char *)uart_read_data2, "testuart") != NULL)
+	{
+		log_info("testuart");
+		for (i = 0; i < 38; i++) 
+		{
+        buffer_write(&uart3_buffer, tes[i]);
+    }
+//		while (buffer_read(&uart3_buffer, &data) == 0) 
+//		{
+//        printf("%02X ", data);
+//    }
+		process_uart3_data();
+	}
 	if(strstr((const char *)uart_read_data2, "loglevel?") != NULL)
 	{
 		if(LOGLEVEL2 == LOGLEVEL2CLOSE)
 			log_info("log level 1");
 		else 
 			log_info("log level 2");
-	}
-	
+	}	
 	if(strstr((const char *)uart_read_data2, "version") != NULL)
 	{
+		log_info("version");
 		send_Rafael_command(0, 0xA0, 0);
 	}
-	if(strstr((const char *)uart_read_data2, "nbtest") != NULL)
-	{
-		register_command();
-	}
-	else if(strstr((const char *)uart_read_data2, "OTALM") != NULL)
-	{
-		OTAPackets[0] = 0;
-		OTAPackets[1] = 70;
-		ota_current_packet = 70;
-		OTA_totalPackets =116;
-		finalOtaPacketLength = 500;
-		log_info("OTA_totalPackets: %d", OTA_totalPackets);
-		log_info("finalOtaPacketLength: %d", finalOtaPacketLength);
-		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
-		OTASTART = OTA_DOWNLOAD;
-		OTA_Role = OTA_LM;
-		udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
-	}
+	
 	else if(strstr((const char *)uart_read_data2, "state") != NULL)
 	{
 		send_Rafael_command(0, 0x51, 0);
 	}
-	else if(strstr((const char *)uart_read_data2, "RT581 Command reset") != NULL)
+	else if(strstr((const char *)uart_read_data2, "ResetRF") != NULL)
 	{
 		sendAscii("reset",0xF1);
 	}
@@ -4173,6 +3877,24 @@ void udf_USART2_Process(void)
 		log_info("Disable debug during UART7 reception.");
 	
 	}
+	else if(strstr((const char *)uart_read_data2, "NBDEBUG 2") != NULL)
+	{
+		NBdebug = 2;
+		log_info("Enable more detailed debugging during the NBIOT reception process.");
+	
+	}
+	else if(strstr((const char *)uart_read_data2, "NBDEBUG 1") != NULL)
+	{
+		NBdebug = OPEN;
+		log_info("Enable debug during NBIOT reception.");
+	
+	}
+	else if(strstr((const char *)uart_read_data2, "NBDEBUG 0") != NULL)
+	{
+		NBdebug = CLOSE;
+		log_info("Disable debug during NBIOT reception.");
+	
+	}
 	else if(strstr((const char *)uart_read_data2, "OTADEBUG 1") != NULL)
 	{
 		OTADEBUG = OPEN;
@@ -4208,6 +3930,19 @@ void udf_USART2_Process(void)
 		CRCCHECK = CLOSE;
 		log_info("Disable RT581 verification CRC debug");
 	}
+	else if (strstr((const char *)uart_read_data2, "SrtDst 1") != NULL)
+	{
+		SrtDst_flag = OPEN;
+		printf("Enable source purpose debug information.\n");
+	}
+	else if (strstr((const char *)uart_read_data2, "SrtDst 0") != NULL)
+	{
+		if (printf_off == OPEN)
+		{
+			printf("Disable source purpose debug information.\n");
+			SrtDst_flag = CLOSE;
+		}
+	}
 	else if(strstr((const char *)uart_read_data2, "otastatus") != NULL)
 	{	
 		send_Rafael_command(check_ota, 0xC0, 0);
@@ -4215,55 +3950,6 @@ void udf_USART2_Process(void)
 	else if(strstr((const char *)uart_read_data2, "csqcommand") != NULL)
 	{
 		udf_Broadcast_Rafael_data(TASK_ID, 0x17,&csq_command[0],3,0);
-	}
-	else if(strstr((const char *)uart_read_data2, "vertest") != NULL)
-	{
-		version_buffer[0] = RT581version_length;
-		log_info("RT581_length = %d",version_buffer[0]);
-		
-		strcpy(&version_buffer[1], (char *)RT581version);
-		
-		log_info("VERSION length = %d",strlen(VERSION));
-		version_buffer[1 + RT581version_length] = strlen(VERSION);
-		
-		strcpy(&version_buffer[2 + RT581version_length], VERSION);
-		udf_Rafael_data(1,0xBB,&version_buffer[0],3,2 + RT581version_length + strlen(VERSION));
-		
-			udf_Broadcast_Rafael_data(TASK_ID, 0xBB,version_buffer,3,0);
-		
-	}
-	else if(strstr((const char *)uart_read_data2, "OTATEST") != NULL)
-	{
-		log_info("test ota");
-		OTA_CHECK_RT581_IDLE_StartTime = (uint64_t)now_time + RTC_CNT;
-		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
-		OTASTART = OTA_CHECK_RT581_IDLE;
-		OTA_Role = OTA_RT581_LM;
-		OTA_totalPackets = 216;
-		finalOtaPacketLength = 59;
-
-//		log_info("OTA START");
-//		FLASH_Unlock();
-//		FLASH_ErasePage(APP_UPGRADE_FLAG_ADDR);
-//		FLASH_ProgramWord(APP_UPGRADE_FLAG_ADDR, APP_UPGRADE_FLAG);
-//		FLASH_Lock();
-//		Delay2(100);
-//		NVIC_SystemReset(); // Software Reset
-	}
-	else if(strstr((const char *)uart_read_data2, "OTAC0") != NULL)
-	{
-		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
-		OTASTART = OTA_CHECK_RT581_IDLE;
-		OTA_Role = OTA_Alone_RM;
-		OTA_IPv6_len = otatest[11];
-		memcpy(OTA_IPv6,&otatest[12],OTA_IPv6_len);
-		OTA_totalPackets = 246;
-		finalOtaPacketLength = 310;
-		log_info("OTA LEN = %d",OTA_IPv6_len);
-		log_info("ipv6 : %s",OTA_IPv6);
-		
-		
-	
 	}
 	else if(strstr((const char *)uart_read_data2, "OTARMSTART") != NULL)
 	{
@@ -4302,9 +3988,10 @@ void udf_USART2_Process(void)
 		
 	
 	}
+	
 	else if(strstr((const char *)uart_read_data2, "OTAAM2") != NULL)
 	{
-		OTA_STARTTIME = (uint64_t)now_time + RTC_CNT;
+		OTA_STARTTIME = (uint32_t)now_time + RTC_CNT;
 		OTASTART = OTA_CHECK_RT581_IDLE;
 		OTA_Role = OTA_LM;
 		printf("OTASTART");
@@ -4312,54 +3999,23 @@ void udf_USART2_Process(void)
 	}
 	if(strstr((const char *)uart_read_data2, "flagtest") != NULL)
 	{
-		CavliSend_Respond = _INIT;
-		_CavliSendStatus =  _BUSY;
-		Cavli_Send = CIPCLOSE;
 			receivebusyflag = 1;
-			receivebusyflagstart = (uint64_t)now_time + RTC_CNT;
+			receivebusyflagstart = (u32)now_time + RTC_CNT;
 			sendrfbusyflag = 1;
-			sendrfbusyflagstart = (uint64_t)now_time + RTC_CNT;
+			sendrfbusyflagstart = (u32)now_time + RTC_CNT;
 			sendels61busyflag = 1;
-			sendels61busyflagstart = (uint64_t)now_time + RTC_CNT;
+			sendels61busyflagstart = (u32)now_time + RTC_CNT;
 			On_Demand_Reading_Type = 1;
-			ondemandreadingstart = (uint64_t)now_time + RTC_CNT;
+			ondemandreadingstart = (u32)now_time + RTC_CNT;
 			CONTINUE_BUSY = 1;
-			continuebusyflagstart = (uint64_t)now_time + RTC_CNT;
+			continuebusyflagstart = (u32)now_time + RTC_CNT;
 			Socket_CONNECT = 1;
-			Socket_CONNECT_StartTime = (uint64_t)now_time + RTC_CNT;
-			CAVLI_BUSY = 1;
+			Socket_CONNECT_StartTime = (u32)now_time + RTC_CNT;
 	}
-	if(strstr((const char *)uart_read_data2, "ACcommand") != NULL)
-	{
-		printf("AM1 command\n\r");
-		Set_IP((char *)&ACtest[12],ACtest[11]);
-		
-
-		printf("=========== Send Am1 Buff ============\n\r");
-		for(i = 7;i<= (ACtest[8]*256 + ACtest[9] + 9);i++)
-		{
-			printf("%02X ",ACtest[i]);			
-		}
-		printf("\n\r=========================================\n\r");
-		for(i = 7;i<= (ACtest[8]*256 + ACtest[9] + 9);i++)
-		{
-			recv_c=ACtest[i];
-			USART_SendData(UART7, recv_c);
-			while(!(UART7->STS & USART_FLAG_TXE));
-		}
-
-
-	}
-
-	if(strstr((const char *)uart_read_data2, "4gboot_test") != NULL)
-	{
-		udf_Cavli_Bootup();
-	}
-
 	else if(strstr((const char *)uart_read_data2, "OTA_flash_1") != NULL)
 	{
 		wFlashAddr = FLASH_BKP_ADDR + 1024 * i;
-			log_info("flah save to: %d",wFlashAddr);
+			log_info("flash save to: %d",wFlashAddr);
 			ReadFlashData_Word(wFlashAddr, ota_test1, 305);
 			printf("\n");
 
@@ -4370,8 +4026,8 @@ void udf_USART2_Process(void)
 	{
 		printf("Register !\n");
 		register_command();
-		//udf_ELS61_atcmd("\r\nAT^SISC=2\r\n");
-
+		//NBIOT_SendFunction((char *)register_buffer,0x20,0x00,sizeof(register_buffer));
+//		register_command();
 	}
 
 	
@@ -4607,7 +4263,7 @@ void udf_USART2_Process(void)
 			han_send_cnt=1;
 		}
 		
-		if (printf_off == PRINTFCLOSE) // frank,201810
+		if (printf_off == CLOSE) // frank,201810
 		{
 			{
 				for (i=0; i<uart_len2; i++)
@@ -4641,20 +4297,19 @@ void udf_USART2_Process(void)
 		now_time = mktime64(&begin);
 		custom_localtime(now_time, &p);
 		printf("%d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
-
 		
 	}
 	else if (strstr((const char *)uart_read_data2, "debug 1") != NULL)
 	{
-		printf_off = PRINTFOPEN;
+		printf_off = OPEN;
 		printf("DEBUG OPEN\n");
 	}
 	else if (strstr((const char *)uart_read_data2, "debug 0") != NULL)
 	{
-		if (printf_off == PRINTFOPEN)
+		if (printf_off == OPEN)
 		{
 			printf("DEBUG CLOSE\n");
-			printf_off = PRINTFCLOSE;
+			printf_off = CLOSE;
 			UART7Errordebug = CLOSE;
 			OTADEBUG = CLOSE;
 			ReadFlash_DEBUG = CLOSE;
@@ -4662,27 +4317,7 @@ void udf_USART2_Process(void)
 			SrtDst_flag = CLOSE;
 		}
 	}
-	else if (strstr((const char *)uart_read_data2, "SrtDst 1") != NULL)
-	{
-		SrtDst_flag = OPEN;
-		printf("Enable source purpose debug information.\n");
-	}
-	else if (strstr((const char *)uart_read_data2, "SrtDst 0") != NULL)
-	{
-		if (printf_off == PRINTFOPEN)
-		{
-			printf("Disable source purpose debug information.\n");
-			SrtDst_flag = CLOSE;
-		}
-	}
-	else if (strstr((const char *)uart_read_data2, "AT") != NULL)
-	{
-		sprintf(console_str, "\r\n%s\r\n",uart_read_data2);
-		printf("\r\n%s\r\n",uart_read_data2);
-		udf_Cavli_atcmd(console_str);
-		_CavliSendStatus = _IDLE;
-		CavliSendStatusCount = 0;
-	}
+
 	else if (strstr((const char *)uart_read_data2, "FAN") != NULL)
 	{
 		if (strstr((const char *)uart_read_data2, "SYS_RESTART") != NULL)
@@ -4692,6 +4327,28 @@ void udf_USART2_Process(void)
 			printf("AM2 Ver:%dA\n\n",VER);
 			
 		}
+		/*
+		else if(strstr((const char *)uart_read_data2, "SYS_QUEUE") != NULL)
+		{
+			printf("RFin:%d\n\n",RFinPointer);
+			
+			printf("RFout:%d\n\n",RFoutPointer);
+			
+			printf("RF_IO_Dif:%d\n\n",RF_IO_Difference);
+			
+			printf("ELS61in:%d\n\n",ELS61inPointer);
+			
+			printf("ELSout:%d\n\n",ELS61outPointer);
+			
+			printf("ELS_IO_Dif:%d\n\n",ELS61_IO_Difference);
+			
+		}*/
+//		else if(strstr((const char *)uart_read_data2, "RF_INFO") != NULL)
+//		{
+//			printf("RF_NO. = [%d]\n\n",node_address);
+//			
+//		//	RF_INFO(Initial_Value[4]);
+//		}
 	}
 	
 //flash - 接線設定
@@ -4719,132 +4376,6 @@ void udf_USART2_Process(void)
 		}
 	}
 				////////////////flash -read/write////////////////////////////
-
-//	if(uart_read_data2[0] == 0xfa && uart_read_data2[2] == 0xfa && uart_len2 == 3)
-//	{
-//		if(uart_read_data2[1] == 0x01)
-//		{
-//			printf("FLASH READ go\n\r");
-//			ReadFlashData_Normal(RegisterAddress, (uint8_t *) Initial_Value, 81)	;
-//		}	
-//		else if(uart_read_data2[1] == 0x02)
-//		{
-//			printf("\n\rWrite in Flash!!!! \n\r");
-//			WriteFlashData((uint64_t) 0x08030000, write_buf, 81 );
-//		//	ReadFlashData_Normal((uint64_t) 0x08030000, (uint8_t *) GETFlashData, 111)	;
-//		}
-//		else if(uart_read_data2[1] == 0x03)
-//		{
-//			printf("\n\rSend AM1 Register Packet!!!\n\r");
-//			AMobile_Register(REG_AM1,SST_OFF);			
-//		}
-//		else if(uart_read_data2[1] == 0x33)
-//		{
-//			printf("\n\rSend AM1 SST packet!!!\n\r");
-//			AMobile_Register(REG_AM1,1);			
-//		}		else if(uart_read_data2[1] == 0x04)
-//		{
-//			printf("\n\rSend AM2 Register Packet!!!\n\r");
-//			AMobile_Register(REG_AM2,SST_OFF);			
-//		}
-//		else if(uart_read_data2[1] == 0x44)
-//		{
-//			printf("\n\rSend AM2 SST packet!!!\n\r");
-//			AMobile_Register(REG_AM2,SST_ON);			
-//		}
-//		else if(uart_read_data2[1] == 0x00)
-//		{
-//			Register_Password();			
-//		}
-//		else if(uart_read_data2[1] == 0xEE)
-//		{
-//			ELS61_Message_Queue(set_com	,39, 1);	
-//		}
-//		else if(uart_read_data2[1] == 0xFF)
-//		{
-//			for(i=0 ;i<1500; i++)
-//				cavli_databuff[i] = i;
-//			cavli_databuff[9] = 0x05;
-//			cavli_databuff[10] = 0xCF;
-
-//			CAVLI_Data_Len = 1500;
-//			
-//			els61_arrived =	1;
-//			cavli_done =	0;
-//			CAVLI_BUSY = 1;
-//			uart_len3	=	0;
-//			uart_wait_cnt3	=	0;
-//			uart_done_flag3	=	0; // continue other action
-//		}
-//	}
-//	
-//	//Charles code
-//	if (uart_read_data2[0] == 0x07 && uart_read_data2[1] == 0x00 &&
-//			uart_read_data2[2] == 0x00 && uart_read_data2[3] == 0x15 &&
-//			uart_read_data2[4] == 0x00 && uart_read_data2[5] == 0x08 &&
-//			uart_read_data2[6] == 0xFF)
-//	{
-//		if(uart_read_data2[7] == 0x02){
-//			On_Demand_Reading();
-//		}else if(uart_read_data2[7] == 0xA3 && uart_read_data2[8] == 0x05){
-//			printf("ALT On Demand Reading!\n\r");
-//			AM2Response[0] = 0x05;
-//			blockType = 0xA2;
-//			cmdTXT_Len = 1;
-//			lengthCount = 0;
-//			
-//			RFSendFlag = 3;//3: for AM2Response
-//			blockType = 0x05;
-//		}
-//	}
-//	else if(uart_read_data2[0] == 0x08){
-//		Register_Password();
-//	}
-//	else if(uart_read_data2[0] == 0xA2 && uart_read_data2[1] == 0x03){
-//		printf("Load Profile Initiative Response!\n\r");
-//		AM2Response[0] = 0x03;
-//		blockType = 0xA2;
-//		cmdTXT_Len = 1;
-//		lengthCount = 0;
-//		
-//		RFSendFlag = 3;//3: for AM2Response
-//		//RF_BlockTransmit(AM2Response, blockType, length, lengthCount, AM1Address);
-//		blockType = 0x03;
-//	}else if(uart_read_data2[0] == 0xA2 && uart_read_data2[1] == 0x04){
-//		printf("Midnight Initiative Response!\n\r");
-//		AM2Response[0] = 0x04;
-//		blockType = 0xA2;
-//		cmdTXT_Len = 1;
-//		lengthCount = 0;
-//		
-//		RFSendFlag = 3;//3: for AM2Response
-//		//RF_BlockTransmit(AM2Response, blockType, length, lengthCount, AM1Address);
-//		blockType = 0x04;
-//	}else if(uart_read_data2[0] == 0xA2 && uart_read_data2[1] == 0x05){
-//		printf("ALT Initiative Response!\n\r");
-//		AM2Response[0] = 0x05;
-//		blockType = 0xA2;
-//		cmdTXT_Len = 1;
-//		lengthCount = 0;
-//		
-//		RFSendFlag = 3;//3: for AM2Response
-//	(AM2Response, blockType, length, lengthCount, AM1Address);
-//		blockType = 0x05;
-//	}
-//	else if(uart_read_data2[0] == 0xCB && uart_read_data2[1] == 0xFE && uart_read_data2[3] == 0xFE && uart_read_data2[4] == 0xCB && uart_len2 == 5){//Adjust Frequency
-//		printf("[udf_USART2_Process(void)]Change RF Channel!!\n\r");
-//		RF_FrequencyAdjustment(uart_read_data2[2]);
-//	}else if(uart_read_data2[0] == 0xCB && uart_read_data2[1] == 0xEF && uart_read_data2[3] == 0xEF && uart_read_data2[4] == 0xCB && uart_len2 == 5){
-//		printf("[udf_USART2_Process(void)]config_table[] = ");
-//		for(i = 0; i < 331; i++){
-//			printf( "%02X ", config_table[i]);
-//			
-//		}
-//		printf("\n\r");
-//	}else if(uart_read_data2[0] == 0xDB && uart_read_data2[2] == 0xDB && uart_len2 == 3){//Inspect or Reset all parameters
-//		printf("[udf_USART2_Process(void)]Inspect ALL RF Vaiables!!\n\r");
-//		RF_State_of_Parameters(uart_read_data2[1]);
-//	}
 
 	
 
@@ -6232,7 +5763,7 @@ void udf_printf(char *msg)
 	{
 		c = msg[i];
 
-		if (printf_off == PRINTFOPEN)
+		if (printf_off == OPEN)
 		{
 			USART_SendData(USART2, c);
 			while(!(USART2->STS & USART_FLAG_TXE));
@@ -7895,7 +7426,7 @@ void GPIO_Configuration(void)
 	
 
 //	 //last 1s
-	udf_Cavli_Bootup(); 
+	udf_NBIOT_Bootup(); 
 	GPIO_InitStruct.GPIO_Pins =  GPIO_Pins_5 | GPIO_Pins_6 |	GPIO_Pins_7 |	GPIO_Pins_11;// |	GPIO_Pins_15;
 	GPIO_InitStruct.GPIO_Mode = GPIO_Mode_OUT_PP;
 	GPIO_InitStruct.GPIO_MaxSpeed = GPIO_MaxSpeed_50MHz;
@@ -9792,29 +9323,6 @@ void false_data(unsigned char *cmdbuf,u16 len,u8 type)
 		}
 
 }
-void SetOKDerBooFan(uint8_t RuOK, uint8_t recPK,uint8_t AckType)
-{
-	int i =0,cks=0;
-	unsigned char OKPk[64]={0x8E,
-	0,0,0,0, 0,0,0,0,
-	0x00,0x03,0x13,0,0x00,0x01,0xff,0x8E  };
-
-	for(i=0;i<4;i++)
-		OKPk[i+1] = Initial_Value[i];
-	
-		OKPk[5] = 0xFF;
-		OKPk[6] = 0xFF;
-		OKPk[7] = 0xFF;
-		OKPk[8] = 0xFF;
-	OKPk[12] = AckType;
-	OKPk[13] = RuOK; //get packet statue
-	OKPk[14] = recPK;//receive packet num
-	for(i=1;i<=14;i++)
-		cks += OKPk[i];  
-	OKPk[15] = cks;
-	udf_Cavli_Send(&OKPk[0]);
-}
-
 void SetTouQuanBu()
 {
 	unsigned char specialTOUobis[9] = {0x0B ,00, 00, 0x0B ,00 ,00 ,0xFF ,0x02 ,00};
@@ -10183,49 +9691,6 @@ void Notification_Buff(unsigned char *auto_data)
 //	else
 //		RF_MessageQueue(auto_send_data, data_len+14, 1);
 }
-void On_Demand_type_buff(uint8_t type,unsigned char *auto_data)
-{
-	unsigned char auto_send_data[1000];
-//	
-	int i,data_len,check_sum =0;
-
-//#elif AMType == 2
-	auto_send_data[0] = 0x8E;
-	for(i = 0;i <= 3;i++)
-		auto_send_data[i+1] =selfAddress[i];
-	auto_send_data[5] = 0xFF;
-	auto_send_data[6] = 0xFF;
-	auto_send_data[7] = 0xFF;
-	auto_send_data[8] = 0xFF;
-
-	data_len = ((auto_data[1]-0xA0)*256+auto_data[2] + 2 )+2;//資料長度
-	auto_send_data[9] = data_len/256;
-	auto_send_data[10] = (data_len%256) ;
-	auto_send_data[11] = type;
-	
-		//A3任務代碼
-		auto_send_data[12] = Tesk_ID;
-	
-		for(i = 0;i <= data_len; i++)
-			auto_send_data[i+13] = auto_data[i];
-		for(i = 1;i <= data_len+12; i++)
-			check_sum+=auto_send_data[i];
-		auto_send_data[data_len+13] = check_sum;
-		auto_send_data[data_len+14] = 0x8E;
-	if(flag_Power_Off == 0)	
-	{
-		if(CONTINUE_BUSY == 0 && POWERONFLAG == 0)
-		{
-//			RF_MessageQueue(auto_send_data, data_len+14, 1);
-			On_Demand_ID = 0;
-		}
-		else
-		{
-			udf_Cavli_Send(auto_send_data);
-			On_Demand_ID = 1;
-		}
-	}
-}
 void on_Demand_Task_Assembly(unsigned char *auto_data,uint16_t ct_len,unsigned char *pt_confirm)
 {
 //	unsigned char auto_send_data[1000];
@@ -10313,73 +9778,7 @@ void on_Demand_Task_Assembly(unsigned char *auto_data,uint16_t ct_len,unsigned c
 		}
 	}
 }
-void On_Demand_Task_Group(uint8_t type)
-{
-//	unsigned char auto_send_data[1000];
-	
-	int i = 0 ,data_len,check_sum = 0,j = 0;
-//	unsigned char obis_data[10]={	0x00, 0x07, 0x01, 0x00,  0x63, 0x01, 0x00, 0xFF, 0x02, 0x00};
-//#elif AMType == 2
-	On_Demand_Task_Buff[0] = 0x8E;
-	for(i = 0;i <= 3;i++)
-		On_Demand_Task_Buff[i+1] =selfAddress[i];
-	On_Demand_Task_Buff[5] = 0xFF;
-	On_Demand_Task_Buff[6] = 0xFF;
-	On_Demand_Task_Buff[7] = 0xFF;
-	On_Demand_Task_Buff[8] = 0xFF;
-	data_len = On_Demand_length +2;//資料長度
-	printf("On_Demand_length = %d\n",On_Demand_length);
-	
-	On_Demand_Task_Buff[9] = data_len/256;
-	On_Demand_Task_Buff[10] = (data_len%256);
-	On_Demand_Task_Buff[11] = type;
-	
-	//A3任務代碼
-	On_Demand_Task_Buff[12] = Tesk_ID;
-	for(i = 1;i < data_len +11; i++)
-		check_sum+=On_Demand_Task_Buff[i];
-	On_Demand_Task_Buff[data_len+11] = check_sum;
-	On_Demand_Task_Buff[data_len+12] = 0x8E;
-	printf("On_Demand_Task_Buff = ");
-	for(i=0;i<data_len+13;i++,j++)
-	{
-		printf("%02X ",On_Demand_Task_Buff[i]);
-		
-	}
-	printf("\n");
-	printf("On_Demand_length = %d \n",data_len+13);
-	
 
-	udf_Cavli_Send(On_Demand_Task_Buff);
-	memset(On_Demand_Task_Buff, 0, sizeof(On_Demand_Task_Buff));
-	On_Demand_length = 0;
-	On_Demand_Reading_Type = 0;
-	ondemand_idle=0; // frank,201811
-}
-void Reset_FAN()
-{	
-	char RestBuff[50];//strbuf[128],
-	int i,check_sum =0;//,data_len
-		RestBuff[0] = 0x8E;
-		for(i = 0;i <= 3;i++)
-			RestBuff[i+1] =selfAddress[i];
-		RestBuff[5] = 0xFF;
-		RestBuff[6] = 0xFF;
-		RestBuff[7] = 0xFF;
-		RestBuff[8] = 0xFF;
-
-		RestBuff[9] = 0x00;
-		RestBuff[10] = 0x01;
-		RestBuff[11] = 0x26;
-		
-		for(i = 1;i <= 11; i++)
-			check_sum+=RestBuff[i];		
-		RestBuff[12] = check_sum;
-		RestBuff[13] = 0x8E;
-		udf_Cavli_Send((unsigned char *)RestBuff);
-		RESETFLAG = 1;
-		
-}
 int is_hex_digit(char c) {
     return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F');
 }
@@ -10571,13 +9970,6 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	Rafael_data[RF_len + 8] = 0x8E;
 	
 
-//	printf("DAS DATA:\n\r");
-//	for(i= 0; i < (RF_len + 9); i++)
-//	{
-//		printf( "%02X ", Rafael_data[i]);
-//		
-//	}
-//	printf("\n\r");
 	IWDG_ReloadCounter();
 	
 	if(Assemble_RF_flag == 0 && target_pos == 4)
@@ -10597,14 +9989,13 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 					}
 					memcpy(RF_Block_Queue[sendIndex], Rafael_data, COMMAND_LENGTH);
 					sendIndex++;
-					log_info("Save Command to CavliQueue %d / %d ",sendIndex,QUEUE_SIZE);
-		//				udf_Cavli_Send((unsigned char *)Rafael_data);
+					log_info("Save Command to NBIOTQueue %d / %d ",sendIndex,QUEUE_SIZE);
 					memset(Rafael_data, 0, sizeof(Rafael_data));
 					On_Demand_ID = 0;
 				}
 				else
 				{				
-					udf_Cavli_Send((unsigned char *)Rafael_data);
+					NBIOT_SendFunction(Rafael_data,0x20,0x00,DAS_len+4);
 					memset(Rafael_data, 0, sizeof(Rafael_data));
 					On_Demand_ID = 1;
 				}
@@ -10622,14 +10013,12 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 					}
 					memcpy(RF_Block_Queue[sendIndex], Rafael_data, COMMAND_LENGTH);
 					sendIndex++;
-					log_info("Save Command to CavliQueue %d / %d ",sendIndex,QUEUE_SIZE);
-		//				udf_Cavli_Send((unsigned char *)Rafael_data);
+					log_info("Save Command to NBIOTQueue %d / %d ",sendIndex,QUEUE_SIZE);
 					memset(Rafael_data, 0, sizeof(Rafael_data));
-						//RF_MessageQueue(auto_send_data, data_len+14, 1);
 				}
 				else
 				{
-					udf_Cavli_Send((unsigned char *)Rafael_data);
+					NBIOT_SendFunction(Rafael_data,0x20,0x00,DAS_len+4);
 					memset(Rafael_data, 0, sizeof(Rafael_data));
 				}
 			}
@@ -10637,15 +10026,14 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 		}
 		else
 		{
-			udf_Cavli_Send((unsigned char *)Rafael_data);
+			NBIOT_SendFunction(Rafael_data,0x20,0x00,DAS_len+4);
 			memset(Rafael_data, 0, sizeof(Rafael_data));
 		}
 	}
 	else if(Assemble_RF_flag == 1 )
 	{
-		Assemble_RF_flag = 0;
-		CAVLI_RX_DATA = CAVLI_RX_DATA + Rafael_data[1]*256 + Rafael_data[2] + 4;			
-		udf_Cavli_Send((unsigned char *)&Rafael_data[0]);
+		Assemble_RF_flag = 0;	
+		NBIOT_SendFunction(Rafael_data,0x20,0x00,DAS_len+4);
 	}
 }
 void udf_Broadcast_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 meter_len)
@@ -10999,27 +10387,6 @@ void Queue_processing(void)
 				processCommand((unsigned char *)receivecommand);
 				
 		}
-		//sendindex = 0 close the els61 channel/////////////////////////
-//		if(sendIndex == 0 && els61_arrived != 0)
-//		{
-//			if(els61closeflag == 0)//第一次sendindex為0
-//			{
-//				sendindextimestart = (uint64_t)now_time + RTC_CNT;
-//				els61closeflag = 1;
-//			}
-//			else
-//			{		
-//				senindextimeend = (uint64_t)now_time + RTC_CNT;
-//				Elapsed = difftime(senindextimeend, sendindextimestart) / (1.0 * 10.0);//3min
-//				if(Elapsed >= 1.0)
-//				{	
-//					printf("close\n\r");
-//					els61_arrived = 8;
-//					els61closeflag = 0;
-//				}
-//			}	
-//		}
-		/////////////////////////////////////////
 	
 		// 如果發送隊列不為空，取出命令並發送
 		if (sendIndex > 0 && sendrfbusyflag == 0 && sendels61busyflag == 0 && CONTINUE_BUSY == 0 && On_Demand_Reading_Type == 0 && QUEUE_LOCK == 0) 
@@ -11032,40 +10399,32 @@ void Queue_processing(void)
 							
 				if(target_pos == 2 || target_pos == 3)
 					sendIndex--;
-				else if(target_pos == 4 && CavliReady == STATUS_4G_Ready)
+				else if(target_pos == 4 && NBIOTReady == STATUS_4G_Ready)
 					sendIndex--;
 				//發送命令
-				if(target_pos == 4 && CavliReady == STATUS_4G_Ready)
+				if(target_pos == 4 && NBIOTReady == STATUS_4G_Ready)
 				{
 					
 					if((unsigned char )sendcommand[0] == 0x93)
 					{
 						IWDG_ReloadCounter();
 						childdata_len = sendcommand[1]*256 + sendcommand[2] + 3;
-//						printf("childdata_len = %d \n",childdata_len);
-//						
-//						printf("============sendcommand============\n\r");
-//							for(i=0;i<childdata_len;i++)
-//							{
-//								printf("%02X ",sendcommand[i]);
-//								
-//							}				
-//							printf("\n\r=================================\n\r");
-						log_info("============================= Send Cavli Send =============================");
 						log_info("Send Command buffer  %d / %d",sendIndex+1,QUEUE_SIZE);	
 						sendels61busyflag = 1;
-						sendels61busyflagstart = (uint64_t)now_time + RTC_CNT;
+						sendels61busyflagstart = (u32)now_time + RTC_CNT;
 						Assemble_RF_flag = 1;
 						udf_DAS_Transmit((char *)&sendcommand[0],childdata_len);
 					}
 					else
 					{
-						log_info("============================= Send Cavli Send =============================");
 						log_info("Send Command buffer  %d / %d",sendIndex+1,QUEUE_SIZE);
 						sendels61busyflag = 1;
-						sendels61busyflagstart = (uint64_t)now_time + RTC_CNT;
-						CAVLI_RX_DATA = CAVLI_RX_DATA + sendcommand[1]*256 + sendcommand[2] + 4;			
-						udf_Cavli_Send((unsigned char *)&sendcommand[0]);
+						sendels61busyflagstart = (u32)now_time + RTC_CNT;
+						lastCommand.Command_length =sendcommand[1]*256 + sendcommand[2] + 4;
+						lastCommand.Retry_count = 0;
+						memcpy(lastCommand.Commandbuffer, sendcommand, COMMAND_LENGTH);
+						NBIOT_SendFunction(sendcommand,0x20,0x00,lastCommand.Command_length);
+						sendels61busyflag = 0;
 					}
 				}
 				else if(target_pos == 2 || target_pos == 3)
@@ -11075,7 +10434,7 @@ void Queue_processing(void)
 					Change_the_Virtual_Leader_IPv6();
 					Set_IP(&Virtual_leader_ipv6[0],virtual_ipv6_length);
 					sendrfbusyflag = 1;
-					sendrfbusyflagstart = (uint64_t)now_time + RTC_CNT;
+					sendrfbusyflagstart = (u32)now_time + RTC_CNT;
 					Rafael_datalen = sendcommand[1]*256 + sendcommand[2] + 3;
 					memcpy(Send_RF_lastcommand, (char *)sendcommand, Rafael_datalen);
 					
@@ -11263,7 +10622,7 @@ void processCommand(unsigned char* recvbuf)
 		else if(recvbuf[ipv6_len + 12] == 0x96)//Reset 
 		{
 			printf("reset ok!\n\r");
-			Reset_FAN();
+
 		}
 		else if(recvbuf[recvbuf[11] + 12] == 0xA4)
 		{
@@ -11732,20 +11091,19 @@ void Setchannel(void)
 }
 void flag_based_time_counting_funtion(void)
 {
-	char strbuf[128];
 	double hoursElapsed;
-	uint64_t  receivebusyflagend,sendbusyflagend,continuebusyflagend,registertimeend,ondemandreadingtimeout,Registrationprocesstimeout,Configuration_processtimeend,Rafael_time_end,CAVLI_Abnormal_State_Starttime,ObtainIPv6endTime;
-	uint64_t  uart7Initializationend,ChangeLeaderEnd,ResetRFEnd;
-	uint64_t  Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,CAVLI_Abnormal_State_timeout,RegisterTIMEOUT;
-	uint64_t  RT581_state_checkEND,CSQ_Endtime;
+	uint64_t receivebusyflagend,sendbusyflagend,continuebusyflagend,registertimeend,ondemandreadingtimeout,Registrationprocesstimeout,Configuration_processtimeend,Rafael_time_end,ObtainIPv6endTime;
+	uint64_t uart7Initializationend,ChangeLeaderEnd,ResetRFEnd;
+	uint64_t RegisterTIMEOUT;
+	uint64_t RT581_state_checkEND,CSQ_Endtime;
 	uint64_t  EVKREADEND;
 	if(RegisterFlag && First_Count)
 	{
-		RegisterTIMEOUT = (uint64_t)now_time + RTC_CNT;
+		RegisterTIMEOUT = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(RegisterTIMEOUT, Register_StartTime) / (60 * 60.0);//1min 
 		if(hoursElapsed >= 1.0)
 		{
-			Register_StartTime = (uint64_t)now_time + RTC_CNT;
+			Register_StartTime = (u32)now_time + RTC_CNT;
 			register_command();
 		}
 	}
@@ -11754,12 +11112,12 @@ void flag_based_time_counting_funtion(void)
 	{
 		if(UART7Initializationflag == 0)
 		{
-			UART7InitializationSTART = (uint64_t)now_time + RTC_CNT;
+			UART7InitializationSTART = (u32)now_time + RTC_CNT;
 			UART7Initializationflag = 1;
 		}
 		else
 		{
-			uart7Initializationend  = (uint64_t)now_time + RTC_CNT;
+			uart7Initializationend  = (u32)now_time + RTC_CNT;
 		}
 		hoursElapsed = difftime(uart7Initializationend, UART7InitializationSTART) / 3.0;//3sec 
 		if(hoursElapsed >= 1.0)
@@ -11780,14 +11138,12 @@ void flag_based_time_counting_funtion(void)
 	{
 			UART7Initializationflag = 0;
 			UART7InitializationSTART = 0;
-		}
-		
-    
-  
-	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && CavliReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1))
+	}
+	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1))
 	{
-		registertimeend = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(registertimeend, registartimestart) / (registerRetrytime * 60.0);//1min 
+		registertimeend = (u32)now_time + RTC_CNT;
+		registerRetrytime = 10;
+		hoursElapsed = difftime(registertimeend, registartimestart) / (registerRetrytime * 100.0);//1min 
 		if(hoursElapsed >= 1.0)
 		{
 			if(target_pos == 2 || target_pos == 3)
@@ -11796,22 +11152,22 @@ void flag_based_time_counting_funtion(void)
 				Change_the_Virtual_Leader_IPv6();
 				Set_IP(&Virtual_leader_ipv6[0],virtual_ipv6_length);
 				register_command();
-				registartimestart = (uint64_t)now_time + RTC_CNT;
+				registartimestart = (u32)now_time + RTC_CNT;
 			}
-			else if(target_pos == 4 && CavliReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1)
+			else if(target_pos == 4 && NBIOTReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1)
 			{
 				printf("register timeout\n");
 				register_command();
-				registartimestart = (uint64_t)now_time + RTC_CNT;
+				registartimestart = (u32)now_time + RTC_CNT;
 			}
 		}
 		else if(hoursElapsed < 0)
-			registartimestart = (uint64_t)now_time + RTC_CNT;
+			registartimestart = (u32)now_time + RTC_CNT;
 	}
 	
 	if (receivebusyflag == 1) 
 	{
-		receivebusyflagend = (uint64_t)now_time + RTC_CNT;
+		receivebusyflagend = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(receivebusyflagend, receivebusyflagstart) / (receivebusytime * 10.0);//3min 
 		if(hoursElapsed >= 1.0)
 		{
@@ -11823,7 +11179,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(Batch_reading_of_delay == 1)
 	{
-		Batch_reading_of_delay_end = (uint64_t)now_time + RTC_CNT;
+		Batch_reading_of_delay_end = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(Batch_reading_of_delay_end, Batch_reading_of_delay_start) / 2;//0,5sec
 		if(hoursElapsed >= 1.0)
 		{
@@ -11834,7 +11190,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(On_Demand_Reading_Type == 1)
 	{
-		ondemandreadingtimeout = (uint64_t)now_time + RTC_CNT;
+		ondemandreadingtimeout = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(ondemandreadingtimeout, ondemandreadingstart) / (ondemandreadingtime * 10.0);//3min 
 		if(hoursElapsed >= 1.0)
 		{
@@ -11845,8 +11201,8 @@ void flag_based_time_counting_funtion(void)
 	}
 	if (sendrfbusyflag == 1) 
 	{
-		sendbusyflagend = (uint64_t)now_time + RTC_CNT;
-		sendbusyflagend = (uint64_t)now_time + RTC_CNT;
+		sendbusyflagend = (u32)now_time + RTC_CNT;
+		sendbusyflagend = (u32)now_time + RTC_CNT;
 		hoursElapsed =  difftime(sendbusyflagend, sendrfbusyflagstart) / (RFretrytime * 10.0);//10 sec
 		if(hoursElapsed >= 1.0)
 		{			
@@ -11855,27 +11211,9 @@ void flag_based_time_counting_funtion(void)
 			sendrfbusyflagstart = 0;
 		}
 	}
-	if (sendels61busyflag == 1) 
-	{
-		sendbusyflagend = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(sendbusyflagend, sendels61busyflagstart) / (sendbusytime * 10.0);//3min
-		if(hoursElapsed >= 1.0)
-		{			
-			printf("send els61 busy queue error\n\r");
-			sendels61busyflag = 0;
-			sendels61busyflagstart = (uint64_t)now_time + RTC_CNT;
-		}
-//		if(sendIndex > 0 && CAVLI_BUSY == 0)//4G重置完成
-//		{
-//			printf("4G Reset ok!\n\r");
-//			sendels61busyflag = 0;
-//			sendels61busyflagstart = (uint64_t)now_time + RTC_CNT;
-//		}
-		
-	}
 	if (CONTINUE_BUSY == 1) 
 	{
-		continuebusyflagend = (uint64_t)now_time + RTC_CNT;
+		continuebusyflagend = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(continuebusyflagend, continuebusyflagstart) / (continuebusytime * 10.0);//2hr 
 		if(hoursElapsed >= 1.0)
 		{			
@@ -11887,7 +11225,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(STEP_CONTINUE_FLAG)
 	{
-		continuebusyflagend = (uint64_t)now_time + RTC_CNT;
+		continuebusyflagend = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(continuebusyflagend, Continueflagstarttime) / 10.0;//2hr 
 		if(hoursElapsed >= 1.0)
 		{	
@@ -11898,7 +11236,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(MAA_flag == STATUS_OBTAINED_KEY || MAA_flag == STATUS_SENT_ACK)
 	{
-		Registrationprocesstimeout = (uint64_t)now_time + RTC_CNT;
+		Registrationprocesstimeout = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(Registrationprocesstimeout, RegistrationprocessStart) / (keyObtainedStatusIncorrecttimeout * 60.0);//5min 
 		if(hoursElapsed >= 1.0)
 		{			
@@ -11910,7 +11248,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(SETTING_FLAG >= 1 && Basic_setting_ok == 0)
 	{
-		Configuration_processtimeend = (uint64_t)now_time + RTC_CNT;
+		Configuration_processtimeend = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(Configuration_processtimeend, Configuration_processtimestart) / 30;//3sec 
 		if(hoursElapsed >= 1.0)
 		{			
@@ -11939,7 +11277,7 @@ void flag_based_time_counting_funtion(void)
 				step_count = 0;
 				setp_retry_count = 0;
 				last_step_cout = 0;
-				Configuration_processtimestart = (uint64_t)now_time + RTC_CNT;
+				Configuration_processtimestart = (u32)now_time + RTC_CNT;
 			}
 			
 			
@@ -11947,7 +11285,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if(IPv6Flag >= 1)//抓到狀態後 去詢問real ipv6 和 Virtual ipv6
 	{
-		ObtainIPv6endTime = (uint64_t)now_time + RTC_CNT;
+		ObtainIPv6endTime = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(ObtainIPv6endTime, ObtainIPv6StartTime) / (3 * 10.0);//30sec 
 		if(hoursElapsed >= 1.0)
 		{
@@ -11962,13 +11300,14 @@ void flag_based_time_counting_funtion(void)
 	{	
 		if(Rafael_flag == 0)
 		{ 
-			Rafael_time = (uint64_t)now_time + RTC_CNT;
+			Rafael_time = (u32)now_time + RTC_CNT;
 			Rafael_flag = 1;
 		}
-		Rafael_time_end = (uint64_t)now_time + RTC_CNT;
+		Rafael_time_end = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(Rafael_time_end, Rafael_time) / (Rafael_reset * 60.0);//1min
 		if(hoursElapsed >= 1.0)
 		{	
+			
 			NVIC_SystemReset();			
 		}
 	}
@@ -11978,7 +11317,7 @@ void flag_based_time_counting_funtion(void)
 	}
 	if((target_pos == 0 || target_pos == 1) && Basic_setting_ok == 1)
 	{
-		RT581_state_checkEND = (uint64_t)now_time + RTC_CNT;
+		RT581_state_checkEND = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(RT581_state_checkEND, RT581_state_check) / 3600;
 		if(hoursElapsed >= 1.0)
 		{	
@@ -11987,101 +11326,43 @@ void flag_based_time_counting_funtion(void)
 	}
 	else if((target_pos == 4 || target_pos == 2 || target_pos == 3) && (ipv6_output[0] != '\0'))
 	{
-		Rafael_time = (uint64_t)now_time + RTC_CNT;
+		Rafael_time = (u32)now_time + RTC_CNT;
 	}
 	else if (ipv6_output[0] == '\0')
 	{
 		if(Rafael_flag == 0)
 		{ 
-			Rafael_time = (uint64_t)now_time + RTC_CNT;
+			Rafael_time = (u32)now_time + RTC_CNT;
 			Rafael_flag = 1;
 		}
-		Rafael_time_end = (uint64_t)now_time + RTC_CNT;
+		Rafael_time_end = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(Rafael_time_end, Rafael_time) / (Rafael_reset * 60.0);//1min
 		if(hoursElapsed >= 1.0)
 		{	
-			//NVIC_SystemReset();
+			NVIC_SystemReset();
 			
 		}
 	}
 	
-	if(CAVLI_BUSY == 0 && CavliCommandRetryCount >= 1)
-	{
-		CAVLI_Abnormal_State_timeout = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(CAVLI_Abnormal_State_timeout, CAVLI_Abnormal_State_Starttime) / (5 * 60.0);//5min
-		if(hoursElapsed >= 1.0)
-		{	
-
-			Delay2(2000);
-			udf_Cavli_Bootup();
-			CavliCommandRetryCount = 0;
-		}
-//		if(CAVLI_Abnormal_State_Starttime < CAVLI_Abnormal_State_Starttime)
-//		{
-
-//			Delay2(2000);
-//			udf_Cavli_Bootup();
-//			CavliCommandRetryCount = 0;
-//		}
-	}
-	else if(CAVLI_BUSY == 0)
-	{
-		CAVLI_Abnormal_State_Starttime = 0;
-	}
 	if(ChangeLeaderFlag == 1)
 	{
-		ChangeLeaderEnd  = (uint64_t)now_time + RTC_CNT;
+		ChangeLeaderEnd  = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(ChangeLeaderEnd, ChangeLeaderstart) / (5 * 60.0);//10min
 		if(hoursElapsed >= 1.0)
 		{
 			ACK_function(3);
-			ChangeLeaderstart = (uint64_t)now_time + RTC_CNT;
+			ChangeLeaderstart = (u32)now_time + RTC_CNT;
 		}
 	}
 	if(ResetRF_Flag == 1)
 	{
-		ResetRFEnd = (uint64_t)now_time + RTC_CNT;
+		ResetRFEnd = (u32)now_time + RTC_CNT;
 		hoursElapsed = difftime(ResetRFEnd, ResetRFstart) / 40;//10sec
 		if(hoursElapsed >= 1.0)
 		{
 			log_info("ResetRF_Flag Reset");
 			NVIC_SystemReset();
 		}
-	}
-
-	if(Socket_CONNECT == 1)
-	{
-		Socket_CONNECT_Timeout = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(Socket_CONNECT_Timeout, Socket_CONNECT_StartTime) / 70;//15sec
-		if(hoursElapsed >= 1.0)
-		{
-			Socket_CONNECT = 0;
-			Socket_CONNECT_StartTime = 0;
-			printf("Client channel automatically closes after a prolonged period of inactivity.\n");
-			Delay2(1000);
-			printf("AT+CIPCLOSE = %d\r\n",Client_channel);
-			sprintf(strbuf,"AT+CIPCLOSE = %d\r\n",Client_channel);
-			udf_Cavli_atcmd(strbuf);
-		}
-	}
-	if(CFUN_flag_StartTime != 0)
-	{
-		CFUN_flag_StartTimeout = (uint64_t)now_time + RTC_CNT;
-		hoursElapsed = difftime(CFUN_flag_StartTimeout, CFUN_flag_StartTime) / 3700;
-		if(hoursElapsed >= 1.0)
-		{
-			printf("4G connection has issues. Reset.");
-			udf_CAVLI_CFUN();
-			CAVLI_BUSY = 1;
-			CFUN_flag_StartTime = 0;
-			
-		}
-	}
-	if(COMMAND_ERROR_COUNT > 5)
-	{
-		udf_CAVLI_CFUN();
-		CAVLI_BUSY = 1;
-		COMMAND_ERROR_COUNT = 0;
 	}
 	if(Flag_CSQ)
 	{
@@ -12103,8 +11384,7 @@ void flag_based_time_counting_funtion(void)
 			log_info("EVK read mode off");
 			EVK_READ_FLAG = EVK_NOT_READ;
 		}
-	}
-	
+	}	
 }
 /*
 void basic_settings(void)
@@ -12137,17 +11417,17 @@ void Rafael_Register(void)
 		}
 		MAAFIRST = 1;
 		Bootup_AA++;
-		Auto_MAA();
+		//Auto_MAA();
 		
 	}
 	else
 	{		
 		Bootup_AA = 1;
 		//AM1
-		if(read_targetpos == 1 && (target_pos == 2 || target_pos == 3) && MAA_flag == STATUS_NOT_OBTAINED_KEY && SuccessRole == 1 && CavliReady == STATUS_4G_Ready)//若是Router & child 設定ip  註冊只丟一次
+		if(read_targetpos == 1 && (target_pos == 2 || target_pos == 3) && MAA_flag == STATUS_NOT_OBTAINED_KEY && SuccessRole == 1 && NBIOTReady == STATUS_4G_Ready)//若是Router & child 設定ip  註冊只丟一次
 		{
 			
-			registartimestart =(uint64_t)now_time + RTC_CNT;
+			registartimestart =(u32)now_time + RTC_CNT;
 			Change_the_Virtual_Leader_IPv6();
 			
 			Set_IP(&Virtual_leader_ipv6[0],virtual_ipv6_length);
@@ -12156,14 +11436,14 @@ void Rafael_Register(void)
 
 		}	
 		
-		if(CavliReady == STATUS_4G_Ready && SuccessRole == 1 && firstRegistrationPacketSent == 0)
+		if(NBIOTReady == STATUS_4G_Ready && SuccessRole == 1 && firstRegistrationPacketSent == 0)
 		{
 			if(target_pos == 4)
 			{
 				if(MAA_flag == STATUS_NOT_OBTAINED_KEY)
 				{
 					firstRegistrationPacketSent = 1;
-					registartimestart =(uint64_t)now_time + RTC_CNT;
+					registartimestart =(u32)now_time + RTC_CNT;
 					printf("AM2 REGISTER\n");
 					register_command();
 				}
@@ -12249,10 +11529,10 @@ void Rafael_Register(void)
 			Auto_MAA();
 		}
 		
-		if(MAA_flag == STATUS_REGISTRATION_COMPLETE && RegisterFlag == 1 && First_Count == 0 && _CavliBootSteps == Cavli_Preliminary_Work_Completed)
+		if(MAA_flag == STATUS_REGISTRATION_COMPLETE && RegisterFlag == 1 && First_Count == 0 && NBIOTBootSteps == NBIOT_Preliminary_Work_Completed)
 		{
 			First_Count = 1;
-			Register_StartTime = (uint64_t)now_time + RTC_CNT;
+			Register_StartTime = (u32)now_time + RTC_CNT;
 			register_command();
 		}
 		
@@ -12592,7 +11872,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 								}
 								Flag_CSQ = 1;
 								CSQ_Starttime = (uint64_t)now_time + RTC_CNT;
-								udf_Cavli_atcmd("AT+CSQ\r\n");
+								//udf_Cavli_atcmd("AT+CSQ\r\n");
 								
 								
 							}
@@ -13181,23 +12461,22 @@ void BroadcastsendFuntion(void)
 void flag_status(void)
 {
 	//FlagStatus   bitstatus = (FlagStatus)GPIO_ReadOutputDataBit(GPIOB, GPIO_Pins_0); 
-	uint64_t   receivebusyflagend,  sendbusyflagend , continuebusyflagend,registertimeend,sendels61busyflagend,Broadcast_delaysend_end,Registrationprocesstimeout,Rafael_time_end,CAVLI_Abnormal_State_Starttime,ObtainIPv6endTime,ChangeLeaderEnd;
-	uint64_t  RegisterTIMEOUT,Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,ondemandreadingtimeout,ResetRFEnd,CAVLI_Abnormal_State_timeout,Cavlistatusendtime;
-	uint64_t  OTA_FCtype_ENDTIME,OTA_ENDTIME;
-	uint64_t  OTA_CHECK_RT581_IDLE_EndTime,CSQ_Endtime;
+	uint64_t  receivebusyflagend,  sendbusyflagend , continuebusyflagend,registertimeend,sendels61busyflagend,Broadcast_delaysend_end,Registrationprocesstimeout,Rafael_time_end,ObtainIPv6endTime,ChangeLeaderEnd;
+	uint64_t RegisterTIMEOUT,Socket_CONNECT_Timeout,CFUN_flag_StartTimeout,ondemandreadingtimeout,ResetRFEnd;
+	uint64_t OTA_FCtype_ENDTIME,OTA_ENDTIME;
+	uint64_t OTA_CHECK_RT581_IDLE_EndTime;
 	uint64_t OTA_SENDRT581_FlashCommand_Retry_EndTime,OTA_Erase_EndTime;
 	uint64_t EVKREADEND;
-	uint64_t EVK_Broadcast_delaysend_end,OTA_ResetEnd;
+	uint64_t EVK_Broadcast_delaysend_end,CSQ_Endtime,OTA_ResetEnd;
 	CustomTm p = {0};
 	double countdown = 0;
-
-//  CustomTm time_info_min = {0}, time_info_max = {0};
-//  uint64_t min_time, max_time;
-//  char buffer[26];
-
 	int i;//denominator1 =0,
+//	  CustomTm time_info_min = {0}, time_info_max = {0};
+//    uint64_t min_time, max_time;
+//    char buffer[26];
+
 	custom_localtime(now_timer, &p);
-  IWDG_ReloadCounter();
+	IWDG_ReloadCounter();
 
 //	time_info_min.tm_year = 1970 - 1900; // Year 1970
 //	time_info_min.tm_mon = 0;  // January
@@ -13239,25 +12518,16 @@ void flag_status(void)
 
 //	printf("min_time = %llu\n", (unsigned long long)min_time);
 //	printf("max_time = %llu\n", (unsigned long long)max_time);
-
-
-    log_info("%d / %d / %d   %d : %d : %d", p.tm_year + 1900, p.tm_mon + 1, p.tm_mday, p.tm_hour, p.tm_min, p.tm_sec);
+	log_info("%d / %d / %d   %d : %d : %d", p.tm_year + 1900, p.tm_mon + 1, p.tm_mday, p.tm_hour, p.tm_min, p.tm_sec);
 
 
 	
 	
 #if LineDas  == 0	
-	#if NETWORKKEY_USE == 0
-		log_info("Das version                                     :      %s ", VERSION);
-	#elif NETWORKKEY_USE == 1
-		printf("Das version                                     :      %s ", VERSION);
-	#endif
+	log_info("Das version                                     :      %s ", VERSION);
+
 #elif LineDas  == 1
-  #if NETWORKKEY_USE == 0
-		log_info("Das Version                                     :      %s TO 6-5 ",VERSION);
-	#elif NETWORKKEY_USE == 1
-		printf("Das Version                                     :      %s TO 6-5 ",VERSION);
-	#endif
+	log_info("Version                                         :      %s TO 6-5 ",VERSION);
 #endif
 
 #if NETWORKKEY_USE == 1
@@ -13273,7 +12543,6 @@ void flag_status(void)
 		log_info("- GROUP 4 networkkey version");
 	#endif
 #endif
-
 	if(Basic_setting_ok)
 		log_info("Rafel Thread version                            :      %s",RT581version);
 	printf  ("Role                                            : ");
@@ -13306,10 +12575,8 @@ void flag_status(void)
 	}
 	if(MAA_flag == STATUS_REGISTRATION_COMPLETE)
 		registartimestart = 0;
-	if(CAVLI_BUSY == 0 && CavliCommandRetryCount >= 1)
-		CAVLI_Abnormal_State_Starttime = (uint64_t)now_time + RTC_CNT;
 	else 
-		CAVLI_Abnormal_State_Starttime = 0;
+		NBIOT_Abnormal_State_Starttime = 0;
 //	if(Broadcast_flag == 1)
 //	{
 //		if((denominator%150) == 0 )
@@ -13318,38 +12585,38 @@ void flag_status(void)
 //			denominator1 = (denominator%Broadcastmeterdelay);
 //	}
 	if(On_Demand_Reading_Type)
-		ondemandreadingtimeout = (uint64_t)now_time + RTC_CNT;
+		ondemandreadingtimeout = (u32)now_time + RTC_CNT;
 	if((target_pos != 4 && target_pos != 2 && target_pos != 3))
-		Rafael_time_end = (uint64_t)now_time + RTC_CNT;
+		Rafael_time_end = (u32)now_time + RTC_CNT;
 	else 
 		Rafael_time_end = 0;
 	if (ipv6_output[0] == '\0')
-		Rafael_time_end = (uint64_t)now_time + RTC_CNT;
+		Rafael_time_end = (u32)now_time + RTC_CNT;
 	else 
 		Rafael_time_end = 0;
 
 	if (receivebusyflag == 1) 
-		receivebusyflagend = (uint64_t)now_time + RTC_CNT;
+		receivebusyflagend = (u32)now_time + RTC_CNT;
 	else 
 		receivebusyflagend = 0;
 	if (sendrfbusyflag == 1) 
-		sendbusyflagend = (uint64_t)now_time + RTC_CNT;
+		sendbusyflagend = (u32)now_time + RTC_CNT;
 	else 
 		sendbusyflagend = 0;
 	if(sendels61busyflag == 1)
-		sendels61busyflagend = (uint64_t)now_time + RTC_CNT;
+		sendels61busyflagend = (u32)now_time + RTC_CNT;
 	else 
 		sendels61busyflagend = 0;
 	if (CONTINUE_BUSY == 1) 
-		continuebusyflagend = (uint64_t)now_time + RTC_CNT;
+		continuebusyflagend = (u32)now_time + RTC_CNT;
 	else
 		continuebusyflagend = 0;
-	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1 && registartimestart > 0) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && CavliReady == STATUS_4G_Ready && registartimestart > 0))
-		registertimeend = (uint64_t)now_time + RTC_CNT;
+	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1 && registartimestart > 0) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && registartimestart > 0))
+		registertimeend = (u32)now_time + RTC_CNT;
 	else 
 		registertimeend =0;
 	if(Broadcast_flag == 1)
-		Broadcast_delaysend_end  = (uint64_t)now_time + RTC_CNT;
+		Broadcast_delaysend_end  = (u32)now_time + RTC_CNT;
 	else
 	{
 		Broadcast_delaysend_start = 0;
@@ -13415,7 +12682,7 @@ void flag_status(void)
 		log_info("===============================================");
 	}
 	
-	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1 && registartimestart > 0) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && CavliReady == STATUS_4G_Ready && registartimestart > 0))
+	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1 && registartimestart > 0) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && registartimestart > 0))
 	{
 		countdown = registerRetrytime * 60.0 - (registertimeend - registartimestart);
 		countdown = countdown < 0 ? 0 : countdown;
@@ -13429,7 +12696,7 @@ void flag_status(void)
 	}
 	if(MAA_flag == STATUS_OBTAINED_KEY	|| MAA_flag == STATUS_SENT_ACK)
 	{
-		Registrationprocesstimeout = (uint64_t)now_time + RTC_CNT;
+		Registrationprocesstimeout = (u32)now_time + RTC_CNT;
 		countdown = (keyObtainedStatusIncorrecttimeout*60)-(Registrationprocesstimeout-RegistrationprocessStart);
 		countdown = countdown < 0 ? 0 : countdown;
 		if(MAA_flag == STATUS_OBTAINED_KEY)
@@ -13571,173 +12838,81 @@ void flag_status(void)
 	{
 		if(ChangeLeaderFlag)
 		{
-			ChangeLeaderEnd  = (uint64_t)now_time + RTC_CNT;
+			ChangeLeaderEnd  = (u32)now_time + RTC_CNT;
 			countdown = 300 - (ChangeLeaderEnd-ChangeLeaderstart);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("ChangerLeaderFlag                               :      %-6d      ", ChangeLeaderFlag);
 			log_info("Change Leader,send ack countdown                :      %-6d      (s)", (int)countdown);				
 		}
 		log_info("=============== 4G Information ====================");		
-		switch(CavliReady)
+		switch(NBIOTReady)
 		{
 			case STATUS_4G_Inactive:
-				log_info("Cavli failed to start properly.\n");	
-				log_info("CavliReady                                      :      STATUS_4G_Inactive     ");				
+				log_info("NBIOT failed to start properly.\n");	
+				log_info("NBIOTReady                                      :      STATUS_4G_Inactive     ");				
 			break;
 			case STATUS_4G_Pending:
-				log_info("Cavli is running the process.\n");
-				log_info("CavliReady                                      :      STATUS_4G_Pending     ");		
+				log_info("NBIOT is running the process.\n");
+				log_info("NBIOTReady                                      :      STATUS_4G_Pending     ");		
 			break;
 			case STATUS_4G_Ready:
-				log_info("Cavli is now ready.");
-				log_info("CavliReady                                      :      STATUS_4G_Ready     ");			
+				log_info("NBIOT is now ready.");
+				log_info("NBIOTReady                                      :      STATUS_4G_Ready     ");			
 			break;
 			default:
-				log_info("CavliReady                                      :      %-6d     ", CavliReady);
-				log_info("The 'CavliReady' flag is in an abnormal state");
+				log_info("NBIOTReady                                      :      %-6d     ", NBIOTReady);
+				log_info("The 'NBIOTReady' flag is in an abnormal state");
 			break;			
 		}
+		if(NBIOTReady != STATUS_4G_Ready)
+		{
+			countdown = 600 - NBIOTReady_Timeout;
+			countdown = countdown < 0 ? 0 : countdown;		
+			log_info("NBIOT startup process, module restart remaining :      %-6d      (s)", (int)countdown);	
+		}
 		IWDG_ReloadCounter();
-		log_info("_CavliBootSteps has a total of 9 steps.\n");
-		switch(_CavliBootSteps)
-		{
-			case SIMSWAP:	
-				log_info("_CavliBootSteps                                 :      1.SIMSWAP     ");
-			break;
-			
-			case CREG:
-				log_info("_CavliBootSteps                                 :      2.CREG     ");
-			break;
-			
-			case CGDCONT:
-				log_info("_CavliBootSteps                                 :      3.CGDCONT     ");
-			break;
-			
-			case CGPADDR:
-				log_info("_CavliBootSteps                                 :      4.CGPADDR     ");
-			break;
-			
-			case CIPMUX:
-				log_info("_CavliBootSteps                                 :      5.CIPMUX     ");
-			break;
-			
-			
-			case TCPFMT:
-				log_info("_CavliBootSteps                                 :      6.TCPFMT     ");
-			break;
-			
-			case CIPSERVER:
-				log_info("_CavliBootSteps                                 :      7.CIPSERVER     ");
-			break;
-			
-			case CIPSTATUS:
-				log_info("_CavliBootSteps                                 :      8.CIPSTATUS     ");
-			break;
-			case Cavli_Preliminary_Work_Completed:
-				log_info("_CavliBootSteps                                 :      9.Cavli_Preliminary_Work_Completed");
-			break;
-			default:
-				log_info("The '_CavliBootSteps' flag is in an abnormal state");
-			break;
-		}
-
-			
-		if(CAVLI_BUSY == 1 || busy_idle != 0 || CavliCFUNCount != 0 || COMMAND_ERROR_COUNT !=0)
-		{
-			log_info("CAVLI_BUSY                                      :      %-6d      ", CAVLI_BUSY);
-			log_info("busy_idle                                       :      %-6d      ", busy_idle);
-			log_info("CavliCFUNCount                                  :      %-6d      ", CavliCFUNCount);
-			log_info("COMMAND_ERROR_COUNT                             :      %-6d      ", COMMAND_ERROR_COUNT);
-		}
-		
-		switch(CavliSend_Respond)
-		{
-			case _INIT:
-				log_info("CavliSend_Respond                               :      INIT ");
-			break;
-			case _SUCCESS:
-				log_info("CavliSend_Respond                               :      SUCCESS ");
-			break;
-			case _FAIL:
-				log_info("CavliSend_Respond                               :      FAIL ");
-			break;
-			default:
-				log_info("The 'CavliSend_Respond' flag is in an abnormal state");
-			break;
-		}
-		switch(_CavliSendStatus)
-		{
-			case _IDLE:
-				log_info("_CavliSendStatus                                :      IDLE ");
-			break;
-			case _BUSY:
-				log_info("_CavliSendStatus                                :      BUSY ");
-			break;
-			default:
-				log_info("The '_CavliSendStatus' flag is in an abnormal state");
-			break;
-		}
-		switch(Cavli_Send)
-		{
-			case INIT:
-				log_info("Cavli_Send                                      :      INIT ");
-			break;
-			case CIPSTART:
-				log_info("Cavli_Send                                      :      CIPSTART ");
-			break;
-			case CIPCLOSE:
-				log_info("Cavli_Send                                      :      CIPCLOSE ");
-			break;
-			case CIPSENDLEN:
-				log_info("Cavli_Send                                      :      CIPSENDLEN ");
-			break;
-			case CIPSEND:
-				log_info("Cavli_Send                                      :      CIPSEND ");
-			break;		
-			default:
-				log_info("The 'Cavli_Send' flag is in an abnormal state");
-			break;
-		}
-
-		if(_CavliBootSteps == INITSTATUS)
-		{
-			countdown = 30 - _CavliBootStepsTimeout;
-			countdown = countdown < 0 ? 0 : countdown;
-			log_info("Cavli_ResetCount                                :      %-6d ",Cavli_ResetCount);
-			log_info("Hardware4GResetCount                            :      %-6d ",Hardware4GResetCount);
-			log_info("4G module not activated,\r\ncountdown time for AT+CFUN                      :      %-6d      (s)", (int)countdown);
-		}
-		if(CavliCommandRetryCount > 0)
-		{
-			log_info("CavliCommandRetryCount                          :      %-6d ",CavliCommandRetryCount);
-		}
-		if(CAVLI_BUSY == 0 && CavliCommandRetryCount >= 1)
-		{
-			CAVLI_Abnormal_State_timeout = (uint64_t)now_time + RTC_CNT;
-			countdown = 300 - (CAVLI_Abnormal_State_timeout - CAVLI_Abnormal_State_Starttime);
-			countdown = countdown < 0 ? 0 : countdown;
-			log_info("4G abnormal state. Restart countdown            :      %-6d      (s)", (int)countdown);
-		}
-
-		
+		log_info("_NBIOTBootSteps has a total of 5 steps.\n");
 		if(CFUN_flag_StartTime !=0)
 		{
-			CFUN_flag_StartTimeout = (uint64_t)now_time + RTC_CNT;
+			CFUN_flag_StartTimeout = (u32)now_time + RTC_CNT;
 			countdown = 3700 - (CFUN_flag_StartTimeout - CFUN_flag_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("4G connection has issues. Reset. countdown      :      %-6d      (s)", (int)countdown);
 		}
 		
 		log_info("===================================================\r\n");
-		
+		if(NBIOTBootSteps == INITSTATUS)
+		{
+			countdown = 30 - NBIOT_INIT_START_TIMEOUT;
+			countdown = countdown < 0 ? 0 : countdown;		
+			log_info("NBIOT initialization failed, restarting module  :      %-6d      (s)", (int)countdown);	
+		}
 		if(Socket_CONNECT)
 		{
 			log_info("============ Socket Information ===================");
-			Socket_CONNECT_Timeout = (uint64_t)now_time + RTC_CNT;
+			Socket_CONNECT_Timeout = (u32)now_time + RTC_CNT;
 			countdown = 70 - (Socket_CONNECT_Timeout - Socket_CONNECT_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("Socket abnormal state. Restart countdown        :      %-6d      (s)", (int)countdown);
 			log_info("===================================================\r\n");
+		}
+		if(NBIOT_SEND_WAIT_RESPONSE_FLAG)
+		{
+			
+			if(NBIOT_COMMAND_RESET_FLAG == NBIOT_COMMAND_RESET_START)
+			{
+				countdown = 30 - NBIOT_SEND_WAIT_RESPONSE_TIMEOUT;
+				countdown = countdown < 0 ? 0 : countdown;
+				log_info("NBIOT command did not receive a response,");
+				log_info("sending restart command and waiting for response:      %-6d      (s)", (int)countdown);
+			}
+			else	
+			{				
+				countdown = 185 - NBIOT_SEND_WAIT_RESPONSE_TIMEOUT;
+				countdown = countdown < 0 ? 0 : countdown;
+				log_info("Command sent, waiting for response              :      %-6d      (s)", (int)countdown);
+			}
+
 		}
 	
 	}
@@ -13764,32 +12939,6 @@ void flag_status(void)
 		log_info("led_sst                                         :      %-6x      ", led_sst);
 		log_info("===================================================\r\n");
 	}
-	if(CavliCommandRetryCount  || Cavli_ResetCount || CavliCFUNCount || CME_ERRORCOUNT || COMMAND_ERROR_COUNT || Hardware4GResetCount || CAVLI_BUSY || busy_idle > 0 || _CavliBootSteps == INITSTATUS)
-	{
-		log_info("============= Cavli CFUN & Cavli Boot =============");
-		if(CavliCommandRetryCount)
-			log_info("CavliCommandRetryCount        :%-21d Frequency limit        = %-10d", CavliCommandRetryCount,2);
-		if(Cavli_ResetCount)
-			log_info("Cavli_ResetCount              :%-21d Frequency limit        = %-10d ", CavliCommandRetryCount,3);
-		if(CavliCFUNCount)
-			log_info("CavliCFUNCount                :%-21d Frequency limit        = %-10d ", CavliCFUNCount,3);
-		if(CME_ERRORCOUNT)
-			log_info("CME_ERRORCOUNT                :%-21d Frequency limit        = %-10d ", CME_ERRORCOUNT,20);
-		if(COMMAND_ERROR_COUNT)
-			log_info("COMMAND_ERROR_COUNT           :%-21d Frequency limit        = %-10d ", COMMAND_ERROR_COUNT,5);
-		if(Hardware4GResetCount)
-			log_info("Hardware4GResetCount          :%-21d Frequency limit        = %-10d ", Hardware4GResetCount,2);
-		if(_CavliBootSteps == INITSTATUS)
-		{
-			log_info("_CavliBootSteps               :INITSTATUS            Timeout                = %-10d _CavliBootStepsTimeout    =  %llu", 30, _CavliBootStepsTimeout);
-		}	
-		if(CAVLI_BUSY || busy_idle > 0)
-			log_info("CAVLI_BUSY                    :%-21d Timeout                = %-10d busy_idle                 = %d", CAVLI_BUSY, 150, busy_idle);
-		log_info("===================================================\r\n");
-		
-		log_info("");
-	}
-	
 	if((OTA_Role == OTA_LM || OTA_Role == OTA_Alone_RM || OTA_Role == OTA_Broadcast_RM || OTA_Role == OTA_RT581_LM) && OTASTART >= OTA_START)
 	{
 		log_info("============= OTA Information =====================");
@@ -13848,8 +12997,8 @@ void flag_status(void)
 			log_info("IPv6 target of OTA                              :      %s", OTA_IPv6);
 		if(OTASTART >= OTA_START)
 		{
-			OTA_ENDTIME = (uint64_t)now_time + RTC_CNT;
-			countdown = OTATIMEOUT*3600 - (OTA_ENDTIME - OTA_STARTTIME);
+			OTA_ENDTIME = (uint32_t)now_time + RTC_CNT;
+			countdown = 4*60*60 - (OTA_ENDTIME - OTA_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTA action timeout                              :      %-6d      (s)",(int)countdown);
 
@@ -13858,15 +13007,15 @@ void flag_status(void)
 		if(OTASTART == OTA_DOWNLOAD)
 		{
 			
-			OTA_FCtype_ENDTIME = (uint64_t)now_time + RTC_CNT;
-			countdown = OTA_RetrySec - (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
+			OTA_FCtype_ENDTIME = (uint32_t)now_time + RTC_CNT;
+			countdown = 30 - (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("current OTA package:                            :      %d / %d   ", current_OTA_package,OTA_totalPackets);
 			log_info("OTA command resend countdown                    :      %-6d      (s)",(int)countdown);
 		}
 		if(OTASTART == OTA_CHECK_RT581_IDLE)
 		{
-			OTA_CHECK_RT581_IDLE_EndTime = (uint64_t)now_time + RTC_CNT;
+			OTA_CHECK_RT581_IDLE_EndTime = (uint32_t)now_time + RTC_CNT;
 			countdown = 60 - (OTA_CHECK_RT581_IDLE_EndTime - OTA_CHECK_RT581_IDLE_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTA check rt581 resend countdown                :      %-6d      (s)",(int)countdown);
@@ -13901,6 +13050,7 @@ void flag_status(void)
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTA LM update countdown                         :      %-6d      (s)",(int)countdown);
 		}
+		
 		log_info("===================================================\r\n");		
 	}
 	if (EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG)
@@ -13925,7 +13075,8 @@ void flag_status(void)
 			log_info("===================================================\r\n");
 	}
 	if(receivebusyflag || sendrfbusyflag || sendels61busyflag || On_Demand_Reading_Type || CONTINUE_BUSY || Broadcast_flag || ResetRF_Flag || Socket_CONNECT || 
-		_CavliSendStatus == _BUSY || Cavli_Send == CIPSEND || Cavli_Send == CIPCLOSE || RegisterFlag || _CavliBootSteps == Cavli_Preliminary_Work_Completed || EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG)
+	  RegisterFlag  || EVK_READ_FLAG || EVK_BOARDCAST_READ_FLAG || OTASTART || NBIOT_SEND_WAIT_RESPONSE_FLAG || NBIOT_COMMAND_RESET_FLAG || NBIOTBootSteps != NBIOT_Preliminary_Work_Completed || 
+		NBIOTReady != STATUS_4G_Ready || QUERY_COMMAND_COUNT != 0)
 	{
 		log_info("=============================================================   Flag   =============================================================");
 		if(receivebusyflag)
@@ -13969,70 +13120,95 @@ void flag_status(void)
 		}	
 		if(ResetRF_Flag)
 		{
-			ResetRFEnd = (uint64_t)now_time + RTC_CNT;
+			ResetRFEnd = (u32)now_time + RTC_CNT;
 			countdown = (ResetRFEnd -  ResetRFstart);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("ResetRF_Flag                  :%-21d Timeout                = %-10d Resetcout                 = %d", ResetRF_Flag, 40, (int)countdown);
 		}
 		if(Socket_CONNECT)
 		{
-			Socket_CONNECT_Timeout = (uint64_t)now_time + RTC_CNT;
+			Socket_CONNECT_Timeout = (u32)now_time + RTC_CNT;
 			countdown = (Socket_CONNECT_Timeout -  Socket_CONNECT_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("Socket_CONNECT                :%-21d Timeout                = %-10d SOCKETcout                = %d", Socket_CONNECT, 70, (int)countdown);
 		}
 		
-		if(_CavliSendStatus == _BUSY)
-			log_info("_CavliSendStatus              :_BUSY                 Timeout                = %-10d CavliSendStatusCount      = %d",  20,CavliSendStatusCount);
-		if(Cavli_Send == CIPSEND)
-			log_info("_CavliSendStatus              :CIPSEND               Frequency limit        = %-10d Cavli_SendNOResponseCount = %d",  10,Cavli_SendNOResponseCount);
-		else if(Cavli_Send == CIPCLOSE)
-			log_info("_CavliSendStatus              :CIPCLOSE              Frequency limit        = %-10d Cavli_SendNOResponseCount = %d",  10,Cavli_SendNOResponseCount);
 		if(RegisterFlag && First_Count)
 		{
-			RegisterTIMEOUT = (uint64_t)now_time + RTC_CNT;
+			RegisterTIMEOUT = (u32)now_time + RTC_CNT;
 			countdown = RegisterTIMEOUT - Register_StartTime;
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("RegisterFlag                  :%-21d Timeout                = %-10d Registercount             = %d", RegisterFlag, 3600,(int)countdown);
 			
 		}
-		if(_CavliBootSteps == Cavli_Preliminary_Work_Completed && sendIndex == 0 && Cavli_Send == INIT)
-		{			 
-			Cavlistatusendtime = (uint64_t) now_time + RTC_CNT;
-			countdown = (Cavlistatusendtime -  CAVLISTATUSCHECKSTARTTIME);			
-			countdown = countdown < 0 ? 0 : countdown;
-			log_info("CHECKCAVLITIME                :%-21d Timeout                = %-10d CheckCavlitimecount       = %d", CHECKCAVLITIME, (CHECKCAVLITIME * 60),(int)countdown);
+		if(NBIOTBootSteps == INITSTATUS && NBIOT_SEND_WAIT_RESPONSE_FLAG == 0)
+		{
+			log_info("NBIOTBootSteps                :INITSTATUS            Timeout                = %-10d NBIOT_INIT_START_TIMEOUT  = %d", 30,NBIOT_INIT_START_TIMEOUT);
+		}
+		if(NBIOTReady != STATUS_4G_Ready)
+		{
+			switch(NBIOTReady)
+			{
+				case STATUS_4G_Inactive:	
+					log_info("NBIOTReady                    :STATUS_4G_Inactive    Timeout                = %-10d NBIOTReady_Timeout        = %d", 600,NBIOTReady_Timeout);		
+				break;
+				case STATUS_4G_Pending:
+					log_info("NBIOTReady                    :STATUS_4G_Pending     Timeout                = %-10d NBIOTReady_Timeout        = %d", 600,NBIOTReady_Timeout);
+				break;
+				default:
+				break;			
+			}
+		}
+		if(NBIOT_SEND_WAIT_RESPONSE_FLAG)
+		{		
+			if(NBIOT_COMMAND_RESET_FLAG == NBIOT_COMMAND_RESET_START)
+			{
+				log_info("NBIOT_COMMAND_RESET_FLAG      :COMMAND_RESET_START   Timeout                = %-10d NBIOT_WAITRESPONSE_TIMEOUT= %d", 30,NBIOT_SEND_WAIT_RESPONSE_TIMEOUT);	
+			}
+			else if(NBIOT_COMMAND_RESET_FLAG == NBIOT_COMMAND_RESET_END)
+			{
+				log_info("NBIOT_SEND_WAIT_RESPONSE_FLAG :Pin Reset             Timeout                = %-10d NBIOT_WAITRESPONSE_TIMEOUT= %d", 185,NBIOT_SEND_WAIT_RESPONSE_TIMEOUT);	
+			}
+			else
+				log_info("NBIOT_SEND_WAIT_RESPONSE_FLAG :%-21d Timeout                = %-10d NBIOT_WAITRESPONSE_TIMEOUT= %d", NBIOT_SEND_WAIT_RESPONSE_FLAG, 185,NBIOT_SEND_WAIT_RESPONSE_TIMEOUT);			
+			
+			if(Hardware4GResetCount)
+				log_info("Hardware4GResetCount          :%-21d Frequency limit        = %-10d ", Hardware4GResetCount,2);
+		}
+		if(QUERY_COMMAND_POLLING == START_QUERY_POLLING)
+		{
+			log_info("QUERY_COMMAND_POLLING         :START_QUERY_POLLING   Timeout                = %-10d QUERY_COMMAND_COUNT       = %d", QUERY_COMMAND_TIMEOUT,QUERY_COMMAND_COUNT);
 		}
 		if(OTASTART >= OTA_START)
 		{
-			OTA_ENDTIME = (uint64_t)now_time + RTC_CNT;
+			OTA_ENDTIME = (uint32_t)now_time + RTC_CNT;
 			countdown = (OTA_ENDTIME - OTA_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
 			switch(OTASTART)
 			{
 				case OTA_NOT_STARTED:	
-					log_info("OTASTART                      :OTA_NOT_STARTED       Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_NOT_STARTED       Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_START:
-					log_info("OTASTART                      :OTA_START             Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_START             Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_DOWNLOAD:
-					log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_VERIFY:
-					log_info("OTASTART                      :OTA_VERIFY            Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_VERIFY            Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_VERIFY_FAIL:
-					log_info("OTASTART                      :OTA_VERIFY_FAIL       Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_VERIFY_FAIL       Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_CHECK_RT581_IDLE:
-					log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_INSTALL:
-					log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				case OTA_COMPLETE:
-					log_info("OTASTART                      :OTA_COMPLETE          Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_COMPLETE          Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
 				break;
 				default:
 					log_info("The 'OTASTART' flag is in an abnormal state");
@@ -14041,17 +13217,17 @@ void flag_status(void)
 		}
 		if(OTASTART == OTA_DOWNLOAD)
 		{
-			OTA_FCtype_ENDTIME = (uint64_t)now_time + RTC_CNT;
+			OTA_FCtype_ENDTIME = (uint32_t)now_time + RTC_CNT;
 			countdown = (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
-			log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA_FCtypeTimeout         = %d", OTA_RetrySec, (int)countdown);
+			log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA_FCtypeTimeout         = %d", 30, (int)countdown);
 		}
 		if(OTASTART == OTA_CHECK_RT581_IDLE)
 		{
-			OTA_CHECK_RT581_IDLE_EndTime = (uint64_t)now_time + RTC_CNT;
+			OTA_CHECK_RT581_IDLE_EndTime = (uint32_t)now_time + RTC_CNT;
 			countdown = (OTA_CHECK_RT581_IDLE_EndTime - OTA_CHECK_RT581_IDLE_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
-			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 60, (int)countdown);
+			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 30, (int)countdown);
 		}
 		if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role == OTA_LM)
 		{
@@ -14060,6 +13236,7 @@ void flag_status(void)
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("OTA_Role                      :OTA_LM                Timeout                = %-10d OTA LM update countdown   = %d", 60, (int)countdown);
 		}
+		
 		if(OTASTART == OTA_ERASE)
 		{
 			OTA_Erase_EndTime = (uint64_t)now_time + RTC_CNT;
@@ -14081,6 +13258,7 @@ void flag_status(void)
 				log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA_INSTALL_RETRY         = %d", 10, (int)countdown);
 
 		}
+		
 		if(OTAFAIL > 1)
 		{
 			log_info("OTAFAIL                       :%-21d Frequency limit        = %-10d ",OTAFAIL ,3);
@@ -14689,15 +13867,15 @@ void Auto_Read_AMobile2(void)
         {
             custom_localtime(now_timer, &p);
             Auto_Reading = 1;
-						log_info("\n=== Automated Scheduling Broadcast to Read LoadProfile ===");
+            log_info("\n=== Automated Scheduling Broadcast to Read LoadProfile ===");
             printf("%d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
-            
+					
             udf_Get_Loadprofile();
             auto_read_loadprofile = 1;
             flag_loadprofile_it = 0;
             On_Demand_Type = 3;
             Set_IP(&Broadcast_ip[0], 7);
-            if(SrtDst_flag == OPEN)
+             if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
 						CommandCheck((unsigned char *)type_buff ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Loadprofile_obis_data[0], 3, 19);
@@ -14724,7 +13902,7 @@ void Auto_Read_AMobile2(void)
         {
             custom_localtime(now_timer, &p);
             Auto_Reading = 1;
-						log_info("\n=== Automated Scheduling Broadcast to Read Alt ===");
+            log_info("\n=== Automated Scheduling Broadcast to Read Alt ===");
             printf("%d : %d : %d\n", p.tm_hour, p.tm_min, p.tm_sec);
             
             udf_Get_ALT();
@@ -14732,25 +13910,25 @@ void Auto_Read_AMobile2(void)
             flag_Alt_it = 0;
             On_Demand_Type = 5;
             Set_IP(&Broadcast_ip[0], 7);
-            if(SrtDst_flag == OPEN)
+             if(SrtDst_flag == OPEN)
 							log_info("|----------------------------------------------------|");
 						CommandCheck((unsigned char *)type_buff ,Source_HES);
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
         }
         
-        if (Flag_CSQ == 1)
-        {
-            udf_Cavli_atcmd("\r\nAT+CSQ\r\n");
-            Set_IP(&Broadcast_ip[0], 7);
-            printf("broadcast\n");
-            udf_Broadcast_Rafael_data(TASK_ID, 0x17, &csq_command[0], 3, 0);
-        }
+//        if (flag_Network_CSQ == 1)
+//        {
+////            udf_NBIOT_atcmd("\r\nAT+CSQ\r\n");
+//            Set_IP(&Broadcast_ip[0], 7);
+//            printf("broadcast\n");
+//            udf_Broadcast_Rafael_data(TASK_ID, 0x17, &csq_command[0], 3, 0);
+//        }
     }
 }
 
 int fputc(int ch, FILE *f) 
 {
-		if (printf_off == PRINTFOPEN)
+		if (printf_off == OPEN)
 		{
 			USART_SendData(USART2,(uint8_t)ch);
 			while(!(USART2 -> STS & USART_FLAG_TXE));
