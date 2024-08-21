@@ -3513,7 +3513,7 @@ void udf_UART7_Process(void)
 					{
 						if(uart_read_data7[3]== 0x30)
 						{
-							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= 1420)//檢查長度是否有誤 nbiot long length 1420
+							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= (1420 - 14/*Header*/))//檢查長度是否有誤 nbiot long length 1420
 							{
 								if(SrtDst_flag == OPEN && printf_off == OPEN)
 								{
@@ -3540,7 +3540,7 @@ void udf_UART7_Process(void)
 									printf("last gasp\n");
 									if(flag_now_time == 1 || flag_Power_Off_fifteen == 1)
 									{
-										if((Power_Off_length + uart_len7) <= 1420)
+										if((Power_Off_length + uart_len7) <= (1420 - 14/*Header*/))
 										{
 											for(i = Power_Off_length,j = 0; i <= Power_Off_length + uart_len7; i++,j++)
 												Power_Off_buff[i] = uart_read_data7[j];
@@ -9966,7 +9966,7 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	DAS_len =  RF_len + 10 + 2;
 	if((DAS_len + 4) > 1420)
 	{
-		log_info("DAS Length too long");
+		log_info("DAS Transmit Length too long");
 		return;
 	}
 	Rafael_data[0] = 0x8E;
