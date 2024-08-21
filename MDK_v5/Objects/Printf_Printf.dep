@@ -97,9 +97,9 @@ I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (..\event.h)(0x64227D4C)
 I (..\rtc.h)(0x64227D4E)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\math.h)(0x60252378)
-F (..\main.c)(0x66BDBB95)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
+F (..\main.c)(0x66C584B7)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\main.o --omf_browse .\objects\main.crf --depend .\objects\main.d)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (C:\Keil_v5\ARM\ARMCC\include\ctype.h)(0x60252376)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\crypto.h)(0x51CDEF0C)
@@ -152,7 +152,7 @@ I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\RSA/rsa.h)(0x51CDEF0C)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\RSA/rsa_low_level.h)(0x51CDEF0C)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\ECC/ecc.h)(0x51CDEF0C)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\ECC/../MATH/math.h)(0x51CDEF0C)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (..\..\..\Libraries\CMSIS\CM4\DeviceSupport\at32f4xx.h)(0x6050703C)
 I (..\..\..\Libraries\CMSIS\CM4\CoreSupport\core_cm4.h)(0x5EA10C04)
 I (C:\Keil_v5\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -196,8 +196,8 @@ I (C:\Keil_v5\ARM\ARMCC\include\string.h)(0x6025237E)
 I (..\event.h)(0x64227D4C)
 I (..\rtc.h)(0x64227D4E)
 I (..\OTA.h)(0x66A704EF)
-I (..\APP_NBIOT.h)(0x66BDBB0E)
-I (..\../AT32F403_NBIOT_RT581_LM/versionLMNB.h)(0x66BDBEA4)
+I (..\APP_NBIOT.h)(0x66C547C4)
+I (..\../AT32F403_NBIOT_RT581_LM/versionLMNB.h)(0x66C58517)
 I (..\Delay.h)(0x64227D4C)
 I (..\function.h)(0x64227D4E)
 F (..\at32f4xx_it.c)(0x6603CDCA)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\at32f4xx_it.o --omf_browse .\objects\at32f4xx_it.crf --depend .\objects\at32f4xx_it.d)
@@ -237,7 +237,7 @@ I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_wwdg.h)(0x60506FF6)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_xmc.h)(0x60506FFA)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_syscfg.h)(0x6053080A)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\misc.h)(0x60506FFC)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
@@ -318,7 +318,7 @@ I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_syscfg.h)(0x6053080
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\misc.h)(0x60506FFC)
 I (..\eeprom.h)(0x64227D4C)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
 F (..\event.c)(0x65F25C9F)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\event.o --omf_browse .\objects\event.crf --depend .\objects\event.d)
@@ -358,7 +358,7 @@ I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_xmc.h)(0x60506FFA)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_syscfg.h)(0x6053080A)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\misc.h)(0x60506FFC)
 I (..\event.h)(0x64227D4C)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
@@ -443,7 +443,7 @@ I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_xmc.h)(0x60506FFA)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_syscfg.h)(0x6053080A)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\misc.h)(0x60506FFC)
 I (..\rf.h)(0x64227D4E)
-I (..\main.h)(0x66BD52BF)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
 F (..\Delay.c)(0x64227D4C)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\delay.o --omf_browse .\objects\delay.crf --depend .\objects\delay.d)
@@ -483,7 +483,7 @@ I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_wwdg.h)(0x60506FF6)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_xmc.h)(0x60506FFA)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\at32f4xx_syscfg.h)(0x6053080A)
 I (..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc\misc.h)(0x60506FFC)
-F (..\APP_NBIOT.c)(0x66BDBB85)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\app_nbiot.o --omf_browse .\objects\app_nbiot.crf --depend .\objects\app_nbiot.d)
+F (..\APP_NBIOT.c)(0x66C58516)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\app_nbiot.o --omf_browse .\objects\app_nbiot.crf --depend .\objects\app_nbiot.d)
 I (C:\Keil_v5\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\crypto.h)(0x51CDEF0C)
 I (..\..\..\Libraries\STM32_Cryptographic_Library\inc\config.h)(0x51CDEF0C)
@@ -577,12 +577,12 @@ I (C:\Keil_v5\ARM\ARMCC\include\time.h)(0x60252378)
 I (..\loadprofile.h)(0x64227D4E)
 I (..\event.h)(0x64227D4C)
 I (..\rtc.h)(0x64227D4E)
-I (..\APP_NBIOT.h)(0x66BDBB0E)
-I (..\main.h)(0x66BD52BF)
+I (..\APP_NBIOT.h)(0x66C547C4)
+I (..\main.h)(0x66C58188)
 I (C:\Keil_v5\ARM\ARMCC\include\stdbool.h)(0x6025237C)
 I (C:\Keil_v5\ARM\ARMCC\include\ctype.h)(0x60252376)
 I (..\OTA.h)(0x66A704EF)
-F (..\APP_NBIOT.h)(0x66BDBB0E)()
+F (..\APP_NBIOT.h)(0x66C547C4)()
 F (..\system_at32f4xx.c)(0x6480275E)(-c --cpu Cortex-M4.fp.sp -D__MICROLIB -g -O1 --apcs=interwork --split_sections -I ..\..\..\Libraries\AT32F4xx_StdPeriph_Driver\inc -I ..\..\..\Libraries\CMSIS\CM4\CoreSupport -I ..\..\..\Libraries\CMSIS\CM4\DeviceSupport -I ..\..\..\Libraries\STM32_Cryptographic_Library\inc -I ..\..\ -I ..\-IC:\Keil_v5\ARM\Pack\ArteryTek\AT32F403A_407_DFP\2.1.7\Device\Include-IC:\Keil_v5\ARM\CMSIS\Include-D__UVISION_VERSION="539" -DAT32F403ACGT7 -DAT32F403ACGT7 -DUSE_STDPERIPH_DRIVER -DAT_START_F403A_V1_0-o .\objects\system_at32f4xx.o --omf_browse .\objects\system_at32f4xx.crf --depend .\objects\system_at32f4xx.d)
 I (..\..\..\Libraries\CMSIS\CM4\DeviceSupport\at32f4xx.h)(0x6050703C)
 I (..\..\..\Libraries\CMSIS\CM4\CoreSupport\core_cm4.h)(0x5EA10C04)

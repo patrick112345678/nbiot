@@ -3,9 +3,9 @@
 <title>Static Call Graph - [.\Objects\Template.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Template.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Thu Aug 15 16:39:04 2024
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Wed Aug 21 14:11:38 2024
 <BR><P>
-<H3>Maximum Stack Usage =       8416 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
+<H3>Maximum Stack Usage =       8424 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
 main &rArr; udf_UART7_Process &rArr; evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 <P>
@@ -112,7 +112,7 @@ Function Pointers
  <LI><a href="#[5b]">_sputc</a> from printfa.o(i._sputc) referenced from printfa.o(i.__0sprintf)
  <LI><a href="#[5c]">compare_command</a> from app_nbiot.o(i.compare_command) referenced from app_nbiot.o(i.find_command)
  <LI><a href="#[59]">fputc</a> from main.o(i.fputc) referenced from printfa.o(i.__0printf)
- <LI><a href="#[5d]">handle_commands_0x00</a> from app_nbiot.o(i.handle_commands_0x00) referenced 4 times from app_nbiot.o(.constdata)
+ <LI><a href="#[5d]">handle_commands_0x00</a> from app_nbiot.o(i.handle_commands_0x00) referenced 3 times from app_nbiot.o(.constdata)
  <LI><a href="#[5e]">handle_commands_0x08</a> from app_nbiot.o(i.handle_commands_0x08) referenced 3 times from app_nbiot.o(.constdata)
  <LI><a href="#[5f]">handle_commands_0x10</a> from app_nbiot.o(i.handle_commands_0x10) referenced from app_nbiot.o(.constdata)
  <LI><a href="#[60]">handle_commands_0x18</a> from app_nbiot.o(i.handle_commands_0x18) referenced 5 times from app_nbiot.o(.constdata)
@@ -386,7 +386,7 @@ Global Symbols
 
 <P><STRONG><a name="[77]"></a>__rt_ctype_table</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, ctype_o.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[58]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;isspace
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtol
 </UL>
 
@@ -413,9 +413,9 @@ Global Symbols
 <LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0x00
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBQUEUE_function
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
 <LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;receive_queue
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -427,19 +427,19 @@ Global Symbols
 
 <P><STRONG><a name="[ae]"></a>__aeabi_memcpy4</STRONG> (Thumb, 0 bytes, Stack size 0 bytes, memcpya.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_get_noEn
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_Midnight
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_Loadprofile
 <LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_ALT
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_localtime
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UpdateCRC16
 <LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_IP
@@ -463,18 +463,18 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
 </UL>
 <BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBQUEUE_function
 <LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
-<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
-<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
 <LI><a href="#[158]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;batch_command_processing
 <LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_Command_Select
@@ -485,10 +485,10 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_OTARafael_command
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Systick_AMobile2
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -508,17 +508,18 @@ Global Symbols
 <BR><BR>[Calls]<UL><LI><a href="#[79]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memset
 </UL>
 
-<P><STRONG><a name="[184]"></a>strstr</STRONG> (Thumb, 36 bytes, Stack size 12 bytes, strstr.o(.text))
+<P><STRONG><a name="[16a]"></a>strstr</STRONG> (Thumb, 36 bytes, Stack size 12 bytes, strstr.o(.text))
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = strstr
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
 <P><STRONG><a name="[c1]"></a>strlen</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, strlen.o(.text))
 <BR><BR>[Called By]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
 <LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_Manual_Command
 <LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_printf
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAscii
 <LI><a href="#[be]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Change_the_Virtual_Leader_IPv6
 </UL>
@@ -527,8 +528,8 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 12<LI>Call Chain = memcmp
 </UL>
 <BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SaveFlash
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[bf]"></a>strcpy</STRONG> (Thumb, 18 bytes, Stack size 0 bytes, strcpy.o(.text))
@@ -581,7 +582,7 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[81]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_errno_addr
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtol
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
 <P><STRONG><a name="[83]"></a>__aeabi_dadd</STRONG> (Thumb, 322 bytes, Stack size 48 bytes, dadd.o(.text))
@@ -796,7 +797,7 @@ Global Symbols
 <P><STRONG><a name="[198]"></a>__decompress1</STRONG> (Thumb, 86 bytes, Stack size unknown bytes, __dczerorl2.o(.text), UNUSED)
 
 <P><STRONG><a name="[92]"></a>ACK_function</STRONG> (Thumb, 32 bytes, Stack size 16 bytes, main.o(i.ACK_function))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4904<LI>Call Chain = ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4912<LI>Call Chain = ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 </UL>
@@ -993,8 +994,8 @@ Global Symbols
 <LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_SNRM
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_DISC
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;On_Demand_date
@@ -1023,12 +1024,12 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[c2]"></a>Check_Meter_Res</STRONG> (Thumb, 192 bytes, Stack size 16 bytes, main.o(i.Check_Meter_Res))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4920<LI>Call Chain = Check_Meter_Res &rArr; ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4928<LI>Call Chain = Check_Meter_Res &rArr; ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ACK_function
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[c3]"></a>Check_OTA_state</STRONG> (Thumb, 270 bytes, Stack size 24 bytes, ota.o(i.Check_OTA_state))
@@ -1037,10 +1038,10 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
-<P><STRONG><a name="[b2]"></a>CommandCheck</STRONG> (Thumb, 3500 bytes, Stack size 0 bytes, main.o(i.CommandCheck))
+<P><STRONG><a name="[b2]"></a>CommandCheck</STRONG> (Thumb, 3508 bytes, Stack size 0 bytes, main.o(i.CommandCheck))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = CommandCheck &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -1048,7 +1049,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD4
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Auto_Read_AMobile2
 </UL>
 
@@ -1073,7 +1074,7 @@ Global Symbols
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
 <LI><a href="#[c9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;EraseFlashAndRetry
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_NBIOT_Bootup
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_C2_AckCheck
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_control
@@ -1218,7 +1219,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SaveFlash
 </UL>
 
-<P><STRONG><a name="[178]"></a>Firewall_Set_Check</STRONG> (Thumb, 82 bytes, Stack size 24 bytes, main.o(i.Firewall_Set_Check))
+<P><STRONG><a name="[179]"></a>Firewall_Set_Check</STRONG> (Thumb, 82 bytes, Stack size 24 bytes, main.o(i.Firewall_Set_Check))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = Firewall_Set_Check
 </UL>
 <BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
@@ -1241,7 +1242,7 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = GPIO_Init
 </UL>
 <BR>[Called By]<UL><LI><a href="#[13a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_GPIO_Config
-<LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_uart1_disable
+<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_uart1_disable
 <LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Configuration
 </UL>
 
@@ -1251,14 +1252,14 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Configuration
 </UL>
 
-<P><STRONG><a name="[172]"></a>GPIO_ReadInputDataBit</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, at32f4xx_gpio.o(i.GPIO_ReadInputDataBit))
+<P><STRONG><a name="[173]"></a>GPIO_ReadInputDataBit</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, at32f4xx_gpio.o(i.GPIO_ReadInputDataBit))
 <BR><BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
 <P><STRONG><a name="[e0]"></a>GPIO_ResetBits</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, at32f4xx_gpio.o(i.GPIO_ResetBits))
 <BR><BR>[Called By]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RFSTART
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_NBIOT_Bootup
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_control
 <LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Configuration
@@ -1267,7 +1268,7 @@ Global Symbols
 <P><STRONG><a name="[f5]"></a>GPIO_SetBits</STRONG> (Thumb, 4 bytes, Stack size 0 bytes, at32f4xx_gpio.o(i.GPIO_SetBits))
 <BR><BR>[Called By]<UL><LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RFSTART
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_NBIOT_Bootup
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;change_state
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_control
@@ -1336,7 +1337,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
 <P><STRONG><a name="[e8]"></a>LSE_Enable</STRONG> (Thumb, 80 bytes, Stack size 8 bytes, main.o(i.LSE_Enable))
@@ -1402,7 +1403,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[fa]"></a>NBIOT_Manual_Command</STRONG> (Thumb, 1752 bytes, Stack size 312 bytes, app_nbiot.o(i.NBIOT_Manual_Command))
+<P><STRONG><a name="[fa]"></a>NBIOT_Manual_Command</STRONG> (Thumb, 1772 bytes, Stack size 312 bytes, app_nbiot.o(i.NBIOT_Manual_Command))
 <BR><BR>[Stack]<UL><LI>Max Depth = 2136<LI>Call Chain = NBIOT_Manual_Command &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[fb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtok
@@ -1411,10 +1412,10 @@ Global Symbols
 <LI><a href="#[7f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strtol
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
-<P><STRONG><a name="[fd]"></a>NBIOT_Process_Command</STRONG> (Thumb, 296 bytes, Stack size 32 bytes, app_nbiot.o(i.NBIOT_Process_Command))
+<P><STRONG><a name="[fd]"></a>NBIOT_Process_Command</STRONG> (Thumb, 332 bytes, Stack size 32 bytes, app_nbiot.o(i.NBIOT_Process_Command))
 <BR><BR>[Stack]<UL><LI>Max Depth = 288<LI>Call Chain = NBIOT_Process_Command &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[ff]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;find_command
@@ -1424,7 +1425,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBQUEUE_function
 </UL>
 
-<P><STRONG><a name="[fc]"></a>NBIOT_SendFunction</STRONG> (Thumb, 666 bytes, Stack size 1568 bytes, app_nbiot.o(i.NBIOT_SendFunction))
+<P><STRONG><a name="[fc]"></a>NBIOT_SendFunction</STRONG> (Thumb, 662 bytes, Stack size 1568 bytes, app_nbiot.o(i.NBIOT_SendFunction))
 <BR><BR>[Stack]<UL><LI>Max Depth = 1824<LI>Call Chain = NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -1437,16 +1438,18 @@ Global Symbols
 <LI><a href="#[b2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CommandCheck
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
+<BR>[Called By]<UL><LI><a href="#[71]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xFF
+<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
 <LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_Manual_Command
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
 <LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Queue_processing
 </UL>
 
-<P><STRONG><a name="[102]"></a>NBIOT_flag_based_time_counting_funtion</STRONG> (Thumb, 754 bytes, Stack size 56 bytes, app_nbiot.o(i.NBIOT_flag_based_time_counting_funtion))
-<BR><BR>[Stack]<UL><LI>Max Depth = 1880<LI>Call Chain = NBIOT_flag_based_time_counting_funtion &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[102]"></a>NBIOT_flag_based_time_counting_funtion</STRONG> (Thumb, 782 bytes, Stack size 56 bytes, app_nbiot.o(i.NBIOT_flag_based_time_counting_funtion))
+<BR><BR>[Stack]<UL><LI>Max Depth = 4952<LI>Call Chain = NBIOT_flag_based_time_counting_funtion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
-<BR>[Calls]<UL><LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_ddiv
+<BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
+<LI><a href="#[8a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_ddiv
 <LI><a href="#[b9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_cdrcmple
 <LI><a href="#[104]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
@@ -1498,7 +1501,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[109]"></a>OTA_Action</STRONG> (Thumb, 30 bytes, Stack size 8 bytes, ota.o(i.OTA_Action))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5976<LI>Call Chain = OTA_Action &rArr; OTA_RetryCommand &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5984<LI>Call Chain = OTA_Action &rArr; OTA_RetryCommand &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[10b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_function
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
@@ -1507,7 +1510,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[10c]"></a>OTA_C2_AckCheck</STRONG> (Thumb, 154 bytes, Stack size 32 bytes, main.o(i.OTA_C2_AckCheck))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4920<LI>Call Chain = OTA_C2_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4928<LI>Call Chain = OTA_C2_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
@@ -1515,32 +1518,32 @@ Global Symbols
 <LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SEND_RT581_Action
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
 <P><STRONG><a name="[10e]"></a>OTA_C3_AckCheck</STRONG> (Thumb, 186 bytes, Stack size 1072 bytes, main.o(i.OTA_C3_AckCheck))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5960<LI>Call Chain = OTA_C3_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5968<LI>Call Chain = OTA_C3_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ReadFlashData_Word
 <LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SEND_RT581_Action
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
 <P><STRONG><a name="[110]"></a>OTA_C4_AckCheck</STRONG> (Thumb, 174 bytes, Stack size 40 bytes, main.o(i.OTA_C4_AckCheck))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4928<LI>Call Chain = OTA_C4_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4936<LI>Call Chain = OTA_C4_AckCheck &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
 <P><STRONG><a name="[10a]"></a>OTA_RetryCommand</STRONG> (Thumb, 684 bytes, Stack size 1080 bytes, ota.o(i.OTA_RetryCommand))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5968<LI>Call Chain = OTA_RetryCommand &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5976<LI>Call Chain = OTA_RetryCommand &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
@@ -1575,7 +1578,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[113]"></a>OTA_SaveFlash</STRONG> (Thumb, 856 bytes, Stack size 48 bytes, ota.o(i.OTA_SaveFlash))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4936<LI>Call Chain = OTA_SaveFlash &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4944<LI>Call Chain = OTA_SaveFlash &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[114]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WriteFlashData_Word
@@ -1616,7 +1619,7 @@ Global Symbols
 <P><STRONG><a name="[8]"></a>PendSV_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, at32f4xx_it.o(i.PendSV_Handler))
 <BR>[Address Reference Count : 1]<UL><LI> startup_at32f403acgt7.o(RESET)
 </UL>
-<P><STRONG><a name="[16a]"></a>Ping_Meter</STRONG> (Thumb, 82 bytes, Stack size 24 bytes, main.o(i.Ping_Meter))
+<P><STRONG><a name="[16b]"></a>Ping_Meter</STRONG> (Thumb, 82 bytes, Stack size 24 bytes, main.o(i.Ping_Meter))
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = Ping_Meter
 </UL>
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -1635,7 +1638,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[119]"></a>Power_On_Event_Log_Return</STRONG> (Thumb, 592 bytes, Stack size 288 bytes, main.o(i.Power_On_Event_Log_Return))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5176<LI>Call Chain = Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5184<LI>Call Chain = Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
@@ -1644,11 +1647,11 @@ Global Symbols
 <LI><a href="#[bd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UpdateCRC16
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
-<P><STRONG><a name="[11a]"></a>Queue_processing</STRONG> (Thumb, 594 bytes, Stack size 3040 bytes, main.o(i.Queue_processing))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8128<LI>Call Chain = Queue_processing &rArr; processCommand &rArr; Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[11a]"></a>Queue_processing</STRONG> (Thumb, 590 bytes, Stack size 3040 bytes, main.o(i.Queue_processing))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8136<LI>Call Chain = Queue_processing &rArr; processCommand &rArr; Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
 <LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
@@ -1708,8 +1711,8 @@ Global Symbols
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 </UL>
@@ -1768,8 +1771,8 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LSE_Enable
 </UL>
 
-<P><STRONG><a name="[121]"></a>Rafael_Register</STRONG> (Thumb, 700 bytes, Stack size 40 bytes, main.o(i.Rafael_Register))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5248<LI>Call Chain = Rafael_Register &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[121]"></a>Rafael_Register</STRONG> (Thumb, 704 bytes, Stack size 40 bytes, main.o(i.Rafael_Register))
+<BR><BR>[Stack]<UL><LI>Max Depth = 5256<LI>Call Chain = Rafael_Register &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
@@ -1788,7 +1791,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flashsetfuntion
 <LI><a href="#[168]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_Information
@@ -1803,7 +1806,7 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SEND_RT581_Action
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[10e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_C3_AckCheck
 </UL>
 
@@ -1819,7 +1822,7 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[6]"></a>SVC_Handler</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, at32f4xx_it.o(i.SVC_Handler))
@@ -1831,11 +1834,11 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WriteFlashData
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[129]"></a>Set_Command_Select</STRONG> (Thumb, 428 bytes, Stack size 56 bytes, main.o(i.Set_Command_Select))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4976<LI>Call Chain = Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4984<LI>Call Chain = Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
@@ -1859,8 +1862,8 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
@@ -1870,17 +1873,17 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[12b]"></a>Set_TOU_C2</STRONG> (Thumb, 134 bytes, Stack size 32 bytes, main.o(i.Set_TOU_C2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4920<LI>Call Chain = Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4928<LI>Call Chain = Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_Command_Select
 </UL>
 
-<P><STRONG><a name="[100]"></a>SourceDestinationCheck</STRONG> (Thumb, 178 bytes, Stack size 120 bytes, main.o(i.SourceDestinationCheck))
+<P><STRONG><a name="[100]"></a>SourceDestinationCheck</STRONG> (Thumb, 188 bytes, Stack size 120 bytes, main.o(i.SourceDestinationCheck))
 <BR><BR>[Stack]<UL><LI>Max Depth = 232<LI>Call Chain = SourceDestinationCheck &rArr; processHexData &rArr; strtol &rArr; _strtoul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[12c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processHexData
@@ -1891,7 +1894,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[68]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD4
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
 <P><STRONG><a name="[9]"></a>SysTick_Handler</STRONG> (Thumb, 56 bytes, Stack size 8 bytes, at32f4xx_it.o(i.SysTick_Handler))
@@ -1988,7 +1991,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> startup_at32f403acgt7.o(RESET)
 </UL>
-<P><STRONG><a name="[17e]"></a>USART_ClearFlag</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, at32f4xx_usart.o(i.USART_ClearFlag))
+<P><STRONG><a name="[17f]"></a>USART_ClearFlag</STRONG> (Thumb, 8 bytes, Stack size 0 bytes, at32f4xx_usart.o(i.USART_ClearFlag))
 <BR><BR>[Called By]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Check_USART3_IT
 <LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Check_USART2_IT
 </UL>
@@ -2012,7 +2015,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[13c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART_Set
 </UL>
 
-<P><STRONG><a name="[17d]"></a>USART_GetFlagStatus</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, at32f4xx_usart.o(i.USART_GetFlagStatus))
+<P><STRONG><a name="[17e]"></a>USART_GetFlagStatus</STRONG> (Thumb, 14 bytes, Stack size 0 bytes, at32f4xx_usart.o(i.USART_GetFlagStatus))
 <BR><BR>[Called By]<UL><LI><a href="#[143]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Check_USART3_IT
 <LI><a href="#[142]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Check_USART2_IT
 </UL>
@@ -2056,22 +2059,22 @@ Global Symbols
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
 <LI><a href="#[157]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_printf
 <LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_get_noEn
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_SNRM
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_DISC
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
 <LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_Evkdata
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
 <LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Broadcast_Rafael_data
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[59]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;fputc
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
@@ -2099,12 +2102,12 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Power_On_Event_Log_Return
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;On_Demand_date
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
@@ -2139,7 +2142,7 @@ Global Symbols
 <LI><a href="#[14b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FLASH_ClearFlag
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flashsetfuntion
@@ -2198,39 +2201,39 @@ Global Symbols
 <LI><a href="#[5d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0x00
 <LI><a href="#[fe]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_crc
 <LI><a href="#[fd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_Process_Command
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
-<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printAllCommands
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
+<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printAllCommands
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBQUEUE_function
 <LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
 <LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_Manual_Command
 <LI><a href="#[e4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_get_noEn
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_SNRM
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_DISC
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
 <LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_Evkdata
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
 <LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Broadcast_Rafael_data
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[116]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_AES_GCM_Encrypt
 <LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_AES_GCM_Decrypt
 <LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAscii
 <LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;register_command
 <LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;receive_queue
-<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
+<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flashsetfuntion
 <LI><a href="#[168]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flash_Information
@@ -2355,16 +2358,16 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[179]"></a>buffer_read</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, main.o(i.buffer_read))
-<BR><BR>[Called By]<UL><LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
+<P><STRONG><a name="[17a]"></a>buffer_read</STRONG> (Thumb, 42 bytes, Stack size 0 bytes, main.o(i.buffer_read))
+<BR><BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
 </UL>
 
 <P><STRONG><a name="[139]"></a>buffer_write</STRONG> (Thumb, 30 bytes, Stack size 0 bytes, main.o(i.buffer_write))
 <BR><BR>[Called By]<UL><LI><a href="#[51]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UART7_IRQHandler
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
-<P><STRONG><a name="[118]"></a>calculate_checksum</STRONG> (Thumb, 96 bytes, Stack size 24 bytes, main.o(i.calculate_checksum))
+<P><STRONG><a name="[118]"></a>calculate_checksum</STRONG> (Thumb, 118 bytes, Stack size 24 bytes, main.o(i.calculate_checksum))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = calculate_checksum &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2372,7 +2375,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[112]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_OTARafael_command
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_Evkdata
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
 <LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Broadcast_Rafael_data
@@ -2391,14 +2394,14 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[159]"></a>change_state</STRONG> (Thumb, 350 bytes, Stack size 24 bytes, main.o(i.change_state))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4928<LI>Call Chain = change_state &rArr; ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4936<LI>Call Chain = change_state &rArr; ACK_function &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_SetBits
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ACK_function
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
 <P><STRONG><a name="[12d]"></a>combineHexValues</STRONG> (Thumb, 34 bytes, Stack size 12 bytes, main.o(i.combineHexValues))
@@ -2435,7 +2438,7 @@ Global Symbols
 <LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
 <LI><a href="#[15c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;is_leap_year
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[134]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Systick_AMobile2
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[167]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_status
@@ -2451,7 +2454,7 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[15e]"></a>evaluate_commandAM1</STRONG> (Thumb, 1504 bytes, Stack size 3240 bytes, main.o(i.evaluate_commandAM1))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8312<LI>Call Chain = evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 8320<LI>Call Chain = evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
 <LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
@@ -2468,11 +2471,11 @@ Global Symbols
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AC_Command
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 </UL>
 
-<P><STRONG><a name="[163]"></a>evaluate_commandAM2</STRONG> (Thumb, 1430 bytes, Stack size 2032 bytes, main.o(i.evaluate_commandAM2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 7104<LI>Call Chain = evaluate_commandAM2 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[163]"></a>evaluate_commandAM2</STRONG> (Thumb, 1478 bytes, Stack size 2032 bytes, main.o(i.evaluate_commandAM2))
+<BR><BR>[Stack]<UL><LI>Max Depth = 7112<LI>Call Chain = evaluate_commandAM2 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_checksum
@@ -2502,8 +2505,8 @@ Global Symbols
 <LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
 </UL>
 
-<P><STRONG><a name="[165]"></a>flag_based_time_counting_funtion</STRONG> (Thumb, 2224 bytes, Stack size 80 bytes, main.o(i.flag_based_time_counting_funtion))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5288<LI>Call Chain = flag_based_time_counting_funtion &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[165]"></a>flag_based_time_counting_funtion</STRONG> (Thumb, 2274 bytes, Stack size 80 bytes, main.o(i.flag_based_time_counting_funtion))
+<BR><BR>[Stack]<UL><LI>Max Depth = 5296<LI>Call Chain = flag_based_time_counting_funtion &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
@@ -2524,8 +2527,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[167]"></a>flag_status</STRONG> (Thumb, 9126 bytes, Stack size 168 bytes, main.o(i.flag_status))
-<BR><BR>[Stack]<UL><LI>Max Depth = 280<LI>Call Chain = flag_status &rArr; custom_localtime &rArr; __aeabi_uldivmod
+<P><STRONG><a name="[167]"></a>flag_status</STRONG> (Thumb, 9104 bytes, Stack size 160 bytes, main.o(i.flag_status))
+<BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = flag_status &rArr; custom_localtime &rArr; __aeabi_uldivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
@@ -2538,7 +2541,7 @@ Global Symbols
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_localtime
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
 <P><STRONG><a name="[168]"></a>flash_Information</STRONG> (Thumb, 396 bytes, Stack size 40 bytes, main.o(i.flash_Information))
@@ -2547,11 +2550,11 @@ Global Symbols
 <BR>[Calls]<UL><LI><a href="#[123]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ReadFlashData_Normal
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
 <P><STRONG><a name="[161]"></a>flashsetfuntion</STRONG> (Thumb, 330 bytes, Stack size 184 bytes, main.o(i.flashsetfuntion))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5072<LI>Call Chain = flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5080<LI>Call Chain = flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
@@ -2570,13 +2573,13 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> printfa.o(i.__0printf)
 </UL>
-<P><STRONG><a name="[17b]"></a>free</STRONG> (Thumb, 76 bytes, Stack size 8 bytes, malloc.o(i.free))
+<P><STRONG><a name="[17c]"></a>free</STRONG> (Thumb, 76 bytes, Stack size 8 bytes, malloc.o(i.free))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = free
 </UL>
 <BR>[Called By]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAscii
 </UL>
 
-<P><STRONG><a name="[5d]"></a>handle_commands_0x00</STRONG> (Thumb, 180 bytes, Stack size 40 bytes, app_nbiot.o(i.handle_commands_0x00))
+<P><STRONG><a name="[5d]"></a>handle_commands_0x00</STRONG> (Thumb, 176 bytes, Stack size 40 bytes, app_nbiot.o(i.handle_commands_0x00))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = handle_commands_0x00 &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
@@ -2626,7 +2629,7 @@ Global Symbols
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
 <P><STRONG><a name="[67]"></a>handle_commands_0xD2</STRONG> (Thumb, 824 bytes, Stack size 64 bytes, app_nbiot.o(i.handle_commands_0xD2))
-<BR><BR>[Stack]<UL><LI>Max Depth = 7168<LI>Call Chain = handle_commands_0xD2 &rArr; evaluate_commandAM2 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 7176<LI>Call Chain = handle_commands_0xD2 &rArr; evaluate_commandAM2 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -2669,7 +2672,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
-<P><STRONG><a name="[6b]"></a>handle_commands_0xE1</STRONG> (Thumb, 36 bytes, Stack size 8 bytes, app_nbiot.o(i.handle_commands_0xE1))
+<P><STRONG><a name="[6b]"></a>handle_commands_0xE1</STRONG> (Thumb, 46 bytes, Stack size 8 bytes, app_nbiot.o(i.handle_commands_0xE1))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = handle_commands_0xE1 &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2697,7 +2700,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
-<P><STRONG><a name="[6f]"></a>handle_commands_0xEF</STRONG> (Thumb, 184 bytes, Stack size 16 bytes, app_nbiot.o(i.handle_commands_0xEF))
+<P><STRONG><a name="[6f]"></a>handle_commands_0xEF</STRONG> (Thumb, 188 bytes, Stack size 16 bytes, app_nbiot.o(i.handle_commands_0xEF))
 <BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = handle_commands_0xEF &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
@@ -2711,10 +2714,11 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
-<P><STRONG><a name="[71]"></a>handle_commands_0xFF</STRONG> (Thumb, 234 bytes, Stack size 16 bytes, app_nbiot.o(i.handle_commands_0xFF))
-<BR><BR>[Stack]<UL><LI>Max Depth = 40<LI>Call Chain = handle_commands_0xFF &rArr; __2printf
+<P><STRONG><a name="[71]"></a>handle_commands_0xFF</STRONG> (Thumb, 268 bytes, Stack size 16 bytes, app_nbiot.o(i.handle_commands_0xFF))
+<BR><BR>[Stack]<UL><LI>Max Depth = 1840<LI>Call Chain = handle_commands_0xFF &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
-<BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
+<BR>[Calls]<UL><LI><a href="#[fc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_SendFunction
+<LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
@@ -2724,8 +2728,8 @@ Global Symbols
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_localtime
 </UL>
 
-<P><STRONG><a name="[52]"></a>main</STRONG> (Thumb, 1734 bytes, Stack size 32 bytes, main.o(i.main))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8416<LI>Call Chain = main &rArr; udf_UART7_Process &rArr; evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[52]"></a>main</STRONG> (Thumb, 1958 bytes, Stack size 32 bytes, main.o(i.main))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8424<LI>Call Chain = main &rArr; udf_UART7_Process &rArr; evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[12f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Config
 <LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
@@ -2736,10 +2740,11 @@ Global Symbols
 <LI><a href="#[cc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;FLASH_ErasePage
 <LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Delay2
 <LI><a href="#[109]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_Action
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strstr
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 <LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 <LI><a href="#[74]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_uldivmod
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
 <LI><a href="#[145]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;UartInit
 <LI><a href="#[107]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_PriorityGroupConfig
 <LI><a href="#[105]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBQUEUE_function
@@ -2747,17 +2752,17 @@ Global Symbols
 <LI><a href="#[f8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOTPeriodicDetection
 <LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_SetBits
 <LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_ResetBits
-<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_ReadInputDataBit
+<LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_ReadInputDataBit
 <LI><a href="#[c5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Crypto_DeInit
-<LI><a href="#[173]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_uart1_disable
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART1_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_uart1_disable
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART1_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[169]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;uart_set
-<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
-<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
+<LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart_data
 <LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mktime64
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 <LI><a href="#[af]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;custom_localtime
@@ -2769,7 +2774,7 @@ Global Symbols
 <LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Rafael_Register
 <LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Queue_processing
 <LI><a href="#[117]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Power_Off_Function
-<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Ping_Meter
+<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Ping_Meter
 <LI><a href="#[106]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_Configuration
 <LI><a href="#[f4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Light_control
 <LI><a href="#[e8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;LSE_Enable
@@ -2782,7 +2787,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> entry9a.o(.ARM.Collect$$$$0000000B)
 </UL>
-<P><STRONG><a name="[17a]"></a>malloc</STRONG> (Thumb, 92 bytes, Stack size 20 bytes, malloc.o(i.malloc))
+<P><STRONG><a name="[17b]"></a>malloc</STRONG> (Thumb, 92 bytes, Stack size 20 bytes, malloc.o(i.malloc))
 <BR><BR>[Stack]<UL><LI>Max Depth = 20<LI>Call Chain = malloc
 </UL>
 <BR>[Called By]<UL><LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAscii
@@ -2796,8 +2801,8 @@ Global Symbols
 <LI><a href="#[15d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;days_in_month
 </UL>
 <BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
@@ -2805,27 +2810,27 @@ Global Symbols
 <LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Init_METER_ID
 </UL>
 
-<P><STRONG><a name="[175]"></a>on_Demand_Task_Assembly</STRONG> (Thumb, 470 bytes, Stack size 56 bytes, main.o(i.on_Demand_Task_Assembly))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4944<LI>Call Chain = on_Demand_Task_Assembly &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[176]"></a>on_Demand_Task_Assembly</STRONG> (Thumb, 470 bytes, Stack size 56 bytes, main.o(i.on_Demand_Task_Assembly))
+<BR><BR>[Stack]<UL><LI>Max Depth = 4952<LI>Call Chain = on_Demand_Task_Assembly &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
-<P><STRONG><a name="[176]"></a>printAllCommands</STRONG> (Thumb, 80 bytes, Stack size 24 bytes, app_nbiot.o(i.printAllCommands))
+<P><STRONG><a name="[177]"></a>printAllCommands</STRONG> (Thumb, 80 bytes, Stack size 24 bytes, app_nbiot.o(i.printAllCommands))
 <BR><BR>[Stack]<UL><LI>Max Depth = 48<LI>Call Chain = printAllCommands &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 </UL>
 
 <P><STRONG><a name="[11b]"></a>processCommand</STRONG> (Thumb, 2026 bytes, Stack size 112 bytes, main.o(i.processCommand))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5088<LI>Call Chain = processCommand &rArr; Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5096<LI>Call Chain = processCommand &rArr; Set_Command_Select &rArr; Set_TOU_C2 &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -2835,13 +2840,13 @@ Global Symbols
 <LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_SNRM
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_DISC
 <LI><a href="#[b3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Broadcast_Rafael_data
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[15f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;receive_queue
 <LI><a href="#[e5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;mktime64
 <LI><a href="#[126]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;WriteFlashData
 <LI><a href="#[b1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_IP
 <LI><a href="#[129]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_Command_Select
-<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Firewall_Set_Check
+<LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Firewall_Set_Check
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AC_Command
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
@@ -2856,20 +2861,20 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[100]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SourceDestinationCheck
 </UL>
 
-<P><STRONG><a name="[16f]"></a>process_uart3_data</STRONG> (Thumb, 922 bytes, Stack size 40 bytes, app_nbiot.o(i.process_uart3_data))
+<P><STRONG><a name="[170]"></a>process_uart3_data</STRONG> (Thumb, 922 bytes, Stack size 40 bytes, app_nbiot.o(i.process_uart3_data))
 <BR><BR>[Stack]<UL><LI>Max Depth = 64<LI>Call Chain = process_uart3_data &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[16c]"></a>process_uart_data</STRONG> (Thumb, 340 bytes, Stack size 32 bytes, main.o(i.process_uart_data))
+<P><STRONG><a name="[16d]"></a>process_uart_data</STRONG> (Thumb, 340 bytes, Stack size 32 bytes, main.o(i.process_uart_data))
 <BR><BR>[Stack]<UL><LI>Max Depth = 56<LI>Call Chain = process_uart_data &rArr; __2printf
 </UL>
-<BR>[Calls]<UL><LI><a href="#[179]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;buffer_read
+<BR>[Calls]<UL><LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;buffer_read
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
@@ -2887,18 +2892,18 @@ Global Symbols
 </UL>
 
 <P><STRONG><a name="[122]"></a>register_command</STRONG> (Thumb, 156 bytes, Stack size 320 bytes, main.o(i.register_command))
-<BR><BR>[Stack]<UL><LI>Max Depth = 5208<LI>Call Chain = register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 5216<LI>Call Chain = register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[bf]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strcpy
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 <LI><a href="#[121]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Rafael_Register
 </UL>
 
-<P><STRONG><a name="[170]"></a>reset_buffer</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, main.o(i.reset_buffer))
+<P><STRONG><a name="[171]"></a>reset_buffer</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, main.o(i.reset_buffer))
 <BR><BR>[Stack]<UL><LI>Max Depth = 8<LI>Call Chain = reset_buffer
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
@@ -2912,11 +2917,11 @@ Global Symbols
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strlen
-<LI><a href="#[17a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;malloc
-<LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;free
+<LI><a href="#[17b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;malloc
+<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;free
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[154]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;basic_settings
 </UL>
 
@@ -2946,8 +2951,8 @@ Global Symbols
 <LI><a href="#[10d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SEND_RT581_Action
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
 <LI><a href="#[c3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_OTA_state
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
 <LI><a href="#[155]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;sendAscii
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 <LI><a href="#[159]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;change_state
@@ -2956,13 +2961,13 @@ Global Symbols
 <LI><a href="#[10c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_C2_AckCheck
 </UL>
 
-<P><STRONG><a name="[17c]"></a>set_Test</STRONG> (Thumb, 184 bytes, Stack size 48 bytes, main.o(i.set_Test))
+<P><STRONG><a name="[17d]"></a>set_Test</STRONG> (Thumb, 184 bytes, Stack size 48 bytes, main.o(i.set_Test))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4280<LI>Call Chain = set_Test &rArr; udf_Set_Transmit &rArr; udf_AES_GCM_Encrypt &rArr; AES_GCM_Encrypt_Append &rArr; AESgcmAppend &rArr; gfmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 <LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[169]"></a>uart_set</STRONG> (Thumb, 30 bytes, Stack size 8 bytes, main.o(i.uart_set))
@@ -2983,7 +2988,7 @@ Global Symbols
 <LI><a href="#[9b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AES_GCM_Decrypt_Append
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
 <LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM1
 </UL>
@@ -2999,17 +3004,17 @@ Global Symbols
 </UL>
 <BR>[Called By]<UL><LI><a href="#[12a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Set_Transmit
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
-<LI><a href="#[174]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_continue
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
-<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
+<LI><a href="#[178]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Action_Transmit
 <LI><a href="#[119]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Power_On_Event_Log_Return
 <LI><a href="#[99]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;On_Demand_date
 </UL>
 
-<P><STRONG><a name="[177]"></a>udf_Action_Transmit</STRONG> (Thumb, 802 bytes, Stack size 1624 bytes, main.o(i.udf_Action_Transmit))
+<P><STRONG><a name="[178]"></a>udf_Action_Transmit</STRONG> (Thumb, 802 bytes, Stack size 1624 bytes, main.o(i.udf_Action_Transmit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 4248<LI>Call Chain = udf_Action_Transmit &rArr; udf_AES_GCM_Encrypt &rArr; AES_GCM_Encrypt_Append &rArr; AESgcmAppend &rArr; gfmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3021,8 +3026,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 </UL>
 
-<P><STRONG><a name="[183]"></a>udf_Alarm_Register1</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, main.o(i.udf_Alarm_Register1))
-<BR><BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<P><STRONG><a name="[184]"></a>udf_Alarm_Register1</STRONG> (Thumb, 2 bytes, Stack size 0 bytes, main.o(i.udf_Alarm_Register1))
+<BR><BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[b3]"></a>udf_Broadcast_Rafael_data</STRONG> (Thumb, 200 bytes, Stack size 1528 bytes, main.o(i.udf_Broadcast_Rafael_data))
@@ -3034,7 +3039,7 @@ Global Symbols
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Auto_Read_AMobile2
@@ -3056,8 +3061,8 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 16<LI>Call Chain = udf_Check_USART2_IT
 </UL>
 <BR>[Calls]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ReceiveData
-<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetFlagStatus
-<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ClearFlag
+<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetFlagStatus
+<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ClearFlag
 </UL>
 <BR>[Called By]<UL><LI><a href="#[30]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART2_IRQHandler
 </UL>
@@ -3070,9 +3075,9 @@ Global Symbols
 <BR><BR>[Stack]<UL><LI>Max Depth = 24<LI>Call Chain = udf_Check_USART3_IT &rArr; reset_buffer
 </UL>
 <BR>[Calls]<UL><LI><a href="#[138]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ReceiveData
-<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetFlagStatus
-<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ClearFlag
-<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
+<LI><a href="#[17e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_GetFlagStatus
+<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_ClearFlag
+<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;reset_buffer
 </UL>
 <BR>[Called By]<UL><LI><a href="#[31]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART3_IRQHandler
 </UL>
@@ -3081,8 +3086,8 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[11c]"></a>udf_DAS_Transmit</STRONG> (Thumb, 402 bytes, Stack size 1528 bytes, main.o(i.udf_DAS_Transmit))
-<BR><BR>[Stack]<UL><LI>Max Depth = 3352<LI>Call Chain = udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[11c]"></a>udf_DAS_Transmit</STRONG> (Thumb, 420 bytes, Stack size 1536 bytes, main.o(i.udf_DAS_Transmit))
+<BR><BR>[Stack]<UL><LI>Max Depth = 3360<LI>Call Chain = udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_checksum
 <LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
@@ -3092,7 +3097,7 @@ Global Symbols
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
-<LI><a href="#[16b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
+<LI><a href="#[16c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Power_Off_action
 <LI><a href="#[11a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Queue_processing
 </UL>
 
@@ -3106,9 +3111,9 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AC_Command
 </UL>
 
@@ -3149,7 +3154,7 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[b4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_Midnight
 <LI><a href="#[b0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_Loadprofile
 <LI><a href="#[b5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_ALT
@@ -3157,7 +3162,7 @@ Global Symbols
 <LI><a href="#[94]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;AC_Command
 </UL>
 
-<P><STRONG><a name="[174]"></a>udf_Get_continue</STRONG> (Thumb, 254 bytes, Stack size 224 bytes, main.o(i.udf_Get_continue))
+<P><STRONG><a name="[175]"></a>udf_Get_continue</STRONG> (Thumb, 254 bytes, Stack size 224 bytes, main.o(i.udf_Get_continue))
 <BR><BR>[Stack]<UL><LI>Max Depth = 2848<LI>Call Chain = udf_Get_continue &rArr; udf_AES_GCM_Encrypt &rArr; AES_GCM_Encrypt_Append &rArr; AESgcmAppend &rArr; gfmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3169,7 +3174,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[17f]"></a>udf_Han_Client</STRONG> (Thumb, 278 bytes, Stack size 248 bytes, main.o(i.udf_Han_Client))
+<P><STRONG><a name="[180]"></a>udf_Han_Client</STRONG> (Thumb, 278 bytes, Stack size 248 bytes, main.o(i.udf_Han_Client))
 <BR><BR>[Stack]<UL><LI>Max Depth = 2872<LI>Call Chain = udf_Han_Client &rArr; udf_AES_GCM_Encrypt &rArr; AES_GCM_Encrypt_Append &rArr; AESgcmAppend &rArr; gfmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3179,10 +3184,10 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
-<P><STRONG><a name="[180]"></a>udf_Management_Client</STRONG> (Thumb, 278 bytes, Stack size 248 bytes, main.o(i.udf_Management_Client))
+<P><STRONG><a name="[181]"></a>udf_Management_Client</STRONG> (Thumb, 278 bytes, Stack size 248 bytes, main.o(i.udf_Management_Client))
 <BR><BR>[Stack]<UL><LI>Max Depth = 2872<LI>Call Chain = udf_Management_Client &rArr; udf_AES_GCM_Encrypt &rArr; AES_GCM_Encrypt_Append &rArr; AESgcmAppend &rArr; gfmul
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3192,11 +3197,11 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
-<P><STRONG><a name="[181]"></a>udf_Meter_Process</STRONG> (Thumb, 4134 bytes, Stack size 1112 bytes, main.o(i.udf_Meter_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 6288<LI>Call Chain = udf_Meter_Process &rArr; Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[182]"></a>udf_Meter_Process</STRONG> (Thumb, 4134 bytes, Stack size 1112 bytes, main.o(i.udf_Meter_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 6296<LI>Call Chain = udf_Meter_Process &rArr; Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
 <LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
@@ -3208,16 +3213,16 @@ Global Symbols
 <LI><a href="#[e2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_SNRM
 <LI><a href="#[ac]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_DISC
 <LI><a href="#[e3]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Send_AARQ
-<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
+<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_SMIP_Res
 <LI><a href="#[ba]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_Evkdata
-<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
-<LI><a href="#[17f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
+<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Management_Client
+<LI><a href="#[180]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Han_Client
 <LI><a href="#[9a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Get_New_Number_of_pens
 <LI><a href="#[98]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_GetData_Request
-<LI><a href="#[183]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Alarm_Register1
+<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Alarm_Register1
 <LI><a href="#[160]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_AES_GCM_Decrypt
-<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
+<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
 <LI><a href="#[12b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_TOU_C2
 <LI><a href="#[125]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SaveKey
 <LI><a href="#[124]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SQBrespone
@@ -3225,7 +3230,7 @@ Global Symbols
 <LI><a href="#[c2]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Check_Meter_Res
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART1_Process
+<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART1_Process
 </UL>
 
 <P><STRONG><a name="[15a]"></a>udf_NBIOTBootSteps_Actions</STRONG> (Thumb, 24 bytes, Stack size 8 bytes, app_nbiot.o(i.udf_NBIOTBootSteps_Actions))
@@ -3244,12 +3249,12 @@ Global Symbols
 <LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_ResetBits
 </UL>
 <BR>[Called By]<UL><LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
-<LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[db]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Configuration
 </UL>
 
-<P><STRONG><a name="[16b]"></a>udf_Power_Off_action</STRONG> (Thumb, 242 bytes, Stack size 24 bytes, main.o(i.udf_Power_Off_action))
-<BR><BR>[Stack]<UL><LI>Max Depth = 3376<LI>Call Chain = udf_Power_Off_action &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[16c]"></a>udf_Power_Off_action</STRONG> (Thumb, 242 bytes, Stack size 24 bytes, main.o(i.udf_Power_Off_action))
+<BR><BR>[Stack]<UL><LI>Max Depth = 3384<LI>Call Chain = udf_Power_Off_action &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 <LI><a href="#[11c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_DAS_Transmit
@@ -3266,13 +3271,13 @@ Global Symbols
 <LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[b7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;BroadcastsendFuntion
 </UL>
 
 <P><STRONG><a name="[93]"></a>udf_Rafael_data</STRONG> (Thumb, 676 bytes, Stack size 1536 bytes, main.o(i.udf_Rafael_data))
-<BR><BR>[Stack]<UL><LI>Max Depth = 4888<LI>Call Chain = udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<BR><BR>[Stack]<UL><LI>Max Depth = 4896<LI>Call Chain = udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_checksum
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3287,10 +3292,12 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[113]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_SaveFlash
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;register_command
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
-<LI><a href="#[175]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
+<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;on_Demand_Task_Assembly
 <LI><a href="#[161]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flashsetfuntion
 <LI><a href="#[163]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM2
 <LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM1
@@ -3303,7 +3310,7 @@ Global Symbols
 <LI><a href="#[92]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ACK_function
 </UL>
 
-<P><STRONG><a name="[182]"></a>udf_SMIP_Res</STRONG> (Thumb, 118 bytes, Stack size 152 bytes, main.o(i.udf_SMIP_Res))
+<P><STRONG><a name="[183]"></a>udf_SMIP_Res</STRONG> (Thumb, 118 bytes, Stack size 152 bytes, main.o(i.udf_SMIP_Res))
 <BR><BR>[Stack]<UL><LI>Max Depth = 176<LI>Call Chain = udf_SMIP_Res &rArr; __2printf
 </UL>
 <BR>[Calls]<UL><LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
@@ -3311,7 +3318,7 @@ Global Symbols
 <LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy4
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 
 <P><STRONG><a name="[e3]"></a>udf_Send_AARQ</STRONG> (Thumb, 524 bytes, Stack size 384 bytes, main.o(i.udf_Send_AARQ))
@@ -3324,7 +3331,7 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Init_METER_ID
 </UL>
 
@@ -3335,8 +3342,8 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Init_METER_ID
 <LI><a href="#[ad]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Auto_Read_AMobile2
@@ -3350,7 +3357,7 @@ Global Symbols
 <LI><a href="#[bc]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;CRC_COMPUTE
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
-<BR>[Called By]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Called By]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[e1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Get_Init_METER_ID
 </UL>
@@ -3365,8 +3372,8 @@ Global Symbols
 <LI><a href="#[97]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__2printf
 </UL>
 <BR>[Called By]<UL><LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
-<LI><a href="#[171]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
-<LI><a href="#[17c]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
+<LI><a href="#[172]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_UART7_Process
+<LI><a href="#[17d]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;set_Test
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
 <LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM1
 <LI><a href="#[12b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Set_TOU_C2
@@ -3382,8 +3389,8 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[171]"></a>udf_UART7_Process</STRONG> (Thumb, 2798 bytes, Stack size 72 bytes, main.o(i.udf_UART7_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 8384<LI>Call Chain = udf_UART7_Process &rArr; evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[172]"></a>udf_UART7_Process</STRONG> (Thumb, 2798 bytes, Stack size 72 bytes, main.o(i.udf_UART7_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 8392<LI>Call Chain = udf_UART7_Process &rArr; evaluate_commandAM1 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_checksum
@@ -3409,33 +3416,34 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[16d]"></a>udf_USART1_Process</STRONG> (Thumb, 90 bytes, Stack size 24 bytes, main.o(i.udf_USART1_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 6312<LI>Call Chain = udf_USART1_Process &rArr; udf_Meter_Process &rArr; Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[16e]"></a>udf_USART1_Process</STRONG> (Thumb, 90 bytes, Stack size 24 bytes, main.o(i.udf_USART1_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 6320<LI>Call Chain = udf_USART1_Process &rArr; udf_Meter_Process &rArr; Power_On_Event_Log_Return &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
-<BR>[Calls]<UL><LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR>[Calls]<UL><LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 </UL>
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[16e]"></a>udf_USART2_Process</STRONG> (Thumb, 6248 bytes, Stack size 1624 bytes, main.o(i.udf_USART2_Process))
-<BR><BR>[Stack]<UL><LI>Max Depth = 6832<LI>Call Chain = udf_USART2_Process &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
+<P><STRONG><a name="[16f]"></a>udf_USART2_Process</STRONG> (Thumb, 6112 bytes, Stack size 1624 bytes, main.o(i.udf_USART2_Process))
+<BR><BR>[Stack]<UL><LI>Max Depth = 6840<LI>Call Chain = udf_USART2_Process &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ReadFlashData_Word
 <LI><a href="#[111]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;RFSTART
 <LI><a href="#[c7]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;Delay2
 <LI><a href="#[c1]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strlen
-<LI><a href="#[184]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strstr
+<LI><a href="#[16a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;strstr
 <LI><a href="#[95]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr4
 <LI><a href="#[78]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memclr
 <LI><a href="#[ae]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy4
 <LI><a href="#[bb]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__aeabi_memcpy
 <LI><a href="#[77]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;__rt_ctype_table
 <LI><a href="#[df]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_NBIOT_Bootup
-<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
-<LI><a href="#[176]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printAllCommands
+<LI><a href="#[170]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;process_uart3_data
+<LI><a href="#[177]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;printAllCommands
 <LI><a href="#[fa]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_Manual_Command
 <LI><a href="#[f5]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_SetBits
 <LI><a href="#[e0]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_ResetBits
@@ -3479,7 +3487,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[154]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;basic_settings
 </UL>
 
-<P><STRONG><a name="[173]"></a>udf_uart1_disable</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, main.o(i.udf_uart1_disable))
+<P><STRONG><a name="[174]"></a>udf_uart1_disable</STRONG> (Thumb, 32 bytes, Stack size 8 bytes, main.o(i.udf_uart1_disable))
 <BR><BR>[Stack]<UL><LI>Max Depth = 32<LI>Call Chain = udf_uart1_disable &rArr; GPIO_Init
 </UL>
 <BR>[Calls]<UL><LI><a href="#[dd]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;GPIO_Init
@@ -3495,8 +3503,8 @@ Local Symbols
 </UL>
 
 <P><STRONG><a name="[e6]"></a>NVIC_SystemReset</STRONG> (Thumb, 26 bytes, Stack size 0 bytes, main.o(i.NVIC_SystemReset))
-<BR><BR>[Called By]<UL><LI><a href="#[16e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
-<LI><a href="#[181]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
+<BR><BR>[Called By]<UL><LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
+<LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 <LI><a href="#[165]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;flag_based_time_counting_funtion
 <LI><a href="#[15e]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;evaluate_commandAM1

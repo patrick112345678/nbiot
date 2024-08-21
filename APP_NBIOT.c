@@ -53,7 +53,7 @@ uint8_t NBIOT_INIT_START_TIMEOUT = 0;
 uint16_t NBIOTReady_Timeout = 0;
 void reverseArray(char* src, char* dest, int length);
 uint8_t NB_Transmit_Fail_Flag = 0,NB_Transmit_Fail_RetryCount = 0;
-uint8_t NBTESET = 0,TIMEOUTTEST = 0;
+//uint8_t NBTESET = 0,TIMEOUTTEST = 1;
 
 //query command setting
 uint16_t QUERY_COMMAND_COUNT = 0;
@@ -116,8 +116,6 @@ void handle_commands_0x00(uint8_t* payload_data, uint16_t payload_length,uint8_t
 						{
 							log_info("| Timeout              : Payload data is too short or NULL");
 						}
-            break;
-				case 0xFF:
             break;
         default:
             printf("Unknown command      : %02X\n", command);
@@ -551,6 +549,11 @@ void handle_commands_0xE1(uint8_t* payload_data, uint16_t payload_length,uint8_t
 		log_info("The payload length was determined incorrectly, exceeding the expected length.");
 		return;
 	}
+	if(command == 0x00)
+	{
+		NBIOTBootSteps = INITSTATUS;
+		NBIOT_INIT_START_TIMEOUT = 0;
+	}
 	log_info("|-------------------------------------------------------------------|"); 	 
 }
 void handle_commands_0xE2(uint8_t* payload_data, uint16_t payload_length,uint8_t command) 
@@ -600,6 +603,7 @@ void handle_commands_0xEA(uint8_t* payload_data, uint16_t payload_length,uint8_t
 void handle_commands_0xEF(uint8_t* payload_data, uint16_t payload_length,uint8_t command) 
 {
 	uint8_t reason = payload_data[0];
+	
 	if(payload_length > 1500)
 	{
 		log_info("|-------------------------------------------------------------------|");     
@@ -642,6 +646,7 @@ void handle_commands_0xEF(uint8_t* payload_data, uint16_t payload_length,uint8_t
 					case 0x20:
 					{
 								printf("Waiting receving data from TCP Socket\n");
+								
 					}	
 					break;
 					case 0x40:
@@ -669,6 +674,7 @@ void handle_commands_0xEF(uint8_t* payload_data, uint16_t payload_length,uint8_t
 		NBIOTBootSteps = NBIOT_Preliminary_Work_Completed;
 		NBIOTSendStatus = _IDLE;
 		NBIOT_INIT_START_TIMEOUT = 0;
+		sendels61busyflag = 0;  
 		nbiot_wait = 3;
 	}
 	log_info("|-------------------------------------------------------------------|");     
@@ -712,7 +718,8 @@ void handle_commands_0xFA(uint8_t* payload_data, uint16_t payload_length,uint8_t
 }
 void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_t command) 
 {    
-    uint8_t reason = payload_data[0];
+    uint8_t reason = payload_data[2];
+		sendels61busyflag = 0;  
 		if(payload_length > 1500)
 		{
 			log_info("|-------------------------------------------------------------------|");     
@@ -739,30 +746,46 @@ void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_
 				break;
         case 0x03:
 				{
-					printf("Transmit Data is Fail. Detail: ");
 					switch (reason) 
 					{
 							case 0x00:
+							{
+									printf("Transmit Data is Fail. Detail: ");
 									printf("Unable to connect to the base station\n");
-									break;
+							}
+							break;
 							case 0x10:
+							{
+									printf("Transmit Data is Fail. Detail: ");
 									printf("SIM card not found\n");
-									break;
+							}
+							break;
 							case 0x20:
+							{
+									printf("Transmit Data is Fail. Detail: ");
 									printf("Unable to connect to TCP Server\n");
-									break;
+							}
+							break;
 							case 0xF0:
+							{
+									printf("Transmit Data is Fail. Detail: ");
 									printf("Unable to open Socket\n");
-									break;
+							}
+							break;
 							case 0xFF:
-									printf("Unknown error\n");
+									printf("The Timeout value of 0x2000/0x4000 is valid. The transmission was successful, but no data was received from the server\n");
 									break;
 							default:
+							{
+									printf("Transmit Data is Fail. Detail: ");
 									printf("Unknown reason.\n");
-									break;
+							}
+							break;
 					}
-					NB_Transmit_Fail_Flag = 1;
-					lastCommand.Retry_count++;
+					if(reason != 0xff)
+					{
+						NB_Transmit_Fail_Flag = 1;
+					}
 					
 				}
 				break;
@@ -778,7 +801,8 @@ void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_
 							break;
 						case 0x10:
 							{
-								 printf("SIM card not found.\n");
+								 printf("SIM card not found.Reset Module...\n");
+								 NBIOT_SendFunction(NULL,0x10,0x00,0);
 							}
 							break;
 						case 0xFF:
@@ -806,7 +830,6 @@ const CommandDefinition commands_0x00[] = {
     {0x00, "Set Timeout", 1, "Set various timeout parameters and write to Flash",handle_commands_0x00},
     {0x01, "Set DNS", 1, "Set DNS and write to Flash",handle_commands_0x00},
 		{0x02, "Set APN", 1, "Set APN to Flash",handle_commands_0x00},
-		{0xFF, "Enable Configuration", 1, "Apply settings, the module may reboot to apply the configured item type",handle_commands_0x00}
 };
 const CommandDefinition commands_0x08[] = {
     {0x00, "Get Timeout", 1, "Retrieve various timeouts from Flash",handle_commands_0x08},
@@ -1192,12 +1215,11 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 	uint16_t index = 0,port = 2222/*5782*/;
 	uint16_t i = 0; 
   uint16_t additional_length = 0;
-	uint8_t das_type = payload_data[7 + payload_data[11] + 5];
-	
-	if(NBTESET == 0)
-		port = 2222;
-	else
-		port = 5782;
+	uint8_t das_type = payload_data[payload_data[17] + 18];
+//	if(NBTESET == 0)
+//		port = 2222;
+//	else
+//		port = 5782;
 	
 	//NBIOTSendStatus =_BUSY;
 	NBIOT_SEND_WAIT_RESPONSE_FLAG = 1; 
@@ -1208,7 +1230,7 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 	{
 		additional_length = 32 + 2 + 2; // IP/Domain (32 bytes) + Port (2 bytes) + Timeout (2 bytes)    
 	}
-	if((payload_length + 32 + 2 + 2 + 7)> 1500)
+	if(payload_length > 1420)
 	{
 		log_info("Payload data is too long, it may contain errors.");
 		return;
@@ -1232,17 +1254,15 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 		NB_buffer[index++] = (port >> 8) & 0xFF; // High byte of port
 
 		// Append Timeout
-//		if(das_type == 0x01 || das_type == 0x02 || das_type == 0xFC || das_type == 0x31)
-//		{
-			if(TIMEOUTTEST)
-				NB_SendTimeout = 0x001e;
-			else
-				NB_SendTimeout = 0x0001;
-//		}
-//		else
-//		{
-//			NB_SendTimeout = 0xffff;
-//		}
+		if(das_type == 0x01 || das_type == 0x02 || das_type == 0xFC ||  das_type == 0x28)
+		{
+				NB_SendTimeout = 0x001E;
+
+		}
+		else
+		{
+			NB_SendTimeout = 0xffff;
+		}
 	
 		NB_buffer[index++] = NB_SendTimeout & 0xFF; // Low byte of timeout
 		NB_buffer[index++] = (NB_SendTimeout >> 8) & 0xFF; // High byte of timeout
@@ -1282,9 +1302,10 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 				
 					if (cmd_def) 
 					{
-							// If the command is found, print the command description and note
-							log_info("| Command Description  : %s", cmd_def->description);
-							log_info("| Note                 : %s", cmd_def->note);
+								
+								// Otherwise, print the command description and note as usual
+								log_info("| Command Description  : %s", cmd_def->description);
+								log_info("| Command Note         : %s", cmd_def->note);
 
 							// Execute the corresponding action based on the command
 							  // Check if handler is not NULL before calling
@@ -1306,9 +1327,9 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 					{
 						if(SrtDst_flag == OPEN && printf_off == OPEN)
 						{
-							SourceDestinationCheck((unsigned char *)&payload_data[11],Source_RT581);						
+							SourceDestinationCheck((unsigned char *)&payload_data[17],Source_RT581);						
 						}
-						CommandCheck((unsigned char *)&payload_data[payload_data[11]+ 12],Source_RT581);
+						CommandCheck((unsigned char*)&das_type,Source_RT581);
 					}
 					log_info("|----------------------------------------------------------------|");  
 					log_info("===== Send to NBIOT =====");
@@ -1398,9 +1419,19 @@ void NBIOT_Process_Command(uint8_t* data, uint16_t length)
 					CommandDefinition* cmd_def = find_command(packet_types[i].commands, packet_types[i].command_count, command);
 					if (cmd_def) 
 					{
-							// If the command is found, print the command description and note
-							log_info("| Command Description  : %s", cmd_def->description);
-							log_info("| Note                 : %s", cmd_def->note);
+								// If the command is found, add a condition to check payload_data[2]
+								if (packet_type == 0xff && cmd_def->command == 0x03 && (uint8_t)payload_data[2] == 0xff) 
+								{
+
+										log_info("| Command Description  : %s", "ACK For Send Data, Timeout Set");
+										log_info("| Command Note         : %s", "Transmission successful, timeout set, but no command received from server");
+								} 
+								else 
+								{
+										// Otherwise, print the command description and note as usual
+										log_info("| Command Description  : %s", cmd_def->description);
+										log_info("| Command Note         : %s", cmd_def->note);
+								}
 
 							// Execute the corresponding action based on the command
 							  // Check if handler is not NULL before calling
@@ -1665,12 +1696,15 @@ void NBIOT_Manual_Command(char *data)
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
 								log_info("|  2 | Port        |       2     |      0xXXXXX     |   UINT16  | number |                                              |");
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
-								log_info("|  3 | Timeout     |       2     |      0xXXXX      |   UINT16  | Second | 0x0000: ??Configuration: Waiting receiving   |");
-								log_info("|    |             |             |                  |           |        | data from TCP Socket ?                       |");
+								log_info("|  3 | Timeout     |       2     |      0xXXXX      |   UINT16  | Second | 0x0000: Use Configuration: Waiting to receive|");
+								log_info("|    |             |             |                  |           |        | data from TCP Socket value                   |");
+								log_info("|    |             |             |                  |           |        | 0x000A~0x00FF: Valid values                  |");
 								log_info("|    |             |             |                  |           |        | 0xFFFF: Don't wait or don't need to receive  |");
+								log_info("|    |             |             |                  |           |        | Others: PT: 0xFF, Command: 0x02              |");
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
 								log_info("|  4 | Data        |    1~1500   |   1~1500 Bytes   | INT8 Array| binary |                                              |");
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
+
 
 							}
 							else
@@ -1996,6 +2030,12 @@ void NBIOT_flag_based_time_counting_funtion(void)
 					log_info("register start reset");
 					registartimestart = (u32)now_time + RTC_CNT;
 				}
+				else if(QUERY_COMMAND_POLLING == START_QUERY_POLLING && lastCommand.Commandbuffer[11+lastCommand.Commandbuffer[11]+1] == 0x28)
+				{
+					log_info("Periodic Query For Server Command Failed, Retrying.");
+					QUERY_COMMAND_COUNT = 0;
+				}
+				sendels61busyflag = 1;
 				NBIOT_SendFunction(lastCommand.Commandbuffer,0x20,0x00,lastCommand.Command_length);
 			}
 			else
@@ -2024,9 +2064,12 @@ void NBIOT_flag_based_time_counting_funtion(void)
 		QUERY_COMMAND_COUNT++;
 		if(QUERY_COMMAND_COUNT > QUERY_COMMAND_TIMEOUT)
 		{
-			NBIOT_SendFunction(NULL,0x31,0x00,0);
+			
+			udf_Rafael_data(0x0001,0x28,NULL,3,0);
+			QUERY_COMMAND_COUNT = 0;
 		}
 	}
+	
 }
 unsigned char calculate_crc(unsigned char *data, int len) 
 {

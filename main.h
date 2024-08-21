@@ -8,7 +8,7 @@
 #define SF2000	946684800
 #define USART_FLAG_TXE 0x40
 #define BUFFER_SIZE 2048
-
+#define CLOSEWAIT 1
 
 #define STATUS_NOT_OBTAINED_KEY 0 // Status indicating the key has not been obtained
 #define STATUS_OBTAINED_KEY     1 // Status indicating the key has been obtained
@@ -154,4 +154,5 @@ extern uint64_t UART3InitializationSTART;
 uint16_t buffer_data_available(CircularBuffer *cb);
 void debug_uart_buffer(CircularBuffer *Buffer);
 void buffer_write_with_wait(CircularBuffer *cb, uint8_t incomingData) ;
+void udf_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 meter_len);
 #endif

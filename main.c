@@ -473,7 +473,7 @@ void send_Rafael_command(char *command_data,u8 Rafael_command,u16 command_len);
 int TASK_ID;									
 u8 GPIO_30=0;
 u8 Rafael_flag = 0;//若target_pos != 1 || 2 || 3 設定時間重製模組flag 
-char Serial_Number[12]={0x41, 0x43, 0x31, 0x30, 0x31, 0x30, 0x30, 0x30, 0x30, 0x32, 0x33, 0x34};	
+char Serial_Number[13]={0x41, 0x43, 0x31, 0x30, 0x31, 0x30, 0x30, 0x30, 0x30, 0x32, 0x33, 0x34,0x00};	
 u8 register_steps = 0;//am1 註冊flag
 void RFSTART(void);
 void Setchannel(void);
@@ -2613,6 +2613,7 @@ void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE)
 		int hexLen;
 		char decimalString[21];
 		uint8_t ipv6check = 0;
+		log_info("| LM Serial Number     : %s",&Serial_Number[0]);
   // Process the hex data to remove prefix, colons, and leading zeros
     processHexData(data + 1, len, hexArray, &hexLen);
 
@@ -2989,6 +2990,11 @@ void CommandCheck(unsigned char *data, uint8_t Source_TYPE)
 			case 0x31:
 			{
 				 log_info("| Send to HES Command  : Response OTA Timeout Settings ");
+			}
+			break;
+			case 0x28:
+			{
+				log_info("| Send to HES Command  : Periodic Query For Server Command ");
 			}
 			break;
 			case 0x1C:
@@ -3507,7 +3513,7 @@ void udf_UART7_Process(void)
 					{
 						if(uart_read_data7[3]== 0x30)
 						{
-							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= 1500)//檢查長度是否有誤
+							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= 1420)//檢查長度是否有誤 nbiot long length 1420
 							{
 								if(SrtDst_flag == OPEN && printf_off == OPEN)
 								{
@@ -3534,7 +3540,7 @@ void udf_UART7_Process(void)
 									printf("last gasp\n");
 									if(flag_now_time == 1 || flag_Power_Off_fifteen == 1)
 									{
-										if((Power_Off_length + uart_len7) < 1500)
+										if((Power_Off_length + uart_len7) <= 1420)
 										{
 											for(i = Power_Off_length,j = 0; i <= Power_Off_length + uart_len7; i++,j++)
 												Power_Off_buff[i] = uart_read_data7[j];
@@ -3719,28 +3725,29 @@ void udf_USART2_Process(void)
 			while(!(UART7->STS & USART_FLAG_TXE));
 		}
 	}
-	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
-	{
-		
-		if(NBTESET == 0)
-		{
-			ip_domain = "epc.aimigotek.com";
-			NBTESET = 1;
-		}
-		else
-		{
-			ip_domain = "218.211.170.209";
-			NBTESET = 0;
-		}
-		log_info("NBTESET = %d",NBTESET);
-	}
+//	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
+//	{
+//		
+//		if(NBTESET == 0)
+//		{
+//			ip_domain = "epc.aimigotek.com";
+//			NBTESET = 1;
+//		}
+//		else
+//		{
+//			ip_domain = "218.211.170.209";
+//			NBTESET = 0;
+//		}
+//		log_info("NBTESET = %d",NBTESET);
+//	}
 	if (strstr((const char *)uart_read_data2, "testtimeout") != NULL)
 	{
-		if(TIMEOUTTEST)
-			TIMEOUTTEST = 0;
-		else
-			TIMEOUTTEST = 1;
-		log_info("TIMEOUTTEST = %d",TIMEOUTTEST);
+			udf_Rafael_data(0x0001,0x31,NULL,3,0);
+//		if(TIMEOUTTEST)
+//			TIMEOUTTEST = 0;
+//		else
+//			TIMEOUTTEST = 1;
+//		log_info("TIMEOUTTEST = %d",TIMEOUTTEST);
 	}
 	if (strstr((const char *)uart_read_data2, "NBCommand --help") != NULL)
   {
@@ -9902,9 +9909,9 @@ unsigned short calculate_checksum(char *data, int len) {
 		unsigned long sum = 0;
 		int i = 0, checksum1 = 0;
     
-	/*
+	if(CRCCHECK == OPEN)
 		printf( "len = %d uart_len2 = %d checksum buff:\n\r",len,uart_len2);
-		*/	
+
 	if(CRCCHECK == OPEN)
 	{
 		log_info("\n========= Verify CRC DATA =========");
@@ -9955,19 +9962,23 @@ void Set_IP(char *data,u8 len)
 void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 {
 	char Rafael_data[1500]={0};
-	int i = 0,DAS_len = 0;
-	DAS_len =  RF_len + 5;
+	int i = 0,DAS_len = 0,j;
+	DAS_len =  RF_len + 10 + 2;
+	if((DAS_len + 4) > 1420)
+	{
+		log_info("DAS Length too long");
+		return;
+	}
 	Rafael_data[0] = 0x8E;
 	Rafael_data[1] = DAS_len/256;
 	Rafael_data[2] = DAS_len%256;
 	//4g
-	for(i = 0; i < 4; i++)
-		Rafael_data[i+3] = AM2_IP[i];
-	
-	for(i = 0; i < RF_len; i++)
-		Rafael_data[i+7] = meter_data[i];
-	Rafael_data[RF_len + 7] = calculate_checksum((char *)&Rafael_data[1],(DAS_len+1));
-	Rafael_data[RF_len + 8] = 0x8E;
+	memcpy(&Rafael_data[3],&Serial_Number[2],10);
+
+	for(i = 13,j=0; i < (13 + RF_len); i++,j++)
+		Rafael_data[i] = meter_data[j];
+	Rafael_data[DAS_len + 2] = calculate_checksum((char *)&Rafael_data[1],(DAS_len+1));
+	Rafael_data[DAS_len + 3] = 0x8E;
 	
 
 	IWDG_ReloadCounter();
@@ -10424,7 +10435,6 @@ void Queue_processing(void)
 						lastCommand.Retry_count = 0;
 						memcpy(lastCommand.Commandbuffer, sendcommand, COMMAND_LENGTH);
 						NBIOT_SendFunction(sendcommand,0x20,0x00,lastCommand.Command_length);
-						sendels61busyflag = 0;
 					}
 				}
 				else if(target_pos == 2 || target_pos == 3)
@@ -11142,7 +11152,7 @@ void flag_based_time_counting_funtion(void)
 	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1))
 	{
 		registertimeend = (u32)now_time + RTC_CNT;
-		registerRetrytime = 10;
+		registerRetrytime = 1;
 		hoursElapsed = difftime(registertimeend, registartimestart) / (registerRetrytime * 100.0);//1min 
 		if(hoursElapsed >= 1.0)
 		{
@@ -11252,8 +11262,7 @@ void flag_based_time_counting_funtion(void)
 		hoursElapsed = difftime(Configuration_processtimeend, Configuration_processtimestart) / 30;//3sec 
 		if(hoursElapsed >= 1.0)
 		{			
-//			printf("last_step_cout = %d step_count = %d setp_retry_count =%d",last_step_cout,step_count,setp_retry_count);
-//			
+			
 			if(last_step_cout == step_count)
 				setp_retry_count++;	
 			
@@ -11417,7 +11426,7 @@ void Rafael_Register(void)
 		}
 		MAAFIRST = 1;
 		Bootup_AA++;
-		//Auto_MAA();
+		Auto_MAA();
 		
 	}
 	else
@@ -11793,6 +11802,7 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 	char maabuffer[1]={0};
 	char csq_command[1]={0};
 	cavli_commandLength =  recvbuf[1]*256 + recvbuf[2]; // 獲取命令長度
+	
 	if(cavli_commandLength <= 1496)
 	{	
 		if(target_pos == 2 || target_pos == 3)
@@ -11802,6 +11812,12 @@ void evaluate_commandAM2(unsigned char *recvbuf)
 			
 		}		
 	}
+	else
+	{
+		log_info("evaluate_commandAM2 length error");
+		return;
+	}
+
 	CAVLI_RX_DATA = CAVLI_RX_DATA + cavli_commandLength + 4;		
 	if(cavli_commandLength <= 1500)
 	{
@@ -12879,22 +12895,11 @@ void flag_status(void)
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("4G connection has issues. Reset. countdown      :      %-6d      (s)", (int)countdown);
 		}
-		
-		log_info("===================================================\r\n");
 		if(NBIOTBootSteps == INITSTATUS)
 		{
 			countdown = 30 - NBIOT_INIT_START_TIMEOUT;
 			countdown = countdown < 0 ? 0 : countdown;		
 			log_info("NBIOT initialization failed, restarting module  :      %-6d      (s)", (int)countdown);	
-		}
-		if(Socket_CONNECT)
-		{
-			log_info("============ Socket Information ===================");
-			Socket_CONNECT_Timeout = (u32)now_time + RTC_CNT;
-			countdown = 70 - (Socket_CONNECT_Timeout - Socket_CONNECT_StartTime);
-			countdown = countdown < 0 ? 0 : countdown;
-			log_info("Socket abnormal state. Restart countdown        :      %-6d      (s)", (int)countdown);
-			log_info("===================================================\r\n");
 		}
 		if(NBIOT_SEND_WAIT_RESPONSE_FLAG)
 		{
@@ -12914,6 +12919,18 @@ void flag_status(void)
 			}
 
 		}
+		log_info("===================================================\r\n");
+	
+		if(Socket_CONNECT)
+		{
+			log_info("============ Socket Information ===================");
+			Socket_CONNECT_Timeout = (u32)now_time + RTC_CNT;
+			countdown = 70 - (Socket_CONNECT_Timeout - Socket_CONNECT_StartTime);
+			countdown = countdown < 0 ? 0 : countdown;
+			log_info("Socket abnormal state. Restart countdown        :      %-6d      (s)", (int)countdown);
+			log_info("===================================================\r\n");
+		}
+	
 	
 	}
 	if(queueIndex > 0 || state != IDLE || uart_done_flag7_pending == 1 || uart7flagclearcount > 0)
