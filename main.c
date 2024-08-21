@@ -9963,7 +9963,9 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 {
 	char Rafael_data[1500]={0};
 	int i = 0,DAS_len = 0,j;
-	DAS_len =  RF_len + 10 + 2;
+	
+	DAS_len =  RF_len + 10 + 1;
+	log_info("DAS_LEN = %d RF_len = %d",DAS_len,RF_len);
 	if((DAS_len + 4) > 1420)
 	{
 		log_info("DAS Transmit Length too long");
