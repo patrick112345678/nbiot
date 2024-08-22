@@ -155,4 +155,5 @@ uint16_t buffer_data_available(CircularBuffer *cb);
 void debug_uart_buffer(CircularBuffer *Buffer);
 void buffer_write_with_wait(CircularBuffer *cb, uint8_t incomingData) ;
 void udf_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 meter_len);
+extern uint8_t POLLING_FLAG;
 #endif

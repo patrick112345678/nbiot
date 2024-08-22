@@ -646,7 +646,7 @@ void handle_commands_0xEF(uint8_t* payload_data, uint16_t payload_length,uint8_t
 					case 0x20:
 					{
 								printf("Waiting receving data from TCP Socket\n");
-								
+								sendels61busyflag = 0;  
 					}	
 					break;
 					case 0x40:
@@ -719,7 +719,7 @@ void handle_commands_0xFA(uint8_t* payload_data, uint16_t payload_length,uint8_t
 void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_t command) 
 {    
     uint8_t reason = payload_data[2];
-		sendels61busyflag = 0;  
+		
 		if(payload_length > 1500)
 		{
 			log_info("|-------------------------------------------------------------------|");     
@@ -824,6 +824,8 @@ void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_
 				}
 				break;
     }
+		if(NB_Transmit_Fail_Flag != 1)
+			sendels61busyflag = 0;  
 		log_info("|-------------------------------------------------------------------|");     
 }
 const CommandDefinition commands_0x00[] = {
@@ -1256,7 +1258,7 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 		// Append Timeout
 		if(das_type == 0x01 || das_type == 0x02 || das_type == 0xFC ||  das_type == 0x28)
 		{
-				NB_SendTimeout = 0x001E;
+				NB_SendTimeout = 0x003C;
 
 		}
 		else

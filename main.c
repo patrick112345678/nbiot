@@ -683,6 +683,7 @@ bool buffer_read(CircularBuffer *cb, uint8_t *data)
     }
     return false;
 }
+uint8_t POLLING_FLAG = 0;
 /////////////
 		 /**
 		 
@@ -3742,7 +3743,7 @@ void udf_USART2_Process(void)
 //	}
 	if (strstr((const char *)uart_read_data2, "testtimeout") != NULL)
 	{
-			udf_Rafael_data(0x0001,0x31,NULL,3,0);
+			udf_Rafael_data(0x0001,0x28,NULL,3,0);
 //		if(TIMEOUTTEST)
 //			TIMEOUTTEST = 0;
 //		else
@@ -9965,7 +9966,6 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	int i = 0,DAS_len = 0,j;
 	
 	DAS_len =  RF_len + 10 + 1;
-	log_info("DAS_LEN = %d RF_len = %d",DAS_len,RF_len);
 	if((DAS_len + 4) > 1420)
 	{
 		log_info("DAS Transmit Length too long");
@@ -9984,6 +9984,17 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 	
 
 	IWDG_ReloadCounter();
+	if(POLLING_FLAG)
+	{
+	  for(i=0; i<sendIndex; i++)
+		{
+			if(memcmp(RF_Block_Queue[i],Rafael_data,(DAS_len + 4)) == 0)
+			{
+				log_info("Confirming that there is already a polling command packet in the queue, do not add a new command.");
+				return;
+			}				
+		}
+	}
 	
 	if(Assemble_RF_flag == 0 && target_pos == 4)
 	{
@@ -10221,6 +10232,11 @@ void udf_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 
 	//type
 	Rafael_data[len] = type;
 
+	// Check if it is a polling command
+	if(type == 0x28)
+		POLLING_FLAG = 1;
+	else 
+		POLLING_FLAG = 0;
 	
 	//task id
 	Rafael_data[len+1] = task_id/256;
