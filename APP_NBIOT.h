@@ -97,7 +97,7 @@ void reverseArray(char* src, char* dest, int length) ;
 void SourceDestinationCheck(unsigned char *data,uint8_t Source_TYPE);
 void CommandCheck(unsigned char *data, uint8_t Source_TYPE);
 extern uint8_t NB_Transmit_Fail_Flag,NB_Transmit_Fail_RetryCount;
-//extern uint8_t NBTESET,TIMEOUTTEST;
+extern uint8_t NBTESET,TIMEOUTTEST,NBtest;
 extern uint16_t QUERY_COMMAND_COUNT,QUERY_COMMAND_TIMEOUT;
 extern uint8_t QUERY_COMMAND_POLLING;
 #endif

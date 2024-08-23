@@ -478,7 +478,7 @@ u8 register_steps = 0;//am1 註冊flag
 void RFSTART(void);
 void Setchannel(void);
 /////////queue test///////////////
-#define QUEUE_SIZE 50
+#define QUEUE_SIZE 35
 #define ELS61QUEUE_SIZE 20
 unsigned char ELS61_Block_Queue[ELS61QUEUE_SIZE][COMMAND_LENGTH];
 unsigned char RF_Block_Queue[QUEUE_SIZE][COMMAND_LENGTH];
@@ -596,7 +596,7 @@ char OTA_IPv6[40];
 uint8_t OTA_ERASE_Count = 0;
 //////////////////////
 uint64_t Configuration_processtimestart,ChangeLeaderstart,ResetRFstart;
-u8 SETTING_FLAG=0,step_count = 0,last_step_cout = 0,setp_retry_count = 0,QUEUE_LOCK = 0,Basic_setting_ok = 0,IPv6Flag = 0, SuccessRole = 0,KeyErrorflag = 0,Firstgettime_flag = 0,ChangeLeaderFlag = 0,ResetRF_Flag = 0,HESKEY = 0;
+u8 SETTING_FLAG=0,step_count = 0,last_step_cout = 0,setp_retry_count = 0,Basic_setting_ok = 0,IPv6Flag = 0, SuccessRole = 0,KeyErrorflag = 0,Firstgettime_flag = 0,ChangeLeaderFlag = 0,ResetRF_Flag = 0,HESKEY = 0;
 uint8_t uart_done_flag7_pending = 0,uart_done_flag3_pending = 0;
 void sendAscii(char *str,u8 type );
 void change_state(unsigned char *state_change);
@@ -888,7 +888,7 @@ int RFretrytime = 10, receivebusytime = 3, sendbusytime = 10, continuebusytime =
 		}
 		
 
-		if(CONTINUE_BUSY == 0)
+		if(CONTINUE_BUSY == 0 && NBINDEX == 0)
 			Queue_processing();//queue 處理
 		process_uart_data();
 	
@@ -3516,11 +3516,13 @@ void udf_UART7_Process(void)
 						{
 							if((uart_read_data7[1]*256 + uart_read_data7[2]) <= (1420 - 14/*Header*/))//檢查長度是否有誤 nbiot long length 1420
 							{
+								log_info("|-------------------------------------------------------------------|");     
 								if(SrtDst_flag == OPEN && printf_off == OPEN)
 								{
 									SourceDestinationCheck((unsigned char *)&uart_read_data7[4],Source_RT581);									
 								}
 								CommandCheck((unsigned char *)&uart_read_data7[uart_read_data7[4] + 5] ,Source_RT581);
+								log_info("|-------------------------------------------------------------------|");     
 								if(uart_read_data7[uart_read_data7[4] + 5] != 0x1C && uart_read_data7[uart_read_data7[4] + 5] != 0xBF)
 								{
 									//printf("========= 93 00 04 03 ==========\n\r");
@@ -3718,7 +3720,8 @@ void udf_USART2_Process(void)
 	unsigned char ota_test1[1024];
 	char check_ota[1]={0};
   char tes[38]={0xAA, 0xAB, 0xD1, 0x03, 0x14, 0x00, 0xAC, 0x0F, 0x6A, 0x49, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x46, 0xAB, 0xAA, 0xAA, 0xAB, 0xE1, 0x83, 0x00, 0x00, 0x62, 0xAB, 0xAA};
-		if(GPIO_30 == 1)
+	int j;
+	if(GPIO_30 == 1)
 	{
 		for (i = 0; i < uart_len2; i++) 
 		{
@@ -3726,29 +3729,22 @@ void udf_USART2_Process(void)
 			while(!(UART7->STS & USART_FLAG_TXE));
 		}
 	}
-//	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
-//	{
-//		
-//		if(NBTESET == 0)
-//		{
-//			ip_domain = "epc.aimigotek.com";
-//			NBTESET = 1;
-//		}
-//		else
-//		{
-//			ip_domain = "218.211.170.209";
-//			NBTESET = 0;
-//		}
-//		log_info("NBTESET = %d",NBTESET);
-//	}
-	if (strstr((const char *)uart_read_data2, "testtimeout") != NULL)
+	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
 	{
-			udf_Rafael_data(0x0001,0x28,NULL,3,0);
-//		if(TIMEOUTTEST)
-//			TIMEOUTTEST = 0;
-//		else
-//			TIMEOUTTEST = 1;
-//		log_info("TIMEOUTTEST = %d",TIMEOUTTEST);
+		if(sendels61busyflag)
+			sendels61busyflag = 0;
+		else
+			sendels61busyflag = 1;
+	}
+	if (strstr((const char *)uart_read_data2, "QueueBuffer") != NULL)
+	{
+			for(i=0; i< sendIndex; i++)
+			{
+				printf("%d.RF_Block_Queue[ %d ]: ",i,i);
+				for(j=0; j< (RF_Block_Queue[i][2]+2);j++)
+					printf("%02X " ,RF_Block_Queue[i][j]);
+				printf("\n");
+			}
 	}
 	if (strstr((const char *)uart_read_data2, "NBCommand --help") != NULL)
   {
@@ -3787,6 +3783,7 @@ void udf_USART2_Process(void)
 		log_info("CRCCHECK 1 / 0        --> Enable / Disable verification CRC debug");
 		log_info("NBDEBUG 1 / 0         --> Enable / Disable  debug during NBIOT reception");
 		log_info("NBDEBUG 2             --> Enable more detailed debugging during the NBIOT reception process.");
+		log_info("QueueBuffer           --> Check what commands are in the queue.");
 		log_info("====================================================================================");
 	}
 
@@ -4033,9 +4030,10 @@ void udf_USART2_Process(void)
 	if(strstr((const char *)uart_read_data2, "Register test") != NULL)
 	{
 		printf("Register !\n");
+//		test123[0] = NBtest++;
+//		udf_Rafael_data(NBtest,2,NULL,3,0);
 		register_command();
-		//NBIOT_SendFunction((char *)register_buffer,0x20,0x00,sizeof(register_buffer));
-//		register_command();
+
 	}
 
 	
@@ -10418,7 +10416,7 @@ void Queue_processing(void)
 		}
 	
 		// 如果發送隊列不為空，取出命令並發送
-		if (sendIndex > 0 && sendrfbusyflag == 0 && sendels61busyflag == 0 && CONTINUE_BUSY == 0 && On_Demand_Reading_Type == 0 && QUEUE_LOCK == 0) 
+		if (sendIndex > 0 && sendrfbusyflag == 0 && sendels61busyflag == 0 && CONTINUE_BUSY == 0 && On_Demand_Reading_Type == 0 && NB_Transmit_Fail_Flag == 0) 
 		{
 				els61closeflag = 0;
 				memcpy(sendcommand, RF_Block_Queue[0], COMMAND_LENGTH);
@@ -11170,7 +11168,6 @@ void flag_based_time_counting_funtion(void)
 	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && firstRegistrationPacketSent == 1))
 	{
 		registertimeend = (u32)now_time + RTC_CNT;
-		registerRetrytime = 1;
 		hoursElapsed = difftime(registertimeend, registartimestart) / (registerRetrytime * 100.0);//1min 
 		if(hoursElapsed >= 1.0)
 		{
@@ -12430,7 +12427,7 @@ void flash_Information(void)
 	log_info("| on demandreading timeout          : %-3d          (sec)                               |",(Configuration_Page[96]*256 + Configuration_Page[97])*10);
 	
   printf("| keyObtainedStatusIncorrecttimeout : %-3d          (min)                               |\n",Configuration_Page[138]);
-	printf("| registerRetrytime                 : %-3d          (min)                               |\n",Configuration_Page[139]);
+	printf("| registerRetrytime                 : %-3d          (sec)                               |\n",Configuration_Page[139]*100);
 	printf("| Rafael_reset                      : %-3d          (min)                               |\n",Configuration_Page[140]);
 	printf("| Broadcastmeterdelay               : %-3d          (MOD)                               |\n", Configuration_Page[141]);
 	log_info("|--------------------------------------------------------------------------------------|\n");
@@ -12718,7 +12715,7 @@ void flag_status(void)
 	
 	if((MAA_flag == STATUS_NOT_OBTAINED_KEY && register_steps >= 1 && registartimestart > 0) || (MAA_flag == STATUS_NOT_OBTAINED_KEY && NBIOTReady == STATUS_4G_Ready && registartimestart > 0))
 	{
-		countdown = registerRetrytime * 60.0 - (registertimeend - registartimestart);
+		countdown = registerRetrytime * 100.0 - (registertimeend - registartimestart);
 		countdown = countdown < 0 ? 0 : countdown;
 	}
 	else
@@ -13910,9 +13907,9 @@ void Auto_Read_AMobile2(void)
             flag_loadprofile_it = 0;
             On_Demand_Type = 3;
             Set_IP(&Broadcast_ip[0], 7);
-             if(SrtDst_flag == OPEN)
-							log_info("|----------------------------------------------------|");
+						log_info("|---------------------------------------------------------|");
 						CommandCheck((unsigned char *)type_buff ,Source_HES);
+						log_info("|---------------------------------------------------------|");
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Loadprofile_obis_data[0], 3, 19);
         }
         
@@ -13927,9 +13924,10 @@ void Auto_Read_AMobile2(void)
             for (i = 0; i <= 5; i++)
                 NOTIFICATION_CODE[i] = 0;
             Set_IP(&Broadcast_ip[0], 7);
-            if(SrtDst_flag == OPEN)
-							log_info("|----------------------------------------------------|");
+            
+						log_info("|---------------------------------------------------------|");
 						CommandCheck((unsigned char *)type_buff ,Source_HES);
+						log_info("|---------------------------------------------------------|");
             udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Midnight_obis_data[0], 3, 19);
         }
         
@@ -13945,10 +13943,10 @@ void Auto_Read_AMobile2(void)
             flag_Alt_it = 0;
             On_Demand_Type = 5;
             Set_IP(&Broadcast_ip[0], 7);
-             if(SrtDst_flag == OPEN)
-							log_info("|----------------------------------------------------|");
+						log_info("|---------------------------------------------------------|");
 						CommandCheck((unsigned char *)type_buff ,Source_HES);
-            udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
+						log_info("|---------------------------------------------------------|");
+						udf_Broadcast_Rafael_data(TASK_ID, 0x03, &Alt_obis_data[0], 3, 19);
         }
         
 //        if (flag_Network_CSQ == 1)

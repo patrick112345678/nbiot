@@ -53,7 +53,7 @@ uint8_t NBIOT_INIT_START_TIMEOUT = 0;
 uint16_t NBIOTReady_Timeout = 0;
 void reverseArray(char* src, char* dest, int length);
 uint8_t NB_Transmit_Fail_Flag = 0,NB_Transmit_Fail_RetryCount = 0;
-//uint8_t NBTESET = 0,TIMEOUTTEST = 1;
+uint8_t NBTESET = 0,TIMEOUTTEST = 1,NBtest = 0;
 
 //query command setting
 uint16_t QUERY_COMMAND_COUNT = 0;
@@ -329,6 +329,7 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 	char OTAbuffer[2]={0};
 	char recv_c;
 	unsigned char timeobis[9] ={8,0,0,1,0,0,255,2,0};
+	  
 	if(payload_length > 1500)
 	{
 		log_info("|-------------------------------------------------------------------|");     
@@ -347,6 +348,7 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 	if(target_pos == 4)
 	{
 		ipv6_len = payload_data[11];//0617
+	
 		if((payload_data[ipv6_len + 12]  == 0xC0 || payload_data[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
 		{
 			
@@ -414,25 +416,35 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 		
 		}
 		else if(payload_data[ipv6_len + 12]  == 0xFF || payload_data[ipv6_len + 12]  == 0xFE || payload_data[ipv6_len + 12]  == 0xEF || payload_data[ipv6_len + 12]  == 0xFD)
-		{						
+		{	
+			for(i = 12; i < 12 + payload_data[11]; i++)
+			{
+				if(payload_data[i] == ipv6_output[i-12])
+				{
+					ipv6check++;
+				}
+			}
 			if(payload_data[ipv6_len + 12]  == 0xEF)//RM Broadcast
 			{
+				if(ipv6check == ipv6_length)
+				{
 					log_info("RM OTA Broadcast.");
 					OTA_Role = OTA_Broadcast_RM;
+					OTA_SaveFlash(&payload_data[0]);		
+				}
+				else
+				{
+					log_info("Not my Command.");
+				}
 			}
 			else if(payload_data[ipv6_len + 12]  == 0xFE)//OTA Alone
 			{
-				for(i = 12; i < 12 + payload_data[11]; i++)
-				{
-					if(payload_data[i] == ipv6_output[i-12])
-					{
-						ipv6check++;
-					}
-				}
+				
 				if(ipv6check == ipv6_length)
 				{
 					log_info("LM OTA");
 					OTA_Role = OTA_LM;
+					OTA_SaveFlash(&payload_data[0]);		
 				}
 				else
 				{
@@ -442,38 +454,75 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 					log_info("OTA IPv6 len : %d",OTA_IPv6_len);
 					memcpy(OTA_IPv6,&payload_data[12],OTA_IPv6_len);
 					log_info("OTA Alone RM ipv6 : %s",OTA_IPv6);
+					OTA_SaveFlash(&payload_data[0]);		
 				}
 			}														
 			else if(payload_data[ipv6_len + 12]  == 0xFD)//OTA LM RT581
 			{
-				OTA_Role = OTA_RT581_LM;
-				log_info("LM RT581 OTA Broadcast.");
+				if(ipv6check == ipv6_length)
+				{
+					OTA_Role = OTA_RT581_LM;
+					log_info("LM RT581 OTA Broadcast.");
+					OTA_SaveFlash(&payload_data[0]);		
+				}
+				else
+				{
+					log_info("Not my Command.");
+				}
 			}
-			OTA_SaveFlash(&payload_data[0]);												
+													
 		}	
 		else if(payload_data[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
 		{
-			OTA_RetrySec = payload_data[ipv6_len + 15];
-			OTATIMEOUT = payload_data[ipv6_len + 16];
-			log_info("Set OTA timeout : ");
-			log_info("OTA_RetrySec : %d",OTA_RetrySec);
-			log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-			if(payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14] < 65535)
-				TASK_ID = payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14];
-			OTAbuffer[0] = OTA_RetrySec;
-			OTAbuffer[1] = OTATIMEOUT;
-			udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+			for(i = 12; i < 12 + payload_data[11]; i++)
+			{
+				if(payload_data[i] == ipv6_output[i-12])
+				{
+					ipv6check++;
+				}
+			}
+			if(ipv6check == ipv6_length)
+			{
+				OTA_RetrySec = payload_data[ipv6_len + 15];
+				OTATIMEOUT = payload_data[ipv6_len + 16];
+				log_info("Set OTA timeout : ");
+				log_info("OTA_RetrySec : %d",OTA_RetrySec);
+				log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+				if(payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14] < 65535)
+					TASK_ID = payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14];
+				OTAbuffer[0] = OTA_RetrySec;
+				OTAbuffer[1] = OTATIMEOUT;
+				udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+			}
+			else
+			{
+				log_info("Not my Command.");
+			}
 		}
 		else if(payload_data[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
 		{
-			log_info("Read OTA timeout : ");
-			log_info("OTA_RetrySec : %d",OTA_RetrySec);
-			log_info("OTATIMEOUT   : %d",OTATIMEOUT);
-			if(payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14] < 65535)
-				TASK_ID = payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14];
-			OTAbuffer[0] = OTA_RetrySec;
-			OTAbuffer[1] = OTATIMEOUT;
-			udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+			for(i = 12; i < 12 + payload_data[11]; i++)
+			{
+				if(payload_data[i] == ipv6_output[i-12])
+				{
+					ipv6check++;
+				}
+			}
+			if(ipv6check == ipv6_length)
+			{
+				log_info("Read OTA timeout : ");
+				log_info("OTA_RetrySec : %d",OTA_RetrySec);
+				log_info("OTATIMEOUT   : %d",OTATIMEOUT);
+				if(payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14] < 65535)
+					TASK_ID = payload_data[ipv6_len + 13]*256 + payload_data[ipv6_len + 14];
+				OTAbuffer[0] = OTA_RetrySec;
+				OTAbuffer[1] = OTATIMEOUT;
+				udf_Rafael_data(TASK_ID,0x31,OTAbuffer,3,2);
+			}
+			else
+			{
+				log_info("Not my Command.");
+			}
 		}
 		else 
 		{
@@ -784,7 +833,9 @@ void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_
 					}
 					if(reason != 0xff)
 					{
+						
 						NB_Transmit_Fail_Flag = 1;
+						log_info("NB_Transmit_Fail_Flag = %d",NB_Transmit_Fail_Flag);
 					}
 					
 				}
@@ -824,8 +875,10 @@ void handle_commands_0xFF(uint8_t* payload_data, uint16_t payload_length, uint8_
 				}
 				break;
     }
-		if(NB_Transmit_Fail_Flag != 1)
+		if(NB_Transmit_Fail_Flag == 0)
+		{
 			sendels61busyflag = 0;  
+		}
 		log_info("|-------------------------------------------------------------------|");     
 }
 const CommandDefinition commands_0x00[] = {
@@ -892,7 +945,7 @@ const CommandDefinition commands_0xE0[] = {
 		{0x82, "Get APN", 1, "Confirmation of retrieving APN from Flash",handle_commands_0xE0},
 };
 const CommandDefinition commands_0xE1[] = {
-		{0x00, "ACK for Request Module Reboot", 1, "Confirmation of module restart request.",handle_commands_0xE1},	
+		{0x00, "ACK for Request Module Reboot", 1, "Confirmation of module restart request",handle_commands_0xE1},	
     {0x80, "ACK for Get Cell Information", 1, "Confirmation of reading cell-related data",handle_commands_0xE1},
 		{0x81, "ACK for Get F/W Version", 1, "Confirmation of reading F/W Version-related data",handle_commands_0xE1},
 		{0x82, "ACK for Get Signal Quality", 1, "Confirmation of reading Signal Quality-related data",handle_commands_0xE1},
@@ -1218,12 +1271,11 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 	uint16_t i = 0; 
   uint16_t additional_length = 0;
 	uint8_t das_type = payload_data[payload_data[17] + 18];
-//	if(NBTESET == 0)
-//		port = 2222;
-//	else
-//		port = 5782;
 	
-	//NBIOTSendStatus =_BUSY;
+	ip_domain = "epc.aimigotek.com";
+	port = 5782;
+	
+
 	NBIOT_SEND_WAIT_RESPONSE_FLAG = 1; 
 	
 	//log_info("payload length = %d",payload_length);
@@ -1700,7 +1752,7 @@ void NBIOT_Manual_Command(char *data)
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
 								log_info("|  3 | Timeout     |       2     |      0xXXXX      |   UINT16  | Second | 0x0000: Use Configuration: Waiting to receive|");
 								log_info("|    |             |             |                  |           |        | data from TCP Socket value                   |");
-								log_info("|    |             |             |                  |           |        | 0x000A~0x00FF: Valid values                  |");
+								log_info("|    |             |             |                  |           |        | 0x0014~0x00FF: Valid values                  |");
 								log_info("|    |             |             |                  |           |        | 0xFFFF: Don't wait or don't need to receive  |");
 								log_info("|    |             |             |                  |           |        | Others: PT: 0xFF, Command: 0x02              |");
 								log_info("+----+-------------+-------------+------------------+-----------+--------+----------------------------------------------+");
@@ -1893,7 +1945,7 @@ void printAllCommands(void)
         for (j = 0; j < packet->command_count; ++j) 
 			  {
 					 const CommandDefinition *cmd = &packet->commands[j];
-				 	 log_info("| NBCommand %02X %02X <data> [ %s ]", packet->packet_type, cmd->command, cmd->note);
+				 	 log_info("| NBCommand %02X %02X [ %s ]", packet->packet_type, cmd->command, cmd->note);
         }
     }
 		log_info("|-----------------------------------------------------------------------------------|");
@@ -2071,6 +2123,7 @@ void NBIOT_flag_based_time_counting_funtion(void)
 			QUERY_COMMAND_COUNT = 0;
 		}
 	}
+
 	
 }
 unsigned char calculate_crc(unsigned char *data, int len) 
