@@ -3740,6 +3740,7 @@ void udf_USART2_Process(void)
 	{
 			for(i=0; i< sendIndex; i++)
 			{
+				IWDG_ReloadCounter();
 				printf("%d.RF_Block_Queue[ %d ]: ",i,i);
 				for(j=0; j< (RF_Block_Queue[i][2]+2);j++)
 					printf("%02X " ,RF_Block_Queue[i][j]);
