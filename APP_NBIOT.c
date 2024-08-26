@@ -1272,13 +1272,12 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
   uint16_t additional_length = 0;
 	uint8_t das_type = payload_data[payload_data[17] + 18];
 	
-	ip_domain = "epc.aimigotek.com";
-	port = 5782;
+//	ip_domain = "epc.aimigotek.com";
+//	port = 5782;
 	
 
 	NBIOT_SEND_WAIT_RESPONSE_FLAG = 1; 
 	
-	//log_info("payload length = %d",payload_length);
 	// Calculate additional length if packet type is 0x20 or 0x40
 	if (packet_type == 0x20 || packet_type == 0x40)		
 	{
@@ -1310,8 +1309,7 @@ void NBIOT_SendFunction(char *payload_data,uint8_t packet_type,uint8_t command,u
 		// Append Timeout
 		if(das_type == 0x01 || das_type == 0x02 || das_type == 0xFC ||  das_type == 0x28)
 		{
-				NB_SendTimeout = 0x003C;
-
+			NB_SendTimeout = 0x003C;
 		}
 		else
 		{
