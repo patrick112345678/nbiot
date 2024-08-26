@@ -348,17 +348,16 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 	if(target_pos == 4)
 	{
 		ipv6_len = payload_data[11];//0617
-	
+		for(i = 12; i < 12 + payload_data[11]; i++)
+		{
+			if(payload_data[i] == ipv6_output[i-12])
+			{
+				ipv6check++;
+			}
+		}
 		if((payload_data[ipv6_len + 12]  == 0xC0 || payload_data[ipv6_len + 12]  == 0x20) && OTASTART == OTA_NOT_STARTED )//set time without encrypt
 		{
-			
-			for(i = 12; i < 12 + payload_data[11]; i++)
-			{
-				if(payload_data[i] == ipv6_output[i-12])
-				{
-					ipv6check++;
-				}
-			}
+	
 			if(ipv6check == ipv6_length && EVK_READ_FLAG != EVK_READ_START)//§PÂ_ipv6¬O§_¥¿½T
 			{
 				if(payload_data[ipv6_len + 12]  == 0x20)
@@ -417,13 +416,6 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 		}
 		else if(payload_data[ipv6_len + 12]  == 0xFF || payload_data[ipv6_len + 12]  == 0xFE || payload_data[ipv6_len + 12]  == 0xEF || payload_data[ipv6_len + 12]  == 0xFD)
 		{	
-			for(i = 12; i < 12 + payload_data[11]; i++)
-			{
-				if(payload_data[i] == ipv6_output[i-12])
-				{
-					ipv6check++;
-				}
-			}
 			if(payload_data[ipv6_len + 12]  == 0xEF)//RM Broadcast
 			{
 				if(ipv6check == ipv6_length)
@@ -470,17 +462,15 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 					log_info("Not my Command.");
 				}
 			}
+			else if(payload_data[ipv6_len + 12]  == 0xFF)
+			{
+				OTA_SaveFlash(&payload_data[0]);		
+			}
 													
 		}	
 		else if(payload_data[ipv6_len + 12]  == 0x30 )//OTA TIMEOUT SETTING
 		{
-			for(i = 12; i < 12 + payload_data[11]; i++)
-			{
-				if(payload_data[i] == ipv6_output[i-12])
-				{
-					ipv6check++;
-				}
-			}
+			
 			if(ipv6check == ipv6_length)
 			{
 				OTA_RetrySec = payload_data[ipv6_len + 15];
@@ -501,13 +491,7 @@ void handle_commands_0xD2(uint8_t* payload_data, uint16_t payload_length,uint8_t
 		}
 		else if(payload_data[ipv6_len + 12]  == 0x31 )//Read OTA SETTING
 		{
-			for(i = 12; i < 12 + payload_data[11]; i++)
-			{
-				if(payload_data[i] == ipv6_output[i-12])
-				{
-					ipv6check++;
-				}
-			}
+			
 			if(ipv6check == ipv6_length)
 			{
 				log_info("Read OTA timeout : ");

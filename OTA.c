@@ -31,7 +31,7 @@ uint8_t OTADEBUG = CLOSE;
 uint8_t OTAFAIL = 0;
 uint8_t OTA_C0COMMAND = 1;
 uint8_t CRCCHECK = CLOSE;
-uint8_t OTA_RetrySec = 60;
+uint8_t OTA_RetrySec = 30;
 uint8_t OTATIMEOUT = 6; 
 uint8_t RT581_UNRESPOND_COUNT = 0;
 uint64_t OTA_DelayReset;

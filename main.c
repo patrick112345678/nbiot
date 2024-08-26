@@ -3731,10 +3731,11 @@ void udf_USART2_Process(void)
 	}
 	if (strstr((const char *)uart_read_data2, "testNB") != NULL)
 	{
-		if(sendels61busyflag)
-			sendels61busyflag = 0;
-		else
-			sendels61busyflag = 1;
+		udf_Rafael_data(OTA_TASK_ID,0xFC,OTAPackets,3,2);
+//		if(sendels61busyflag)
+//			sendels61busyflag = 0;
+//		else
+//			sendels61busyflag = 1;
 	}
 	if (strstr((const char *)uart_read_data2, "QueueBuffer") != NULL)
 	{
@@ -3747,6 +3748,7 @@ void udf_USART2_Process(void)
 				printf("\n");
 			}
 	}
+	
 	if (strstr((const char *)uart_read_data2, "NBCommand --help") != NULL)
   {
 		printAllCommands();
@@ -3998,9 +4000,11 @@ void udf_USART2_Process(void)
 	else if(strstr((const char *)uart_read_data2, "OTAAM2") != NULL)
 	{
 		OTA_STARTTIME = (uint32_t)now_time + RTC_CNT;
-		OTASTART = OTA_CHECK_RT581_IDLE;
+		OTASTART = OTA_DOWNLOAD;
+		OTA_totalPackets = 256;
 		OTA_Role = OTA_LM;
 		printf("OTASTART");
+		
 	
 	}
 	if(strstr((const char *)uart_read_data2, "flagtest") != NULL)
@@ -4031,8 +4035,6 @@ void udf_USART2_Process(void)
 	if(strstr((const char *)uart_read_data2, "Register test") != NULL)
 	{
 		printf("Register !\n");
-//		test123[0] = NBtest++;
-//		udf_Rafael_data(NBtest,2,NULL,3,0);
 		register_command();
 
 	}
@@ -9994,7 +9996,34 @@ void udf_DAS_Transmit(char *meter_data, u16 RF_len)
 			}				
 		}
 	}
-	
+	if(OTASTART == OTA_DOWNLOAD)
+	{
+		if((uint8_t)Rafael_data[17+Rafael_data[17]+1] == 0xFC)
+		{
+			for(i=0; i<sendIndex; i++)
+			{
+				if(memcmp(RF_Block_Queue[i],Rafael_data,(DAS_len + 4)) == 0)
+				{
+					log_info("Confirming that there is already a 0xFC OTA command packet in the queue, do not add a new command.");
+					return;
+				}				
+			}
+		}
+	}
+	if(MAA_flag != STATUS_REGISTRATION_COMPLETE)
+	{
+		if((uint8_t)Rafael_data[17+Rafael_data[17]+1] == 0x02)
+		{
+			for(i=0; i<sendIndex; i++)
+			{
+				if(memcmp(RF_Block_Queue[i],Rafael_data,(DAS_len + 4)) == 0)
+				{
+					log_info("Confirming that there is already a 0x02 Register command packet in the queue, do not add a new command.");
+					return;
+				}				
+			}
+		}
+	}
 	if(Assemble_RF_flag == 0 && target_pos == 4)
 	{
 		if(flag_Power_Off == 0)	
@@ -10236,6 +10265,7 @@ void udf_Rafael_data(u16 task_id,u8 type,char *meter_data,u8 Rafael_command,u16 
 		POLLING_FLAG = 1;
 	else 
 		POLLING_FLAG = 0;
+	
 	
 	//task id
 	Rafael_data[len+1] = task_id/256;
@@ -13041,7 +13071,7 @@ void flag_status(void)
 		{
 			
 			OTA_FCtype_ENDTIME = (uint32_t)now_time + RTC_CNT;
-			countdown = 30 - (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
+			countdown = OTA_RetrySec - (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
 			log_info("current OTA package:                            :      %d / %d   ", current_OTA_package,OTA_totalPackets);
 			log_info("OTA command resend countdown                    :      %-6d      (s)",(int)countdown);
@@ -13220,28 +13250,28 @@ void flag_status(void)
 			switch(OTASTART)
 			{
 				case OTA_NOT_STARTED:	
-					log_info("OTASTART                      :OTA_NOT_STARTED       Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_NOT_STARTED       Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_START:
-					log_info("OTASTART                      :OTA_START             Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_START             Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_DOWNLOAD:
-					log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_VERIFY:
-					log_info("OTASTART                      :OTA_VERIFY            Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_VERIFY            Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_VERIFY_FAIL:
-					log_info("OTASTART                      :OTA_VERIFY_FAIL       Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_VERIFY_FAIL       Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_CHECK_RT581_IDLE:
-					log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_INSTALL:
-					log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_INSTALL           Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				case OTA_COMPLETE:
-					log_info("OTASTART                      :OTA_COMPLETE          Timeout                = %-10d OTA Timeout               = %d", 4*60*60, (int)countdown);
+					log_info("OTASTART                      :OTA_COMPLETE          Timeout                = %-10d OTA Timeout               = %d", OTATIMEOUT*60*60, (int)countdown);
 				break;
 				default:
 					log_info("The 'OTASTART' flag is in an abnormal state");
@@ -13253,14 +13283,14 @@ void flag_status(void)
 			OTA_FCtype_ENDTIME = (uint32_t)now_time + RTC_CNT;
 			countdown = (OTA_FCtype_ENDTIME - OTA_FCtype_STARTTIME);
 			countdown = countdown < 0 ? 0 : countdown;
-			log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA_FCtypeTimeout         = %d", 30, (int)countdown);
+			log_info("OTASTART                      :OTA_DOWNLOAD          Timeout                = %-10d OTA_FCtypeTimeout         = %d", OTA_RetrySec, (int)countdown);
 		}
 		if(OTASTART == OTA_CHECK_RT581_IDLE)
 		{
 			OTA_CHECK_RT581_IDLE_EndTime = (uint32_t)now_time + RTC_CNT;
 			countdown = (OTA_CHECK_RT581_IDLE_EndTime - OTA_CHECK_RT581_IDLE_StartTime);
 			countdown = countdown < 0 ? 0 : countdown;
-			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 30, (int)countdown);
+			log_info("OTASTART                      :OTA_CHECK_RT581_IDLE  Timeout                = %-10d CHECK_RT581_IDLETimeout   = %d", 60, (int)countdown);
 		}
 		if(OTASTART == OTA_CHECK_RT581_IDLE && OTA_Role == OTA_LM)
 		{

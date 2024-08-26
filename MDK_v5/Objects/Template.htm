@@ -3,7 +3,7 @@
 <title>Static Call Graph - [.\Objects\Template.axf]</title></head>
 <body><HR>
 <H1>Static Call Graph for image .\Objects\Template.axf</H1><HR>
-<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Fri Aug 23 16:03:25 2024
+<BR><P>#&#060CALLGRAPH&#062# ARM Linker, 5060960: Last Updated: Mon Aug 26 13:06:51 2024
 <BR><P>
 <H3>Maximum Stack Usage =       8424 bytes + Unknown(Cycles, Untraceable Function Pointers)</H3><H3>
 Call chain for Maximum Stack Depth:</H3>
@@ -2529,7 +2529,7 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[167]"></a>flag_status</STRONG> (Thumb, 9124 bytes, Stack size 160 bytes, main.o(i.flag_status))
+<P><STRONG><a name="[167]"></a>flag_status</STRONG> (Thumb, 9208 bytes, Stack size 160 bytes, main.o(i.flag_status))
 <BR><BR>[Stack]<UL><LI>Max Depth = 272<LI>Call Chain = flag_status &rArr; custom_localtime &rArr; __aeabi_uldivmod
 </UL>
 <BR>[Calls]<UL><LI><a href="#[c8]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;IWDG_ReloadCounter
@@ -2630,7 +2630,7 @@ Global Symbols
 </UL>
 <BR>[Address Reference Count : 1]<UL><LI> app_nbiot.o(.constdata)
 </UL>
-<P><STRONG><a name="[67]"></a>handle_commands_0xD2</STRONG> (Thumb, 976 bytes, Stack size 64 bytes, app_nbiot.o(i.handle_commands_0xD2))
+<P><STRONG><a name="[67]"></a>handle_commands_0xD2</STRONG> (Thumb, 884 bytes, Stack size 64 bytes, app_nbiot.o(i.handle_commands_0xD2))
 <BR><BR>[Stack]<UL><LI>Max Depth = 7176<LI>Call Chain = handle_commands_0xD2 &rArr; evaluate_commandAM2 &rArr; flashsetfuntion &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
@@ -3088,7 +3088,7 @@ Global Symbols
 <BR><BR>[Called By]<UL><LI><a href="#[9]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;SysTick_Handler
 </UL>
 
-<P><STRONG><a name="[11c]"></a>udf_DAS_Transmit</STRONG> (Thumb, 476 bytes, Stack size 1536 bytes, main.o(i.udf_DAS_Transmit))
+<P><STRONG><a name="[11c]"></a>udf_DAS_Transmit</STRONG> (Thumb, 602 bytes, Stack size 1536 bytes, main.o(i.udf_DAS_Transmit))
 <BR><BR>[Stack]<UL><LI>Max Depth = 3360<LI>Call Chain = udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[118]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;calculate_checksum
@@ -3296,6 +3296,7 @@ Global Symbols
 <LI><a href="#[10a]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;OTA_RetryCommand
 <LI><a href="#[67]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;handle_commands_0xD2
 <LI><a href="#[102]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NBIOT_flag_based_time_counting_funtion
+<LI><a href="#[16f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_USART2_Process
 <LI><a href="#[182]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Meter_Process
 <LI><a href="#[122]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;register_command
 <LI><a href="#[11b]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;processCommand
@@ -3426,10 +3427,11 @@ Global Symbols
 <BR>[Called By]<UL><LI><a href="#[52]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;main
 </UL>
 
-<P><STRONG><a name="[16f]"></a>udf_USART2_Process</STRONG> (Thumb, 6272 bytes, Stack size 1624 bytes, main.o(i.udf_USART2_Process))
+<P><STRONG><a name="[16f]"></a>udf_USART2_Process</STRONG> (Thumb, 6280 bytes, Stack size 1624 bytes, main.o(i.udf_USART2_Process))
 <BR><BR>[Stack]<UL><LI>Max Depth = 6840<LI>Call Chain = udf_USART2_Process &rArr; register_command &rArr; udf_Rafael_data &rArr; udf_DAS_Transmit &rArr; NBIOT_SendFunction &rArr; find_command &rArr; bsearch
 </UL>
 <BR>[Calls]<UL><LI><a href="#[e6]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;NVIC_SystemReset
+<LI><a href="#[93]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;udf_Rafael_data
 <LI><a href="#[c4]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;send_Rafael_command
 <LI><a href="#[101]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;USART_SendData
 <LI><a href="#[10f]">&gt;&gt;</a>&nbsp;&nbsp;&nbsp;ReadFlashData_Word
